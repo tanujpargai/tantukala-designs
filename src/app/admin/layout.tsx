@@ -1,21 +1,19 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
   Package,
   ShoppingCart,
-  Users,
   Layers,
-  Building2,
+  MessageSquare,
   FileEdit,
   Settings,
   ExternalLink,
   ShieldCheck,
   LogOut,
-  Bell,
   Menu,
   X,
 } from 'lucide-react';
@@ -23,33 +21,32 @@ import { useAuth } from '@/context/AuthContext';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const router = useRouter();
   const { user, isAdmin, logout, quickAdminLogin } = useAuth();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const navigation = [
     { name: 'Overview', href: '/admin', icon: LayoutDashboard },
-    { name: 'Products & Loom', href: '/admin/products', icon: Package },
-    { name: 'Orders & Fulfillment', href: '/admin/orders', icon: ShoppingCart },
-    { name: 'Wholesale B2B', href: '/admin/wholesale', icon: Building2 },
-    { name: 'Collections', href: '/admin/collections', icon: Layers },
-    { name: 'Content & CMS', href: '/admin/content', icon: FileEdit },
-    { name: 'Store Settings', href: '/admin/settings', icon: Settings },
+    { name: 'Products & Inventory', href: '/admin/products', icon: Package },
+    { name: 'Collections & Categories', href: '/admin/collections', icon: Layers },
+    { name: 'Content & Site CMS', href: '/admin/content', icon: FileEdit },
+    { name: 'Orders & Coupons', href: '/admin/orders', icon: ShoppingCart },
+    { name: 'Inquiries & Subscribers', href: '/admin/wholesale', icon: MessageSquare },
+    { name: 'Settings & Backup', href: '/admin/settings', icon: Settings },
   ];
 
   if (!isAdmin) {
     return (
       <div className="min-h-screen bg-charcoal text-ivory-100 flex items-center justify-center p-4">
         <div className="w-full max-w-md bg-charcoal-dark border border-charcoal-muted p-8 rounded-3xl text-center space-y-6 shadow-2xl">
-          <div className="w-16 h-16 rounded-full bg-indigo/20 text-turmeric flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 rounded-full bg-brown/30 text-turmeric flex items-center justify-center mx-auto">
             <ShieldCheck className="w-8 h-8" />
           </div>
           <div>
             <h1 className="font-serif text-2xl font-medium text-ivory-50">
-              Curator Admin Authentication
+              Curator Admin Control Center
             </h1>
             <p className="text-xs text-ivory-200/70 mt-2 leading-relaxed">
-              This protected dashboard manages atelier inventory, order fulfillment, and wholesale contracts for Tantukala Designs.
+              Manage every product, collection, category, homepage video reel, artisan story, craft discipline, coupon, order, and setting without touching the codebase.
             </p>
           </div>
 
@@ -58,14 +55,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               onClick={quickAdminLogin}
               className="w-full py-3.5 rounded-xl bg-terracotta text-white font-semibold text-xs uppercase tracking-widest hover:bg-terracotta-dark transition-all shadow-md flex items-center justify-center space-x-2"
             >
-              <ShieldCheck className="w-4 h-4 text-turmeric" />
-              <span>Authenticate as Master Curator</span>
+              <ShieldCheck className="w-4 h-4 text-turmeric-light" />
+              <span>Enter Master Curator Panel</span>
             </button>
             <Link
               href="/"
               className="w-full block py-2 text-xs text-ivory-200/60 hover:text-white transition-colors"
             >
-              Return to Public Handloom Store
+              Return to Public Storefront
             </Link>
           </div>
         </div>
@@ -85,12 +82,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             >
               {isSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
-            <Link href="/admin" className="flex items-center space-x-2">
+            <Link href="/admin" className="flex items-center space-x-2.5">
               <span className="font-serif text-lg font-bold tracking-wider text-ivory-50">
                 TANTUKALA
               </span>
-              <span className="text-[10px] uppercase tracking-widest bg-indigo px-2 py-0.5 rounded text-white font-semibold">
-                Curator CMS
+              <span className="text-[10px] uppercase tracking-widest bg-terracotta px-2.5 py-0.5 rounded-full text-white font-semibold">
+                Master Admin CMS
               </span>
             </Link>
           </div>
@@ -99,9 +96,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <Link
               href="/"
               target="_blank"
-              className="flex items-center space-x-1.5 text-ivory-200/80 hover:text-turmeric transition-colors"
+              className="flex items-center space-x-1.5 text-ivory-200/80 hover:text-turmeric-light transition-colors"
             >
-              <span>Live Storefront</span>
+              <span>View Live Storefront</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </Link>
             <span className="text-charcoal-muted">|</span>
@@ -124,8 +121,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           }`}
         >
           <div className="space-y-1">
-            <span className="text-[10px] uppercase tracking-[0.2em] text-turmeric font-bold px-3 py-2 block">
-              Atelier Management
+            <span className="text-[10px] uppercase tracking-[0.2em] text-turmeric-light font-bold px-3 py-2 block">
+              Complete Site Control
             </span>
             {navigation.map((item) => {
               const Icon = item.icon;
@@ -149,9 +146,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             })}
           </div>
 
-          <div className="p-3 bg-charcoal rounded-xl border border-charcoal-muted text-[11px] text-ivory-200/60 space-y-1">
-            <p className="font-semibold text-ivory-100">Live Database Synced</p>
-            <p>Role: {user?.fullName}</p>
+          <div className="p-3.5 bg-charcoal rounded-2xl border border-charcoal-muted text-[11px] text-ivory-200/70 space-y-1">
+            <p className="font-semibold text-turmeric-light">100% No-Code Store Sync</p>
+            <p className="text-[10px] text-ivory-200/60">
+              All changes publish immediately to the live storefront.
+            </p>
+            <p className="pt-1 text-ivory-100/80">Curator: {user?.fullName}</p>
           </div>
         </aside>
 

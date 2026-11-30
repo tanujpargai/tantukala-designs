@@ -1,64 +1,23 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { CraftProcess } from '@/components/home/CraftProcess';
+import { store } from '@/lib/store';
+import { initialCraftDisciplines } from '@/lib/data/initialData';
+import { CraftDiscipline } from '@/types';
 
 export default function CraftPage() {
-  const craftDisciplines = [
-    {
-      title: 'Kachni & Bharni Silk Painting',
-      region: 'Jitwarpur & Ranti, Mithila, Bihar',
-      era: 'Sacred Nib & Brush Lineage',
-      desc: 'Painted freehand using fine nibs, bamboo quills, and mineral pigments on unbleached Tussar and Kora linen-silk. The two iconic streams — Kachni (micro-fine parallel contour hatching) and Bharni (warm clay, moss, and ochre color fills) — honor cosmological symbols such as the Vriksha Tree of Life, Jharokha arches, and Matsya Sacred Fish.',
-      materials: 'Hand-spun Bhagalpur Tussar silk, lampblack soot ink, clay terracotta, moss & ochre mineral pigments.',
-      image: '/media/p/bird-stole-2.jpg',
-      video: '/media/v/bird-stole.mp4',
-      shopCategory: 'cat-dupattas',
-    },
-    {
-      title: 'Gaja-Kamal Ceremonial Saree Art',
-      region: 'Madhubani & Bhagalpur, Bihar',
-      era: 'Courtyard Guild Tradition',
-      desc: 'Our 6.5-meter heirloom sarees are stretched across the studio floor and painted collaboratively by master women artists. Royal Airavata elephants draped in blooming lotus petals parade across the pallu, framed by intricate hand-checkered borders.',
-      materials: '100% wild forest Tussar silk, organic tamarind-seed & acacia gum pigment binders.',
-      image: '/media/p/saree-1.jpg',
-      video: '/media/v/saree-painting.mp4',
-      shopCategory: 'cat-sarees',
-    },
-    {
-      title: 'Kalpavriksha Earthen Wall Murals',
-      region: 'Mithila Courtyard Architecture, Bihar',
-      era: 'Ancestral Kohbar & Aripan Rites',
-      desc: 'Before Mithila art ever touched paper or silk, it lived on freshly plastered terracotta-clay walls. Our mural guild continues this monumental discipline — hand-painting sprawling white-and-ochre Trees of Life with nesting owls, sun-flowers, and forest birds.',
-      materials: 'Terracotta clay plaster, natural chalk-ivory & ochre washes, handmade squirrel-hair brushes.',
-      image: '/media/p/mural-1.jpg',
-      video: '/media/v/mural.mp4',
-      shopCategory: 'cat-madhubani',
-    },
-    {
-      title: 'Woven Bamboo Soop (Winnowing Platter) Art',
-      region: 'Darbhanga & Madhubani, Bihar',
-      era: 'Sacred Harvest & Chhath Vessels',
-      desc: 'Transforming the traditional hand-plaited bamboo winnowing basket (Soop) into sculptural wall art. Artisans prime the split-bamboo herringbone weave and paint blossoming terracotta boughs, lotus leaves, and songbirds.',
-      materials: 'Seasoned hand-split bamboo, rattan rim binding, natural mineral-acrylic sealants.',
-      image: '/media/p/sikki-1.jpg',
-      video: '/media/v/sikki-finished.mp4',
-      shopCategory: 'cat-living',
-    },
-    {
-      title: 'Miniature Folk Fauna on Seasoned Wood',
-      region: 'Mithila Atelier, Bihar',
-      era: 'Functional Tabletop Heirlooms',
-      desc: 'Bringing sacred storytelling to everyday dining. Smooth hardwood squares are hand-painted with charming Mithila fauna — rabbits, squirrels, swans, turtles, giraffes, and auspicious deities — finished with a heat-resistant matte seal.',
-      materials: 'Seasoned hardwood coasters, 000 miniature detail brushes, water-resistant archival varnish.',
-      image: '/media/p/coasters-1.jpg',
-      video: '/media/v/coasters.mp4',
-      shopCategory: 'cat-living',
-    },
-  ];
+  const [craftDisciplines, setCraftDisciplines] = useState<CraftDiscipline[]>(initialCraftDisciplines);
+
+  useEffect(() => {
+    const sync = () => setCraftDisciplines(store.getCraftDisciplines());
+    sync();
+    window.addEventListener('tantukala-store-updated', sync);
+    return () => window.removeEventListener('tantukala-store-updated', sync);
+  }, []);
 
   return (
     <div className="py-14 sm:py-24 bg-ivory-100 min-h-screen">
@@ -82,7 +41,7 @@ export default function CraftPage() {
             const isReversed = idx % 2 !== 0;
             return (
               <div
-                key={craft.title}
+                key={craft.id || craft.title}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center"
               >
                 {/* Visual Video + Still Pair (6 Cols) */}
@@ -94,6 +53,7 @@ export default function CraftPage() {
                   <div className="grid grid-cols-2 gap-4 items-stretch">
                     <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-craft border border-parchment-dark bg-brown">
                       <video
+                        key={craft.video}
                         src={craft.video}
                         poster={craft.image}
                         autoPlay

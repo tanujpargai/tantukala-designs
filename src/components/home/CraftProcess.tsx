@@ -1,53 +1,26 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowRight, CheckCircle2, Feather, Flame, Scissors, PackageCheck } from 'lucide-react';
+import { store } from '@/lib/store';
+import { initialCraftProcessSteps } from '@/lib/data/initialData';
+import { CraftProcessStep } from '@/types';
+
+const STEP_ICONS = [Feather, Flame, Scissors, PackageCheck];
 
 export const CraftProcess: React.FC = () => {
+  const [steps, setSteps] = useState<CraftProcessStep[]>(initialCraftProcessSteps);
   const [activeStep, setActiveStep] = useState(0);
 
-  const steps = [
-    {
-      number: '01',
-      title: 'Freehand Nib Tracing on Sheer Silk',
-      subtitle: 'Unbleached Tussar & Kora Linen',
-      desc: 'We begin with ethically harvested Bhagalpur Tussar silk and hand-spun Kora linen. Without industrial stencils, our master artists draw sacred fish (Matsya), cranes, and lotus outlines directly onto the cloth using fine nib pens.',
-      icon: Feather,
-      details: ['Wild Forest Tussar & Kora Silk Preparation', 'Freehand Metal Nib & Bamboo Quill Outlining', 'Zero Synthetic Stencils or Digital Prints'],
-      image: '/media/p/tracing-1.jpg',
-      video: '/media/v/tracing.mp4',
-    },
-    {
-      number: '02',
-      title: 'Kachni Linework & Earth Pigments',
-      subtitle: 'Micro-Fine Cross-Hatching',
-      desc: 'Once the primary contours set, artisans fill every fish scale, bird wing, and jharokha dome with thousands of parallel Kachni strokes and luminous Bharni washes of clay terracotta, moss green, and golden ochre.',
-      icon: Flame,
-      details: ['Rhythmic Parallel Kachni Hatching', 'Clay, Moss, Ochre & Lampblack Mineral Palette', 'Sun-Cured Botanical & Earth Binders'],
-      image: '/media/p/fish-linework-1.jpg',
-      video: '/media/v/fish-linework.mp4',
-    },
-    {
-      number: '03',
-      title: 'Collaborative Saree & Mandala Painting',
-      subtitle: 'Courtyard Guild Mastery',
-      desc: 'For ceremonial 6.5-meter Gaja-Kamal sarees and large lotus mandalas, two to four women artisans sit around the stretched textile in unison — harmonizing their brush tension across weeks of patient work.',
-      icon: Scissors,
-      details: ['Multi-Artisan Courtyard Collaboration', 'Checkered Madhubani Pallu & Border Detailing', 'Hand-Twisted Raw Silk Fringe Finishing'],
-      image: '/media/p/saree-1.jpg',
-      video: '/media/v/saree-painting.mp4',
-    },
-    {
-      number: '04',
-      title: 'Bamboo Soop, Wood & Archival Seal',
-      subtitle: 'Beyond Fabric Into Living Spaces',
-      desc: 'Alongside wearable silks, our artists hand-paint seasoned bamboo winnowing platters (Soop) and hardwood folk-fauna coasters. Every finished creation receives our woven Tantukala hallmark seal.',
-      icon: PackageCheck,
-      details: ['Hand-Plaited Bamboo Soop Priming & Painting', 'Water-Resistant Archival Wood Sealing', 'Woven Tantukala Provenance Label'],
-      image: '/media/p/sikki-3.jpg',
-      video: '/media/v/sikki-painting.mp4',
-    },
-  ];
+  useEffect(() => {
+    const sync = () => setSteps(store.getCraftSteps());
+    sync();
+    window.addEventListener('tantukala-store-updated', sync);
+    return () => window.removeEventListener('tantukala-store-updated', sync);
+  }, []);
+
+  const safeIdx = Math.min(activeStep, Math.max(0, steps.length - 1));
+  const current = steps[safeIdx] || initialCraftProcessSteps[0];
 
   return (
     <section className="py-24 sm:py-32 bg-parchment-light/40 border-y border-parchment">
@@ -68,11 +41,11 @@ export const CraftProcess: React.FC = () => {
         {/* Step Tabs / Indicators */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-12">
           {steps.map((s, idx) => {
-            const Icon = s.icon;
-            const isActive = activeStep === idx;
+            const Icon = STEP_ICONS[idx % STEP_ICONS.length];
+            const isActive = safeIdx === idx;
             return (
               <button
-                key={s.number}
+                key={s.id || s.number}
                 onClick={() => setActiveStep(idx)}
                 className={`p-4 sm:p-5 rounded-2xl text-left transition-all border ${
                   isActive
@@ -113,20 +86,20 @@ export const CraftProcess: React.FC = () => {
             <div className="lg:col-span-7 space-y-6">
               <div>
                 <span className="font-mono text-xs uppercase tracking-widest text-terracotta font-bold">
-                  Phase {steps[activeStep].number} of 04 • {steps[activeStep].subtitle}
+                  Phase {current.number} of 0{steps.length} • {current.subtitle}
                 </span>
                 <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-charcoal font-medium mt-1">
-                  {steps[activeStep].title}
+                  {current.title}
                 </h3>
               </div>
 
               <p className="text-sm text-charcoal/80 leading-relaxed font-light">
-                {steps[activeStep].desc}
+                {current.desc}
               </p>
 
               {/* Details List */}
               <div className="space-y-2.5 pt-2">
-                {steps[activeStep].details.map((item, i) => (
+                {current.details.map((item, i) => (
                   <div key={i} className="flex items-center space-x-2.5 text-xs text-charcoal/90">
                     <CheckCircle2 className="w-4 h-4 text-forest flex-shrink-0" />
                     <span>{item}</span>
@@ -143,7 +116,7 @@ export const CraftProcess: React.FC = () => {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
                 <span className="text-xs text-charcoal/60">
-                  Step {activeStep + 1} of {steps.length}
+                  Step {safeIdx + 1} of {steps.length}
                 </span>
               </div>
             </div>
@@ -152,9 +125,9 @@ export const CraftProcess: React.FC = () => {
             <div className="lg:col-span-5">
               <div className="relative aspect-[4/5] max-w-sm mx-auto rounded-2xl overflow-hidden bg-brown shadow-md border border-parchment-dark">
                 <video
-                  key={steps[activeStep].video}
-                  src={steps[activeStep].video}
-                  poster={steps[activeStep].image}
+                  key={current.video}
+                  src={current.video}
+                  poster={current.image}
                   autoPlay
                   loop
                   muted

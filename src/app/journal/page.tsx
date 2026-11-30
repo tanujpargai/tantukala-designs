@@ -1,13 +1,22 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Clock, BookOpen } from 'lucide-react';
+import { ArrowRight, Clock } from 'lucide-react';
 import { store } from '@/lib/store';
+import { initialJournalPosts } from '@/lib/data/initialData';
+import { JournalPost } from '@/types';
 
 export default function JournalPage() {
-  const posts = store.getJournalPosts();
+  const [posts, setPosts] = useState<JournalPost[]>(initialJournalPosts);
+
+  useEffect(() => {
+    const sync = () => setPosts(store.getJournalPosts().filter((p) => p.isPublished));
+    sync();
+    window.addEventListener('tantukala-store-updated', sync);
+    return () => window.removeEventListener('tantukala-store-updated', sync);
+  }, []);
 
   return (
     <div className="py-14 sm:py-24 bg-ivory-100 min-h-screen">
@@ -21,7 +30,7 @@ export default function JournalPage() {
             The Tantukala Journal
           </h1>
           <p className="text-sm text-charcoal/70 mt-3 font-light leading-relaxed">
-            Essays on Indian textile anthropology, organic pigment chemistry, and conversations from the weaving loom.
+            Essays on Indian textile anthropology, organic pigment chemistry, and conversations from the Mithila atelier.
           </p>
         </div>
 

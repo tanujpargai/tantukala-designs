@@ -2,11 +2,12 @@
 
 import React, { useState, useMemo, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Filter, SlidersHorizontal, ArrowUpDown, X, Sparkles } from 'lucide-react';
-import { Product, CraftType } from '@/types';
+import { SlidersHorizontal, ArrowUpDown, X } from 'lucide-react';
+import { Product, Category } from '@/types';
 import { ProductCard } from '@/components/ecommerce/ProductCard';
 import { QuickViewModal } from '@/components/ecommerce/QuickViewModal';
 import { store } from '@/lib/store';
+import { initialCategories } from '@/lib/data/initialData';
 
 function ShopContent() {
   const searchParams = useSearchParams();
@@ -14,16 +15,23 @@ function ShopContent() {
   const initialCraftParam = searchParams.get('craft');
 
   const [products, setProducts] = useState<Product[]>([]);
+  const [dbCategories, setDbCategories] = useState<Category[]>(initialCategories);
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategoryParam || 'all');
   const [selectedCraft, setSelectedCraft] = useState<string>(initialCraftParam || 'all');
   const [sortBy, setSortBy] = useState<string>('featured');
-  const [priceMax, setPriceMax] = useState<number>(25000);
+  const [priceMax, setPriceMax] = useState<number>(35000);
   const [onlyInStock, setOnlyInStock] = useState<boolean>(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState<boolean>(false);
 
   useEffect(() => {
-    setProducts(store.getProducts());
+    const sync = () => {
+      setProducts(store.getProducts());
+      setDbCategories(store.getCategories());
+    };
+    sync();
+    window.addEventListener('tantukala-store-updated', sync);
+    return () => window.removeEventListener('tantukala-store-updated', sync);
   }, []);
 
   useEffect(() => {
@@ -34,22 +42,13 @@ function ShopContent() {
 
   const categories = [
     { id: 'all', name: 'All Categories' },
-    { id: 'cat-madhubani', name: 'Madhubani Art Panels' },
-    { id: 'cat-sarees', name: 'Heritage Handloom Sarees' },
-    { id: 'cat-dupattas', name: 'Artisanal Dupattas & Stoles' },
-    { id: 'cat-living', name: 'Living & Interior Textiles' },
+    ...dbCategories.map((c) => ({ id: c.id, name: c.name })),
   ];
 
-  const craftTypes = [
-    'all',
-    'Madhubani Painting',
-    'Sujni Embroidery',
-    'Kantha Needlework',
-    'Rabari Mirrorwork',
-    'Jat Cross-Stitch',
-    'Bela Block Print',
-    'Chanderi Weaving',
-  ];
+  const craftTypes = useMemo(() => {
+    const unique = Array.from(new Set(products.map((p) => p.craftType).filter(Boolean)));
+    return ['all', ...unique];
+  }, [products]);
 
   const filteredProducts = useMemo(() => {
     return products
@@ -75,7 +74,7 @@ function ShopContent() {
   const resetFilters = () => {
     setSelectedCategory('all');
     setSelectedCraft('all');
-    setPriceMax(25000);
+    setPriceMax(35000);
     setOnlyInStock(false);
     setSortBy('featured');
   };
@@ -83,7 +82,7 @@ function ShopContent() {
   const hasActiveFilters =
     selectedCategory !== 'all' ||
     selectedCraft !== 'all' ||
-    priceMax < 25000 ||
+    priceMax < 35000 ||
     onlyInStock;
 
   return (
@@ -177,16 +176,16 @@ function ShopContent() {
               </div>
               <input
                 type="range"
-                min="3000"
-                max="25000"
+                min="2000"
+                max="35000"
                 step="500"
                 value={priceMax}
                 onChange={(e) => setPriceMax(Number(e.target.value))}
                 className="w-full accent-terracotta cursor-pointer"
               />
               <div className="flex justify-between text-[10px] text-charcoal/50 mt-1">
-                <span>₹3,000</span>
-                <span>₹25,000</span>
+                <span>₹2,000</span>
+                <span>₹35,000</span>
               </div>
             </div>
 

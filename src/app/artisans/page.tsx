@@ -1,13 +1,22 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight, MapPin, Award, Heart, Sparkles, Compass } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MapPin, Award, Heart } from 'lucide-react';
+import { store } from '@/lib/store';
 import { initialArtisans } from '@/lib/data/initialData';
+import { ArtisanStory } from '@/types';
 
 export default function ArtisansPage() {
-  const artisans = initialArtisans;
+  const [artisans, setArtisans] = useState<ArtisanStory[]>(initialArtisans);
+
+  useEffect(() => {
+    const sync = () => setArtisans(store.getArtisans());
+    sync();
+    window.addEventListener('tantukala-store-updated', sync);
+    return () => window.removeEventListener('tantukala-store-updated', sync);
+  }, []);
 
   return (
     <div className="py-14 sm:py-24 bg-ivory-100 min-h-screen">
@@ -30,7 +39,7 @@ export default function ArtisansPage() {
             Hands That Preserve Heritage
           </h1>
           <p className="text-sm text-charcoal/70 mt-3 font-light leading-relaxed">
-            Meet the master embroiderers, Mithila painters, and 5th-generation block printers whose lifetimes of devotion are stitched and painted into every Tantukala creation.
+            Meet the master Mithila painters, silk artists, and craftspeople whose lifetimes of devotion are painted and woven into every Tantukala creation.
           </p>
         </div>
 
@@ -118,7 +127,7 @@ export default function ArtisansPage() {
               Direct Patronage. Zero Middlemen. Total Dignity.
             </h2>
             <p className="text-xs sm:text-sm text-ivory-200/80 leading-relaxed font-light">
-              Every creation sold on Tantukala directly funds the artisan households in Bhusra, Dhamadka, and Jitwarpur. Compensation is disbursed upfront before the weaving begins, insulating artisan families from the volatility of commercial middlemen.
+              Every creation sold on Tantukala directly funds the artisan households in Jitwarpur, Ranti, and Darbhanga. Compensation is disbursed upfront before the brushwork begins, insulating artisan families from the volatility of commercial middlemen.
             </p>
             <div className="pt-4 flex flex-wrap justify-center gap-4">
               <Link

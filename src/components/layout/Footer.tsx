@@ -1,13 +1,26 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { store } from '@/lib/store';
+import { initialSiteSettings, initialCategories } from '@/lib/data/initialData';
 
 export const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<string | null>(null);
+  const [settings, setSettings] = useState(initialSiteSettings);
+  const [categories, setCategories] = useState(initialCategories);
+
+  useEffect(() => {
+    const sync = () => {
+      setSettings(store.getSettings());
+      setCategories(store.getCategories());
+    };
+    sync();
+    window.addEventListener('tantukala-store-updated', sync);
+    return () => window.removeEventListener('tantukala-store-updated', sync);
+  }, []);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,15 +37,16 @@ export const Footer: React.FC = () => {
           {/* Col 1: Brand Identity (5 Cols) */}
           <div className="md:col-span-5 space-y-4">
             <Link href="/" className="inline-block">
-              <span className="font-serif text-xl tracking-[0.18em] text-ivory-50">
-                TANTUKALA
+              <span className="font-serif text-xl tracking-[0.18em] text-ivory-50 uppercase">
+                {settings.brandName.split(' ')[0] || 'TANTUKALA'}
               </span>
             </Link>
             <p className="text-xs text-ivory-100/70 max-w-xs leading-relaxed font-light">
-              Contemporary Indian craft house preserving freehand Mithila silk painting and traditional handloom heritage.
+              {settings.footerBio ||
+                'Contemporary Indian craft house preserving freehand Mithila silk painting and traditional handloom heritage.'}
             </p>
             <p className="text-xs text-ivory-100/60 font-light">
-              care@tantukaladesigns.com &bull; +91 93199 27100
+              {settings.supportEmail} &bull; {settings.supportPhone}
             </p>
           </div>
 
@@ -44,8 +58,13 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs text-ivory-100/75 font-light">
               <li><Link href="/shop" className="hover:text-ivory-50 transition-colors">Shop All</Link></li>
               <li><Link href="/collections" className="hover:text-ivory-50 transition-colors">Collections</Link></li>
-              <li><Link href="/shop?category=cat-dupattas" className="hover:text-ivory-50 transition-colors">Silk Stoles</Link></li>
-              <li><Link href="/shop?category=cat-sarees" className="hover:text-ivory-50 transition-colors">Handloom Sarees</Link></li>
+              {categories.slice(0, 4).map((cat) => (
+                <li key={cat.id}>
+                  <Link href={`/shop?category=${cat.id}`} className="hover:text-ivory-50 transition-colors">
+                    {cat.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -91,10 +110,11 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-ivory-100/50 font-light gap-4">
-          <span>&copy; {new Date().getFullYear()} Tantukala Designs. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} {settings.brandName}. All rights reserved.</span>
           <div className="flex items-center space-x-6">
             <Link href="/contact" className="hover:text-ivory-100 transition-colors">Shipping &amp; Returns</Link>
             <Link href="/account" className="hover:text-ivory-100 transition-colors">Account</Link>
+            <Link href="/admin" className="hover:text-turmeric-light transition-colors">Curator Admin</Link>
           </div>
         </div>
       </div>

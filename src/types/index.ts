@@ -32,7 +32,7 @@ export interface Product {
   categoryName: string;
   collectionId: string;
   collectionName: string;
-  craftType: CraftType;
+  craftType: CraftType | string;
   regionProvenance: string;
   material: string;
   artisanNotes: string;
@@ -162,6 +162,28 @@ export interface WholesaleEnquiry {
   createdAt: string;
 }
 
+export interface ContactInquiry {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  subject: string;
+  message: string;
+  status: 'new' | 'replied' | 'archived';
+  internalNotes?: string;
+  createdAt: string;
+}
+
+export interface Coupon {
+  id: string;
+  code: string;
+  type: 'percent' | 'fixed';
+  value: number;
+  minOrderAmount: number;
+  description: string;
+  isActive: boolean;
+}
+
 export interface ArtisanStory {
   id: string;
   name: string;
@@ -193,6 +215,134 @@ export interface JournalPost {
   publishedAt: string;
 }
 
+export interface HeroReel {
+  id: string;
+  label: string;
+  tag: string;
+  video: string;
+  poster: string;
+  caption: string;
+  href: string;
+}
+
+export interface CompanionVideoCard {
+  id: string;
+  eyebrow: string;
+  title: string;
+  video: string;
+  poster: string;
+  href: string;
+}
+
+export interface ProvenanceHighlight {
+  title: string;
+  subtitle: string;
+}
+
+export interface SpotlightDoorway {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  image: string;
+  video: string;
+  buttonText: string;
+  href: string;
+}
+
+export interface QuickDestination {
+  id: string;
+  label: string;
+  desc: string;
+  image: string;
+  href: string;
+}
+
+export interface HomepageContent {
+  crestTitle: string;
+  crestSubtitle: string;
+  miniThumbnails: string[];
+  eyebrow: string;
+  headlineLine1: string;
+  headlineLine2: string;
+  headlineAccent: string;
+  description: string;
+  primaryCtaText: string;
+  primaryCtaHref: string;
+  secondaryCtaText: string;
+  secondaryCtaHref: string;
+  provenanceHighlights: ProvenanceHighlight[];
+  heroReels: HeroReel[];
+  companionReels: CompanionVideoCard[];
+  spotlightEyebrow: string;
+  spotlightQuote: string;
+  spotlightDoorways: SpotlightDoorway[];
+  quickDestinations: QuickDestination[];
+}
+
+export interface CraftDiscipline {
+  id: string;
+  title: string;
+  region: string;
+  era: string;
+  desc: string;
+  materials: string;
+  image: string;
+  video: string;
+  shopCategory: string;
+}
+
+export interface CraftProcessStep {
+  id: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  desc: string;
+  details: string[];
+  image: string;
+  video: string;
+}
+
+export interface PatternArchiveItem {
+  id: string;
+  name: string;
+  regionalOrigin: string;
+  centuryOrigin: string;
+  symbolism: string;
+  pigmentRecipe: string;
+  lineworkTechnique: string;
+  quote: string;
+  videoUrl: string;
+  posterUrl: string;
+}
+
+export interface StoryPrinciple {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface StoryPageContent {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  videoUrl: string;
+  videoPoster: string;
+  secondaryImage: string;
+  ethosEyebrow: string;
+  ethosTitle: string;
+  paragraphs: string[];
+  covenantEyebrow: string;
+  covenantTitle: string;
+  principles: StoryPrinciple[];
+}
+
+export interface FAQItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export interface SiteSettings {
   brandName: string;
   tagline: string;
@@ -206,4 +356,7 @@ export interface SiteSettings {
   announcementActive: boolean;
   announcementText: string;
   announcementLink: string;
+  footerBio?: string;
+  workingHours?: string;
+  studioLocations?: string[];
 }

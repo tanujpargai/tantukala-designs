@@ -1,25 +1,37 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Sparkles, ArrowRight, Compass, ShieldCheck, Heart } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { BrandCampaign } from '@/components/home/BrandCampaign';
+import { store } from '@/lib/store';
+import { initialStoryContent } from '@/lib/data/initialData';
+import { StoryPageContent } from '@/types';
 
 export default function StoryPage() {
+  const [story, setStory] = useState<StoryPageContent>(initialStoryContent);
+
+  useEffect(() => {
+    const sync = () => setStory(store.getStoryContent());
+    sync();
+    window.addEventListener('tantukala-store-updated', sync);
+    return () => window.removeEventListener('tantukala-store-updated', sync);
+  }, []);
+
   return (
     <div className="py-14 sm:py-24 bg-ivory-100 min-h-screen">
       <div className="max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-xs uppercase tracking-[0.25em] text-terracotta font-semibold block mb-2">
-            The Tantukala Genesis
+            {story.eyebrow}
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-medium text-charcoal">
-            Threads of a Living Heritage
+            {story.title}
           </h1>
           <p className="text-sm text-charcoal/70 mt-3 font-light leading-relaxed">
-            Where ancestral craftsmanship meets contemporary editorial living.
+            {story.subtitle}
           </p>
         </div>
 
@@ -28,8 +40,9 @@ export default function StoryPage() {
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
             <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-brown shadow-craft border border-parchment-dark">
               <video
-                src="/media/v/mural.mp4"
-                poster="/media/p/mural-1.jpg"
+                key={story.videoUrl}
+                src={story.videoUrl}
+                poster={story.videoPoster}
                 autoPlay
                 loop
                 muted
@@ -39,8 +52,8 @@ export default function StoryPage() {
             </div>
             <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-parchment shadow-craft border border-parchment mt-8">
               <Image
-                src="/media/p/lotus-1.jpg"
-                alt="Collaborative Kamal Lotus Mandala Painting in Studio"
+                src={story.secondaryImage}
+                alt={story.title}
                 fill
                 sizes="(max-width: 1024px) 50vw, 25vw"
                 className="object-cover"
@@ -50,21 +63,15 @@ export default function StoryPage() {
 
           <div className="lg:col-span-6 space-y-6">
             <span className="text-xs uppercase tracking-[0.2em] text-turmeric font-semibold block">
-              Our Founding Ethos
+              {story.ethosEyebrow}
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-charcoal font-medium">
-              A Living Continuum, Not a Museum Relic
+              {story.ethosTitle}
             </h2>
             <div className="space-y-4 text-xs sm:text-sm text-charcoal/80 leading-relaxed font-light">
-              <p>
-                In the Sanskrit lexicon, <em>Tantu</em> (तन्तु) represents the primordial warp thread — the sacred filament that binds cosmos, human heart, and physical memory. <em>Kala</em> (कला) is the disciplined artistic mastery of hand and spirit. Together, <strong>Tantukala</strong> translates to the timeless art of the thread.
-              </p>
-              <p>
-                Founded to bridge the quiet village courtyards of Bihar, Gujarat, and Bengal with discerning collectors worldwide, Tantukala operates not as a commercial middleman, but as an intentional craft house.
-              </p>
-              <p>
-                We reject the rushed pace of mechanized fast fashion. Each handloom drape, embroidered stole, and painted panel is allowed the time it naturally requires: weeks of patient pit-loom tensioning, months of delicate needlework, and days of natural indigo curing in the desert sun.
-              </p>
+              {story.paragraphs.map((p, idx) => (
+                <p key={idx}>{p}</p>
+              ))}
             </div>
           </div>
         </div>
@@ -73,37 +80,29 @@ export default function StoryPage() {
         <div className="bg-charcoal text-ivory-100 rounded-3xl p-8 sm:p-14 mb-24">
           <div className="max-w-2xl mx-auto text-center mb-12">
             <span className="text-xs uppercase tracking-[0.25em] text-turmeric font-semibold block mb-2">
-              Our Sacred Covenant
+              {story.covenantEyebrow}
             </span>
             <h3 className="font-serif text-2xl sm:text-4xl font-medium text-ivory-50">
-              Three Uncompromising Principles
+              {story.covenantTitle}
             </h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-ivory-200/80 leading-relaxed">
-            <div className="p-6 rounded-2xl bg-charcoal-dark border border-charcoal-muted">
-              <span className="font-serif text-2xl text-turmeric font-bold block mb-2">01</span>
-              <h4 className="font-serif text-base text-ivory-50 font-semibold mb-2">Pure Provenance</h4>
-              <p>
-                Zero synthetic fibers. We work exclusively with certified wild forest Tussar silk, pure mulberry silk, indigenous Desi wool, and hand-spun unbleached Kora cotton.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-charcoal-dark border border-charcoal-muted">
-              <span className="font-serif text-2xl text-terracotta font-bold block mb-2">02</span>
-              <h4 className="font-serif text-base text-ivory-50 font-semibold mb-2">Artisan Dignity</h4>
-              <p>
-                Artisans are credited by name and community. Fair-wage compensation is disbursed upfront before production begins, ensuring economic stability in rural craft hamlets.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-charcoal-dark border border-charcoal-muted">
-              <span className="font-serif text-2xl text-indigo-light font-bold block mb-2">03</span>
-              <h4 className="font-serif text-base text-ivory-50 font-semibold mb-2">Generational Life</h4>
-              <p>
-                Our creations are structural heirlooms designed to be worn, loved, displayed, and passed down across generations with timeless elegance.
-              </p>
-            </div>
+            {story.principles.map((pr, idx) => (
+              <div key={idx} className="p-6 rounded-2xl bg-charcoal-dark border border-charcoal-muted">
+                <span
+                  className={`font-serif text-2xl font-bold block mb-2 ${
+                    idx === 0 ? 'text-turmeric' : idx === 1 ? 'text-terracotta' : 'text-turmeric-light'
+                  }`}
+                >
+                  {pr.number}
+                </span>
+                <h4 className="font-serif text-base text-ivory-50 font-semibold mb-2">
+                  {pr.title}
+                </h4>
+                <p>{pr.description}</p>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -118,7 +117,7 @@ export default function StoryPage() {
             Explore the Creations of Our Artisans
           </h3>
           <p className="text-xs text-charcoal/70">
-            Every piece you select helps sustain an endangered Indian weaving lineage.
+            Every piece you select helps sustain an endangered Indian weaving and painting lineage.
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-4">
             <Link

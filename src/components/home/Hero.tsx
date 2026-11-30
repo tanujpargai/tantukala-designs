@@ -1,53 +1,31 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Play, Eye } from 'lucide-react';
-
-const HERO_REELS = [
-  {
-    id: 'vriksha',
-    label: 'Vriksha & Parrots Stole',
-    tag: 'Hand-Painted Linen-Silk',
-    video: '/media/v/bird-stole.mp4',
-    poster: '/media/p/bird-stole-1.jpg',
-    caption: 'Freehand Kachni banyan leaves, ochre jackfruit clusters & twin folk parrots.',
-    href: '/product/tree-of-life-sacred-mithila-art-panel',
-  },
-  {
-    id: 'jharokha',
-    label: 'Jharokha Parakeet Silk',
-    tag: 'Pure Tussar Drape',
-    video: '/media/v/birdcage-stole.mp4',
-    poster: '/media/p/birdcage-1.jpg',
-    caption: 'Arched temple domes & soaring parakeets on warm clay-peach Tussar silk.',
-    href: '/product/nomadic-rabari-hand-mirrored-stole',
-  },
-  {
-    id: 'mural',
-    label: 'Kalpavriksha Clay Mural',
-    tag: 'Live Atelier Wall Art',
-    video: '/media/v/mural.mp4',
-    poster: '/media/p/mural-1.jpg',
-    caption: 'Two master artists painting the sacred Tree of Life on an earthen clay wall.',
-    href: '/craft',
-  },
-  {
-    id: 'matsya',
-    label: 'Matsya Riverine Tussar',
-    tag: 'Kachni Sacred Fish',
-    video: '/media/v/peach-fish-stole.mp4',
-    poster: '/media/p/peach-fish-2.jpg',
-    caption: 'Monumental sacred fish swimming through white river currents on taupe-ochre silk.',
-    href: '/product/kutch-jat-counted-cross-stitch-stole',
-  },
-];
+import { store } from '@/lib/store';
+import { initialHomepageContent } from '@/lib/data/initialData';
+import { HomepageContent } from '@/types';
 
 export const Hero: React.FC = () => {
+  const [content, setContent] = useState<HomepageContent>(initialHomepageContent);
   const [activeReelIdx, setActiveReelIdx] = useState(0);
   const [hoveredPanel, setHoveredPanel] = useState<'main' | 'top' | 'bottom' | null>(null);
-  const activeReel = HERO_REELS[activeReelIdx];
+
+  useEffect(() => {
+    const sync = () => setContent(store.getHomepageContent());
+    sync();
+    window.addEventListener('tantukala-store-updated', sync);
+    return () => window.removeEventListener('tantukala-store-updated', sync);
+  }, []);
+
+  const reels = content.heroReels.length > 0 ? content.heroReels : initialHomepageContent.heroReels;
+  const safeIdx = Math.min(activeReelIdx, reels.length - 1);
+  const activeReel = reels[safeIdx];
+
+  const topCompanion = content.companionReels[0] || initialHomepageContent.companionReels[0];
+  const bottomCompanion = content.companionReels[1] || initialHomepageContent.companionReels[1];
 
   const mainVideoRef = useRef<HTMLVideoElement | null>(null);
   const topVideoRef = useRef<HTMLVideoElement | null>(null);
@@ -84,23 +62,19 @@ export const Hero: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-[10px] uppercase tracking-[0.24em] text-terracotta font-semibold block">
-                    Mithila Craft House &bull; Estd. Bihar
+                    {content.crestTitle}
                   </span>
                   <span className="font-serif text-sm text-charcoal">
-                    Hand-Painted Tussar Silks, Sarees &amp; Bamboo Craft
+                    {content.crestSubtitle}
                   </span>
                 </div>
               </div>
 
               {/* 3 Miniature Thumbnails of Signature Works */}
               <div className="hidden sm:flex items-center -space-x-2">
-                {[
-                  '/media/p/birdcage-1.jpg',
-                  '/media/p/peach-fish-2.jpg',
-                  '/media/p/sikki-1.jpg',
-                ].map((thumb, i) => (
+                {content.miniThumbnails.slice(0, 3).map((thumb, i) => (
                   <div
-                    key={thumb}
+                    key={`${thumb}-${i}`}
                     className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-ivory-100 shadow-xs bg-parchment"
                     style={{ zIndex: 3 - i }}
                   >
@@ -113,34 +87,34 @@ export const Hero: React.FC = () => {
             {/* Middle-Left: Core Editorial Headline & Story */}
             <div className="space-y-5 my-auto py-2">
               <span className="text-[11px] uppercase tracking-[0.28em] font-semibold text-terracotta block">
-                Threads of a Living Heritage &bull; Mithila Atelier
+                {content.eyebrow}
               </span>
 
               <h1 className="font-serif text-4xl sm:text-5xl xl:text-[64px] font-normal tracking-tight text-charcoal leading-[1.06]">
-                An Art Drawn <br />
-                &amp; Woven Through{' '}
-                <span className="italic font-light text-terracotta">Generations.</span>
+                {content.headlineLine1} <br />
+                {content.headlineLine2}{' '}
+                <span className="italic font-light text-terracotta">{content.headlineAccent}</span>
               </h1>
 
               <p className="text-sm sm:text-base text-charcoal/80 max-w-lg font-light leading-relaxed">
-                Every thread carries a story. Every freehand Kachni stroke preserves a memory. Discover hand-painted Bhagalpur Tussar silk stoles, ceremonial Gaja-Kamal sarees, and woven bamboo heirlooms crafted directly in our Mithila studio.
+                {content.description}
               </p>
 
               {/* Primary & Secondary CTAs */}
               <div className="pt-2 flex flex-wrap items-center gap-6">
                 <Link
-                  href="/shop"
+                  href={content.primaryCtaHref || '/shop'}
                   className="px-8 py-4 bg-brown text-ivory-50 text-[11px] uppercase tracking-[0.22em] font-medium hover:bg-terracotta transition-colors inline-flex items-center space-x-3 group shadow-xs"
                 >
-                  <span>Explore Collection</span>
+                  <span>{content.primaryCtaText}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </Link>
 
                 <Link
-                  href="/craft"
+                  href={content.secondaryCtaHref || '/craft'}
                   className="text-[11px] uppercase tracking-[0.22em] font-medium text-charcoal hover:text-terracotta transition-colors border-b border-charcoal/35 hover:border-terracotta pb-1"
                 >
-                  Witness The Process
+                  {content.secondaryCtaText}
                 </Link>
               </div>
             </div>
@@ -152,12 +126,12 @@ export const Hero: React.FC = () => {
                   Select Atelier Study (Hover Frame to Play):
                 </span>
                 <div className="flex flex-wrap gap-2">
-                  {HERO_REELS.map((reel, idx) => (
+                  {reels.map((reel, idx) => (
                     <button
                       key={reel.id}
                       onClick={() => setActiveReelIdx(idx)}
                       className={`px-3.5 py-2 rounded-full text-xs transition-all flex items-center space-x-1.5 ${
-                        activeReelIdx === idx
+                        safeIdx === idx
                           ? 'bg-brown text-ivory-50 font-medium shadow-xs'
                           : 'bg-ivory-50/85 text-charcoal/75 border border-parchment hover:border-terracotta'
                       }`}
@@ -171,18 +145,18 @@ export const Hero: React.FC = () => {
 
               {/* 3 Compact Provenance Highlights */}
               <div className="grid grid-cols-3 gap-4 pt-2 text-xs">
-                <div>
-                  <span className="font-serif font-semibold text-charcoal block">100% Hand-Painted</span>
-                  <span className="text-[11px] text-charcoal/65">Freehand Kachni nib &amp; brush</span>
-                </div>
-                <div>
-                  <span className="font-serif font-semibold text-terracotta block">Pure Tussar &amp; Linen</span>
-                  <span className="text-[11px] text-charcoal/65">Unbleached Bhagalpur silks</span>
-                </div>
-                <div>
-                  <span className="font-serif font-semibold text-forest block">Direct Guild</span>
-                  <span className="text-[11px] text-charcoal/65">Signed by Mithila artisans</span>
-                </div>
+                {content.provenanceHighlights.slice(0, 3).map((item, idx) => (
+                  <div key={idx}>
+                    <span
+                      className={`font-serif font-semibold block ${
+                        idx === 1 ? 'text-terracotta' : idx === 2 ? 'text-forest' : 'text-charcoal'
+                      }`}
+                    >
+                      {item.title}
+                    </span>
+                    <span className="text-[11px] text-charcoal/65">{item.subtitle}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -241,17 +215,18 @@ export const Hero: React.FC = () => {
 
               {/* Right Stacked Companion Reels (42% width) — Each plays ONLY when hovered */}
               <div className="w-full sm:w-[42%] flex flex-col gap-4 h-[440px] sm:h-full">
-                {/* Top Companion: Kalpavriksha Clay Wall Mural */}
+                {/* Top Companion */}
                 <Link
-                  href="/craft"
+                  href={topCompanion.href}
                   onMouseEnter={() => handlePlay(topVideoRef, 'top')}
                   onMouseLeave={() => handlePause(topVideoRef)}
                   className="relative flex-1 rounded-2xl overflow-hidden border border-parchment-dark shadow-craft bg-terracotta group"
                 >
                   <video
                     ref={topVideoRef}
-                    src="/media/v/mural.mp4"
-                    poster="/media/p/mural-1.jpg"
+                    key={topCompanion.video}
+                    src={topCompanion.video}
+                    poster={topCompanion.poster}
                     loop
                     muted
                     playsInline
@@ -268,25 +243,26 @@ export const Hero: React.FC = () => {
                   </span>
                   <div className="absolute bottom-3.5 left-3.5 right-3.5 text-ivory-50">
                     <span className="text-[9px] uppercase tracking-widest text-turmeric-light font-semibold block">
-                      Clay Wall Tradition
+                      {topCompanion.eyebrow}
                     </span>
                     <span className="font-serif text-sm font-normal block">
-                      Kalpavriksha Mural
+                      {topCompanion.title}
                     </span>
                   </div>
                 </Link>
 
-                {/* Bottom Companion: Gaja-Kamal Saree Brushwork */}
+                {/* Bottom Companion */}
                 <Link
-                  href="/product/sujni-embroidered-tussar-silk-saree"
+                  href={bottomCompanion.href}
                   onMouseEnter={() => handlePlay(bottomVideoRef, 'bottom')}
                   onMouseLeave={() => handlePause(bottomVideoRef)}
                   className="relative flex-1 rounded-2xl overflow-hidden border border-parchment-dark shadow-craft bg-forest group"
                 >
                   <video
                     ref={bottomVideoRef}
-                    src="/media/v/saree-painting.mp4"
-                    poster="/media/p/saree-1.jpg"
+                    key={bottomCompanion.video}
+                    src={bottomCompanion.video}
+                    poster={bottomCompanion.poster}
                     loop
                     muted
                     playsInline
@@ -303,10 +279,10 @@ export const Hero: React.FC = () => {
                   </span>
                   <div className="absolute bottom-3.5 left-3.5 right-3.5 text-ivory-50">
                     <span className="text-[9px] uppercase tracking-widest text-turmeric-light font-semibold block">
-                      Bridal Tussar Silk
+                      {bottomCompanion.eyebrow}
                     </span>
                     <span className="font-serif text-sm font-normal block">
-                      Gaja-Kamal Saree
+                      {bottomCompanion.title}
                     </span>
                   </div>
                 </Link>

@@ -1,30 +1,40 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Product } from '@/types';
+import { Product, Category } from '@/types';
 import { ProductCard } from '@/components/ecommerce/ProductCard';
 import { QuickViewModal } from '@/components/ecommerce/QuickViewModal';
-import { initialProducts } from '@/lib/data/initialData';
+import { store } from '@/lib/store';
+import { initialProducts, initialCategories } from '@/lib/data/initialData';
 
 export const Bestsellers: React.FC = () => {
+  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [categories, setCategories] = useState<Category[]>(initialCategories);
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [pageIndex, setPageIndex] = useState<number>(0);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
-  const categories = [
+  useEffect(() => {
+    const sync = () => {
+      setProducts(store.getProducts().filter((p) => p.isPublished));
+      setCategories(store.getCategories());
+    };
+    sync();
+    window.addEventListener('tantukala-store-updated', sync);
+    return () => window.removeEventListener('tantukala-store-updated', sync);
+  }, []);
+
+  const filterTabs = [
     { id: 'all', name: 'All Works' },
-    { id: 'cat-dupattas', name: 'Silk Stoles' },
-    { id: 'cat-sarees', name: 'Handloom Sarees' },
-    { id: 'cat-madhubani', name: 'Art Panels' },
-    { id: 'cat-living', name: 'Living & Bamboo' },
+    ...categories.map((c) => ({ id: c.id, name: c.name })),
   ];
 
   const filtered =
     activeCategory === 'all'
-      ? initialProducts
-      : initialProducts.filter((p) => p.categoryId === activeCategory);
+      ? products
+      : products.filter((p) => p.categoryId === activeCategory);
 
   const pageSize = 4;
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -52,7 +62,7 @@ export const Bestsellers: React.FC = () => {
 
           {/* Interactive Category Filter Buttons */}
           <div className="flex flex-wrap items-center gap-2">
-            {categories.map((cat) => (
+            {filterTabs.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => handleCategoryChange(cat.id)}
@@ -116,7 +126,7 @@ export const Bestsellers: React.FC = () => {
               href="/shop"
               className="px-7 py-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-ivory-50 text-[11px] uppercase tracking-[0.2em] font-medium transition-colors inline-flex items-center space-x-2 group shadow-xs"
             >
-              <span>Shop All Works ({initialProducts.length})</span>
+              <span>Shop All Works ({products.length})</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>

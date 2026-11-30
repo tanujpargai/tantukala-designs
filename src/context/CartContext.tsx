@@ -2,6 +2,8 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { CartItem, Product, ProductVariant } from '@/types';
+import { store } from '@/lib/store';
+import { initialSiteSettings } from '@/lib/data/initialData';
 
 interface CartContextType {
   items: CartItem[];
@@ -28,8 +30,6 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 const CART_STORAGE_KEY = 'tantukala_cart_v1';
-const FREE_SHIPPING_THRESHOLD = 4999;
-const STANDARD_SHIPPING_FEE = 199;
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [items, setItems] = useState<CartItem[]>([]);
@@ -38,8 +38,17 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [discountPercent, setDiscountPercent] = useState(0);
   const [flatDiscount, setFlatDiscount] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [settings, setSettings] = useState(initialSiteSettings);
 
-  // Load from localStorage on mount
+  // Sync dynamic shipping rules from store
+  useEffect(() => {
+    const sync = () => setSettings(store.getSettings());
+    sync();
+    window.addEventListener('tantukala-store-updated', sync);
+    return () => window.removeEventListener('tantukala-store-updated', sync);
+  }, []);
+
+  // Load cart from localStorage on mount
   useEffect(() => {
     try {
       const stored = localStorage.getItem(CART_STORAGE_KEY);
@@ -53,7 +62,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  // Save to localStorage
+  // Save cart to localStorage
   useEffect(() => {
     if (!isLoaded) return;
     try {
@@ -130,21 +139,41 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setFlatDiscount(0);
   };
 
+  const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
+  const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
+
   const applyCoupon = (code: string) => {
     const clean = code.trim().toUpperCase();
-    if (clean === 'HERITAGE10') {
-      setCouponCode('HERITAGE10');
-      setDiscountPercent(10);
+    const activeCoupons = store.getCoupons().filter((c) => c.isActive);
+    const match = activeCoupons.find((c) => c.code.toUpperCase() === clean);
+
+    if (!match) {
+      const sampleCodes = activeCoupons.map((c) => c.code).join(', ');
+      return {
+        success: false,
+        message: sampleCodes
+          ? `Invalid promotional code. Active codes: ${sampleCodes}`
+          : 'Invalid promotional code.',
+      };
+    }
+
+    if (match.minOrderAmount > 0 && subtotal < match.minOrderAmount) {
+      return {
+        success: false,
+        message: `Coupon ${match.code} requires a minimum order of ₹${match.minOrderAmount.toLocaleString('en-IN')}.`,
+      };
+    }
+
+    setCouponCode(match.code);
+    if (match.type === 'percent') {
+      setDiscountPercent(match.value);
       setFlatDiscount(0);
-      return { success: true, message: '10% Heritage discount applied!' };
-    }
-    if (clean === 'TANTU500') {
-      setCouponCode('TANTU500');
-      setFlatDiscount(500);
+      return { success: true, message: `${match.value}% discount (${match.code}) applied!` };
+    } else {
+      setFlatDiscount(match.value);
       setDiscountPercent(0);
-      return { success: true, message: '₹500 Artisan concession applied!' };
+      return { success: true, message: `₹${match.value.toLocaleString('en-IN')} discount (${match.code}) applied!` };
     }
-    return { success: false, message: 'Invalid promotional code. Try HERITAGE10 or TANTU500.' };
   };
 
   const removeCoupon = () => {
@@ -153,17 +182,21 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setFlatDiscount(0);
   };
 
-  const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
-
   const calculatedDiscount =
-    discountPercent > 0 ? (subtotal * discountPercent) / 100 : flatDiscount > 0 ? Math.min(flatDiscount, subtotal) : 0;
+    discountPercent > 0
+      ? Math.round((subtotal * discountPercent) / 100)
+      : flatDiscount > 0
+      ? Math.min(flatDiscount, subtotal)
+      : 0;
 
-  const shippingFee = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : STANDARD_SHIPPING_FEE;
+  const freeThreshold = settings.freeShippingThreshold ?? 4999;
+  const standardRate = settings.standardShippingRate ?? 199;
+
+  const shippingFee = subtotal >= freeThreshold || subtotal === 0 ? 0 : standardRate;
   const total = Math.max(0, subtotal - calculatedDiscount + shippingFee);
 
-  const amountNeededForFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
-  const freeShippingProgress = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+  const amountNeededForFreeShipping = Math.max(0, freeThreshold - subtotal);
+  const freeShippingProgress = Math.min(100, Math.round((subtotal / Math.max(1, freeThreshold)) * 100));
 
   return (
     <CartContext.Provider
@@ -184,7 +217,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         couponCode,
         applyCoupon,
         removeCoupon,
-        freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
+        freeShippingThreshold: freeThreshold,
         amountNeededForFreeShipping,
         freeShippingProgress,
       }}

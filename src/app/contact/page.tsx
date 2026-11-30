@@ -1,10 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, HelpCircle } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Phone, Mail, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react';
+import { store } from '@/lib/store';
+import { initialSiteSettings, initialFaqs } from '@/lib/data/initialData';
+import { SiteSettings, FAQItem } from '@/types';
 
 export default function ContactPage() {
+  const [settings, setSettings] = useState<SiteSettings>(initialSiteSettings);
+  const [faqs, setFaqs] = useState<FAQItem[]>(initialFaqs);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -15,32 +20,30 @@ export default function ContactPage() {
 
   const [isSent, setIsSent] = useState(false);
 
+  useEffect(() => {
+    const sync = () => {
+      setSettings(store.getSettings());
+      setFaqs(store.getFaqs());
+    };
+    sync();
+    window.addEventListener('tantukala-store-updated', sync);
+    return () => window.removeEventListener('tantukala-store-updated', sync);
+  }, []);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    store.createContactInquiry({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      subject: formData.subject,
+      message: formData.message,
+    });
     setIsSent(true);
     setTimeout(() => {
       setFormData({ name: '', email: '', phone: '', subject: 'General Craft Inquiry', message: '' });
-    }, 2000);
+    }, 1500);
   };
-
-  const faqs = [
-    {
-      q: 'How do I care for my hand-embroidered Sujni or Kantha silk?',
-      a: 'We recommend professional dry cleaning for all wild Tussar silks and hand-stitched pieces. Always store wrapped in unbleached breathable muslin away from direct sunlight.',
-    },
-    {
-      q: 'Are Tantukala products authentic handloom certified?',
-      a: 'Yes. Every handloom creation carries tested natural fiber assurances and our studio seal of authenticity indicating artisan cooperative provenance.',
-    },
-    {
-      q: 'Do you ship internationally?',
-      a: 'Yes, we ship globally via express insured air courier. International delivery typically takes 6 to 10 business days.',
-    },
-    {
-      q: 'Can I commission a custom Madhubani panel or specific colorway?',
-      a: 'Yes, our master artists accept limited bespoke commissions throughout the year. Please contact us via this form or through our wholesale desk.',
-    },
-  ];
 
   return (
     <div className="py-14 sm:py-24 bg-ivory-100 min-h-screen">
@@ -51,7 +54,7 @@ export default function ContactPage() {
             Atelier &amp; Client Services
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-medium text-charcoal">
-            Connect with Tantukala
+            Connect with {settings.brandName}
           </h1>
           <p className="text-sm text-charcoal/70 mt-3 font-light leading-relaxed">
             Whether inquiring about a specific weave, arranging a private studio appointment, or exploring custom heirloom commissions, our curatorial team is at your service.
@@ -69,8 +72,11 @@ export default function ContactPage() {
                   <Phone className="w-4 h-4 text-terracotta flex-shrink-0 mt-1" />
                   <div>
                     <strong className="block text-charcoal font-medium">Concierge Telephone</strong>
-                    <a href="tel:+919319927100" className="hover:text-terracotta transition-colors">
-                      +91 93199 27100
+                    <a
+                      href={`tel:${settings.supportPhone.replace(/\s+/g, '')}`}
+                      className="hover:text-terracotta transition-colors"
+                    >
+                      {settings.supportPhone}
                     </a>
                   </div>
                 </div>
@@ -79,8 +85,11 @@ export default function ContactPage() {
                   <Mail className="w-4 h-4 text-terracotta flex-shrink-0 mt-1" />
                   <div>
                     <strong className="block text-charcoal font-medium">Electronic Inquiries</strong>
-                    <a href="mailto:care@tantukaladesigns.com" className="hover:text-terracotta transition-colors">
-                      care@tantukaladesigns.com
+                    <a
+                      href={`mailto:${settings.supportEmail}`}
+                      className="hover:text-terracotta transition-colors"
+                    >
+                      {settings.supportEmail}
                     </a>
                   </div>
                 </div>
@@ -89,7 +98,7 @@ export default function ContactPage() {
                   <Clock className="w-4 h-4 text-terracotta flex-shrink-0 mt-1" />
                   <div>
                     <strong className="block text-charcoal font-medium">Studio Working Hours</strong>
-                    <span>Monday &ndash; Saturday: 10:00 AM &ndash; 7:00 PM IST</span>
+                    <span>{settings.workingHours || 'Monday – Saturday: 10:00 AM – 7:00 PM IST'}</span>
                   </div>
                 </div>
 
@@ -97,11 +106,18 @@ export default function ContactPage() {
                   <MapPin className="w-4 h-4 text-terracotta flex-shrink-0 mt-1" />
                   <div>
                     <strong className="block text-charcoal font-medium">Artisan Centers</strong>
-                    <p className="text-charcoal/70 mt-0.5">
-                      • Mithila Painting Atelier: Jitwarpur, Madhubani, Bihar<br />
-                      • Weaving &amp; Block Center: Bhujodi &amp; Dhamadka, Kutch, Gujarat<br />
-                      • Design Studio: Gandhinagar, Gujarat 392007
-                    </p>
+                    <div className="text-charcoal/70 mt-0.5 space-y-1">
+                      {(settings.studioLocations && settings.studioLocations.length > 0
+                        ? settings.studioLocations
+                        : [
+                            'Mithila Painting Atelier: Jitwarpur, Madhubani, Bihar',
+                            'Weaving & Silk Center: Bhagalpur & Darbhanga, Bihar',
+                            'Design Studio: Gandhinagar, Gujarat 392007',
+                          ]
+                      ).map((loc, idx) => (
+                        <p key={idx}>• {loc}</p>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -115,11 +131,11 @@ export default function ContactPage() {
                 <CheckCircle2 className="w-12 h-12 text-forest mx-auto" />
                 <h3 className="font-serif text-2xl text-charcoal font-medium">Message Received</h3>
                 <p className="text-xs text-charcoal/70 max-w-sm mx-auto">
-                  Thank you for reaching out to Tantukala Designs. Our curatorial specialist will respond within 24 hours.
+                  Thank you for reaching out to {settings.brandName}. Your inquiry has been logged in our curatorial desk and we will respond within 24 hours.
                 </p>
                 <button
                   onClick={() => setIsSent(false)}
-                  className="mt-4 px-6 py-2 rounded-full border border-parchment text-xs font-semibold"
+                  className="mt-4 px-6 py-2 rounded-full border border-parchment text-xs font-semibold hover:bg-parchment/50"
                 >
                   Send Another Message
                 </button>
@@ -214,10 +230,10 @@ export default function ContactPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {faqs.map((faq, idx) => (
-              <div key={idx} className="p-5 rounded-2xl bg-white border border-parchment space-y-2">
-                <h4 className="font-serif text-sm font-semibold text-charcoal">{faq.q}</h4>
-                <p className="text-xs text-charcoal/70 leading-relaxed font-light">{faq.a}</p>
+            {faqs.map((faq) => (
+              <div key={faq.id} className="p-5 rounded-2xl bg-white border border-parchment space-y-2">
+                <h4 className="font-serif text-sm font-semibold text-charcoal">{faq.question}</h4>
+                <p className="text-xs text-charcoal/70 leading-relaxed font-light">{faq.answer}</p>
               </div>
             ))}
           </div>

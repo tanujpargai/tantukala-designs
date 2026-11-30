@@ -1,13 +1,22 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { store } from '@/lib/store';
 import { initialCollections } from '@/lib/data/initialData';
+import { Collection } from '@/types';
 
 export default function CollectionsPage() {
-  const collections = initialCollections;
+  const [collections, setCollections] = useState<Collection[]>(initialCollections);
+
+  useEffect(() => {
+    const sync = () => setCollections(store.getCollections());
+    sync();
+    window.addEventListener('tantukala-store-updated', sync);
+    return () => window.removeEventListener('tantukala-store-updated', sync);
+  }, []);
 
   return (
     <div className="py-14 sm:py-24 bg-ivory-100 min-h-screen">
@@ -68,7 +77,7 @@ export default function CollectionsPage() {
                   <div className="pt-2">
                     <Link
                       href={`/collections/${col.slug}`}
-                      className="inline-flex items-center space-x-2 px-6 py-3 rounded-full bg-charcoal text-white hover:bg-terracotta transition-colors text-xs uppercase tracking-widest font-semibold shadow-md group"
+                      className="inline-flex items-center space-x-2 px-6 py-3 rounded-full bg-brown text-ivory-50 hover:bg-terracotta transition-colors text-xs uppercase tracking-widest font-semibold shadow-md group"
                     >
                       <span>Explore Collection Pieces</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
