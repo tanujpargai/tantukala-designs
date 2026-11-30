@@ -25,14 +25,27 @@ export default function StoryPage() {
 
         {/* Narrative Section 1 */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
-          <div className="lg:col-span-6 relative aspect-[4/5] rounded-3xl overflow-hidden bg-parchment shadow-craft border border-parchment">
-            <Image
-              src="/images/craft-hero.avif"
-              alt="Artisanal Handloom Loom in Studio"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
+          <div className="lg:col-span-6 grid grid-cols-2 gap-4">
+            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-brown shadow-craft border border-parchment-dark">
+              <video
+                src="/media/v/mural.mp4"
+                poster="/media/p/mural-1.jpg"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-parchment shadow-craft border border-parchment mt-8">
+              <Image
+                src="/media/p/lotus-1.jpg"
+                alt="Collaborative Kamal Lotus Mandala Painting in Studio"
+                fill
+                sizes="(max-width: 1024px) 50vw, 25vw"
+                className="object-cover"
+              />
+            </div>
           </div>
 
           <div className="lg:col-span-6 space-y-6">

@@ -48,7 +48,7 @@ export default function AdminProductsPage() {
     isFeatured: true,
     isBestseller: false,
     isPublished: true,
-    imageUrl: '/images/sujni.avif',
+    imageUrl: '/media/p/bird-stole-1.jpg',
   });
 
   useEffect(() => {
@@ -83,7 +83,7 @@ export default function AdminProductsPage() {
       isFeatured: false,
       isBestseller: false,
       isPublished: true,
-      imageUrl: '/images/craft-hero.avif',
+      imageUrl: '/media/p/bird-stole-1.jpg',
     });
     setIsModalOpen(true);
   };
@@ -112,7 +112,7 @@ export default function AdminProductsPage() {
       isFeatured: product.isFeatured,
       isBestseller: product.isBestseller,
       isPublished: product.isPublished,
-      imageUrl: product.images[0] || '/images/craft-hero.avif',
+      imageUrl: product.images[0] || '/media/p/bird-stole-1.jpg',
     });
     setIsModalOpen(true);
   };
@@ -152,7 +152,7 @@ export default function AdminProductsPage() {
         isFeatured: formData.isFeatured,
         isBestseller: formData.isBestseller,
         isPublished: formData.isPublished,
-        images: [formData.imageUrl, '/images/craft-hero.avif'],
+        images: [formData.imageUrl, '/media/p/bird-stole-1.jpg'],
       });
     } else {
       store.createProduct({
@@ -177,7 +177,7 @@ export default function AdminProductsPage() {
         isFeatured: formData.isFeatured,
         isBestseller: formData.isBestseller,
         isPublished: formData.isPublished,
-        images: [formData.imageUrl, '/images/craft-hero.avif'],
+        images: [formData.imageUrl, '/media/p/bird-stole-1.jpg'],
         variants: [
           {
             id: `v-${Date.now()}`,
@@ -273,7 +273,7 @@ export default function AdminProductsPage() {
                   <td className="p-3">
                     <div className="flex items-center space-x-3">
                       <div className="relative w-12 h-14 rounded-lg overflow-hidden bg-parchment border border-parchment flex-shrink-0">
-                        <Image src={prod.images[0] || '/images/craft-hero.avif'} alt={prod.name} fill className="object-cover" />
+                        <Image src={prod.images[0] || '/media/p/bird-stole-1.jpg'} alt={prod.name} fill className="object-cover" />
                       </div>
                       <div className="min-w-0 max-w-xs">
                         <h4 className="font-serif font-medium text-charcoal truncate">{prod.name}</h4>

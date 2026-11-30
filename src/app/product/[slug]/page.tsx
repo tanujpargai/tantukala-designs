@@ -109,23 +109,36 @@ export default function ProductDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Gallery & Thumbnails (7 Cols) */}
           <div className="lg:col-span-7 space-y-4">
-            {/* Primary Large Image View */}
-            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-parchment/60 shadow-craft border border-parchment group">
-              <Image
-                src={product.images[selectedImage] || '/images/craft-hero.avif'}
-                alt={product.name}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
+            {/* Primary Large Image or Live Reel View */}
+            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-brown shadow-craft border border-parchment-dark group">
+              {selectedImage === -1 && product.videoUrl ? (
+                <video
+                  src={product.videoUrl}
+                  poster={product.images[0] || '/media/p/bird-stole-1.jpg'}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <Image
+                  src={product.images[Math.max(0, selectedImage)] || '/media/p/bird-stole-1.jpg'}
+                  alt={product.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              )}
 
               {/* Badges on image */}
-              <div className="absolute top-4 left-4 flex flex-col gap-2">
-                <span className="px-3 py-1 rounded-full bg-charcoal/85 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">
+              <div className="absolute top-4 left-4 flex flex-col gap-2 pointer-events-none">
+                <span className="px-3 py-1 rounded-full bg-brown/90 text-ivory-50 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">
                   {product.craftType}
                 </span>
-                <span className="px-3 py-1 rounded-full bg-ivory-100/90 text-charcoal text-[10px] font-semibold uppercase tracking-wider backdrop-blur-sm border border-parchment">
+                <span className="px-3 py-1 rounded-full bg-ivory-50/90 text-charcoal text-[10px] font-semibold uppercase tracking-wider backdrop-blur-sm border border-parchment">
                   {product.regionProvenance}
                 </span>
               </div>
@@ -133,31 +146,49 @@ export default function ProductDetailPage() {
               {/* Share Button */}
               <button
                 onClick={handleShare}
-                className="absolute top-4 right-4 p-2.5 rounded-full bg-white/80 hover:bg-white text-charcoal transition-all shadow-sm"
+                className="absolute top-4 right-4 p-2.5 rounded-full bg-ivory-50/85 hover:bg-ivory-50 text-charcoal transition-all shadow-sm"
                 aria-label="Share product"
               >
                 {isCopied ? <Check className="w-4 h-4 text-forest" /> : <Share2 className="w-4 h-4" />}
               </button>
             </div>
 
-            {/* Thumbnail Carousel */}
-            {product.images.length > 1 && (
-              <div className="flex space-x-3 overflow-x-auto pb-2">
-                {product.images.map((img, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setSelectedImage(idx)}
-                    className={`relative w-20 h-24 rounded-xl overflow-hidden border-2 transition-all flex-shrink-0 ${
-                      selectedImage === idx
-                        ? 'border-terracotta scale-105 shadow-md'
-                        : 'border-parchment opacity-70 hover:opacity-100'
-                    }`}
-                  >
-                    <Image src={img} alt="" fill className="object-cover" />
-                  </button>
-                ))}
-              </div>
-            )}
+            {/* Thumbnail Carousel + Live Reel Toggle */}
+            <div className="flex space-x-3 overflow-x-auto pb-2">
+              {product.videoUrl && (
+                <button
+                  onClick={() => setSelectedImage(-1)}
+                  className={`relative w-20 h-24 rounded-xl overflow-hidden border-2 transition-all flex-shrink-0 bg-brown text-ivory-50 flex flex-col items-center justify-center ${
+                    selectedImage === -1
+                      ? 'border-terracotta scale-105 shadow-md'
+                      : 'border-parchment opacity-80 hover:opacity-100'
+                  }`}
+                >
+                  <Image
+                    src={product.images[0] || '/media/p/bird-stole-1.jpg'}
+                    alt="Live Video"
+                    fill
+                    className="object-cover opacity-50"
+                  />
+                  <span className="relative z-10 px-2 py-0.5 rounded-full bg-terracotta text-ivory-50 text-[9px] uppercase tracking-wider font-bold shadow">
+                    Live Reel
+                  </span>
+                </button>
+              )}
+              {product.images.map((img, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setSelectedImage(idx)}
+                  className={`relative w-20 h-24 rounded-xl overflow-hidden border-2 transition-all flex-shrink-0 ${
+                    selectedImage === idx
+                      ? 'border-terracotta scale-105 shadow-md'
+                      : 'border-parchment opacity-70 hover:opacity-100'
+                  }`}
+                >
+                  <Image src={img} alt="" fill className="object-cover" />
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Right Column: Pricing, Buy Box & Specifications (5 Cols) */}

@@ -34,4 +34,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.vercel
+# Raw unoptimized source videos (optimized web clips & stills live in /public/media)
+/images/*.mp4

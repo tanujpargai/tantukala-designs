@@ -46,10 +46,10 @@ export const metadata: Metadata = {
     siteName: 'Tantukala Designs',
     images: [
       {
-        url: '/images/craft-hero.avif',
-        width: 1200,
-        height: 630,
-        alt: 'Tantukala Designs - Indian Handloom & Folk Art',
+        url: '/media/p/bird-stole-1.jpg',
+        width: 478,
+        height: 850,
+        alt: 'Tantukala Designs - Hand-Painted Indian Silks & Folk Art',
       },
     ],
     locale: 'en_IN',

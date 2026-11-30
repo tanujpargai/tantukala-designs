@@ -59,7 +59,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
         <div className="md:w-1/2 p-6 flex flex-col justify-between bg-parchment/30 border-b md:border-b-0 md:border-r border-parchment">
           <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-parchment/60 border border-parchment">
             <Image
-              src={product.images[selectedImage] || '/images/craft-hero.avif'}
+              src={product.images[selectedImage] || '/media/p/bird-stole-1.jpg'}
               alt={product.name}
               fill
               className="object-cover"

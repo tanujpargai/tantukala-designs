@@ -41,16 +41,28 @@ export default function ArtisansPage() {
               key={artisan.id}
               className="bg-ivory-50 rounded-3xl overflow-hidden border border-parchment shadow-craft hover:shadow-craft-hover transition-all duration-300 flex flex-col group"
             >
-              {/* Portrait Image Container */}
-              <div className="relative aspect-[4/5] overflow-hidden bg-parchment/60">
-                <Image
-                  src={artisan.portraitImage}
-                  alt={artisan.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent" />
+              {/* Portrait / Studio Live Video Container */}
+              <div className="relative aspect-[4/5] overflow-hidden bg-brown">
+                {artisan.videoUrl ? (
+                  <video
+                    src={artisan.videoUrl}
+                    poster={artisan.portraitImage}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                ) : (
+                  <Image
+                    src={artisan.portraitImage}
+                    alt={artisan.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <div className="flex items-center space-x-1.5 text-xs text-turmeric font-medium mb-0.5">
                     <MapPin className="w-3.5 h-3.5" />

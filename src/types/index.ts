@@ -43,6 +43,7 @@ export interface Product {
   isBestseller: boolean;
   isPublished: boolean;
   images: string[];
+  videoUrl?: string;
   variants: ProductVariant[];
   createdAt: string;
 }
@@ -65,6 +66,7 @@ export interface Collection {
   editorialStory: string;
   imageUrl: string;
   bannerUrl?: string;
+  videoUrl?: string;
   isFeatured: boolean;
   sortOrder: number;
 }
@@ -172,6 +174,7 @@ export interface ArtisanStory {
   quote: string;
   portraitImage: string;
   workshopImage?: string;
+  videoUrl?: string;
   isFeatured: boolean;
   sortOrder: number;
 }

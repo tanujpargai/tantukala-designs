@@ -1,27 +1,19 @@
 import React from 'react';
 import { Hero } from '@/components/home/Hero';
-import { FeaturedCollections } from '@/components/home/FeaturedCollections';
 import { Bestsellers } from '@/components/home/Bestsellers';
 import { HeritageSpotlight } from '@/components/home/HeritageSpotlight';
-import { TrustSection } from '@/components/home/TrustSection';
 
 export default function HomePage() {
   return (
     <>
-      {/* 1. Immersive Hero */}
+      {/* 1. Minimalist Editorial Hero */}
       <Hero />
 
-      {/* 2. Featured Regional Handloom Capsules */}
-      <FeaturedCollections />
-
-      {/* 3. Shop Bestsellers Showcase */}
+      {/* 2. Selected Works (4 Curated Pieces) */}
       <Bestsellers />
 
-      {/* 4. Curatorial Heritage Portals (Direct doorways to dedicated /patterns, /craft, /artisans, /story) */}
+      {/* 3. Quiet Philosophy & Dual Editorial Doorways */}
       <HeritageSpotlight />
-
-      {/* 5. Customer Trust & Authenticity Guarantees */}
-      <TrustSection />
     </>
   );
 }

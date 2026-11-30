@@ -87,33 +87,30 @@ function ShopContent() {
     onlyInStock;
 
   return (
-    <div className="py-12 sm:py-20 bg-ivory-100 min-h-screen">
-      <div className="max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-        {/* Editorial Page Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-xs uppercase tracking-[0.25em] text-terracotta font-semibold block mb-2">
-            The Complete Atelier Archive
+    <div className="py-14 sm:py-20 bg-ivory-100 min-h-screen">
+      <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16">
+        {/* Minimalist Page Header */}
+        <div className="mb-12">
+          <span className="text-[10px] uppercase tracking-[0.26em] text-terracotta font-medium block mb-2">
+            Catalogue
           </span>
-          <h1 className="font-serif text-3xl sm:text-5xl font-medium text-charcoal">
-            Shop Handcrafted Indian Textiles
+          <h1 className="font-serif text-3xl sm:text-4xl font-normal text-charcoal">
+            All Handcrafted Works
           </h1>
-          <p className="text-sm text-charcoal/70 mt-3 font-light leading-relaxed">
-            Slowly crafted by master weavers and folk artists. Sourced ethically with certified provenance.
-          </p>
         </div>
 
-        {/* Filter and Sort Bar */}
-        <div className="bg-ivory-50 rounded-2xl border border-parchment p-4 mb-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        {/* Minimalist Hairline Filter and Sort Bar */}
+        <div className="border-y border-parchment/70 py-4 mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           {/* Category Tabs */}
-          <div className="flex items-center space-x-1.5 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
+          <div className="flex items-center space-x-6 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
             {categories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`text-xs px-3.5 py-2 rounded-xl whitespace-nowrap transition-all ${
+                className={`text-[11px] uppercase tracking-[0.2em] whitespace-nowrap pb-1 border-b transition-colors ${
                   selectedCategory === cat.id
-                    ? 'bg-charcoal text-white font-medium shadow-sm'
-                    : 'bg-parchment/40 text-charcoal/70 hover:bg-parchment hover:text-charcoal'
+                    ? 'border-terracotta text-terracotta font-semibold'
+                    : 'border-transparent text-charcoal/65 hover:text-charcoal'
                 }`}
               >
                 {cat.name}
@@ -122,31 +119,30 @@ function ShopContent() {
           </div>
 
           {/* Controls: Filter Drawer Toggle & Sort Dropdown */}
-          <div className="flex items-center space-x-3 self-end md:self-auto">
+          <div className="flex items-center space-x-6 self-end md:self-auto text-[11px] uppercase tracking-[0.18em]">
             <button
               onClick={() => setIsFilterDrawerOpen(!isFilterDrawerOpen)}
-              className={`flex items-center space-x-1.5 text-xs px-3.5 py-2 rounded-xl border transition-colors ${
+              className={`flex items-center space-x-1.5 transition-colors ${
                 hasActiveFilters
-                  ? 'border-terracotta bg-terracotta/10 text-terracotta font-semibold'
-                  : 'border-parchment bg-white text-charcoal hover:border-charcoal'
+                  ? 'text-terracotta font-semibold'
+                  : 'text-charcoal/70 hover:text-charcoal'
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Filter Craft</span>
+              <span>Filter</span>
             </button>
 
-            {/* Sort Selector */}
-            <div className="flex items-center space-x-1.5 text-xs text-charcoal">
-              <ArrowUpDown className="w-3.5 h-3.5 text-charcoal/50" />
+            <div className="flex items-center space-x-1.5 text-charcoal/70">
+              <ArrowUpDown className="w-3.5 h-3.5" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-white border border-parchment rounded-xl px-2.5 py-2 text-xs text-charcoal focus:outline-none focus:border-terracotta"
+                className="bg-transparent text-[11px] uppercase tracking-[0.18em] text-charcoal focus:outline-none cursor-pointer"
               >
-                <option value="featured">Featured Curations</option>
+                <option value="featured">Featured</option>
                 <option value="price-low">Price: Low to High</option>
                 <option value="price-high">Price: High to Low</option>
-                <option value="newest">Recently Weaved</option>
+                <option value="newest">Newest</option>
               </select>
             </div>
           </div>

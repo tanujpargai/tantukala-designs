@@ -17,8 +17,8 @@ export const Philosophy: React.FC = () => {
               {/* Main large image */}
               <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-craft border border-parchment">
                 <Image
-                  src="/images/sujni.avif"
-                  alt="Sujni Hand Embroidery Detail by Master Artisans"
+                  src="/media/p/bird-stole-2.jpg"
+                  alt="Hand-Painted Vriksha & Parrots Silk Stole by Master Artisans"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover hover:scale-105 transition-transform duration-700"
@@ -28,8 +28,8 @@ export const Philosophy: React.FC = () => {
               {/* Overlapping secondary detail image */}
               <div className="absolute -bottom-8 -right-6 sm:-right-8 w-1/2 aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-ivory-100">
                 <Image
-                  src="/images/kantha.avif"
-                  alt="Kantha Texture Macro Detail"
+                  src="/media/p/saree-1.jpg"
+                  alt="Gaja-Kamal Hand-Painted Saree Macro Detail"
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover"

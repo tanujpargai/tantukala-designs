@@ -116,7 +116,7 @@ export const CartDrawer: React.FC = () => {
                   <div key={`${item.product.id}-${item.variant?.id}`} className="py-4 flex space-x-4">
                     <div className="relative w-20 h-20 rounded-lg overflow-hidden bg-parchment/40 flex-shrink-0 border border-parchment">
                       <Image
-                        src={item.product.images[0] || '/images/craft-hero.avif'}
+                        src={item.product.images[0] || '/media/p/bird-stole-1.jpg'}
                         alt={item.product.name}
                         fill
                         className="object-cover"

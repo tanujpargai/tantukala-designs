@@ -66,7 +66,7 @@ export const AtelierOpeningExperience: React.FC<AtelierOpeningProps> = ({
             }`}
           >
             {/* Subtle vertical loom warp threads pattern */}
-            <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#D5A449_1px,transparent_1px)] [background-size:16px_16px]" />
+            <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#C28B32_1px,transparent_1px)] [background-size:16px_16px]" />
           </div>
 
           {/* Right Curtain Panel */}
@@ -76,7 +76,7 @@ export const AtelierOpeningExperience: React.FC<AtelierOpeningProps> = ({
             }`}
           >
             {/* Subtle vertical loom warp threads pattern */}
-            <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#D5A449_1px,transparent_1px)] [background-size:16px_16px]" />
+            <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#C28B32_1px,transparent_1px)] [background-size:16px_16px]" />
           </div>
 
           {/* Center Brand Emblem & Weft Shuttle (Fades out when curtains part) */}
@@ -89,7 +89,7 @@ export const AtelierOpeningExperience: React.FC<AtelierOpeningProps> = ({
             <div className="w-64 h-[1px] bg-gradient-to-r from-transparent via-turmeric to-transparent mb-6 animate-pulse" />
 
             {/* Sanskrit Seal */}
-            <div className="w-16 h-16 rounded-full border border-turmeric/60 bg-charcoal-dark flex items-center justify-center text-xl font-serif font-bold text-turmeric shadow-xl mb-4">
+            <div className="w-16 h-16 rounded-full border border-turmeric/60 bg-charcoal-dark flex items-center justify-center text-xl font-serif font-bold text-turmeric-light shadow-xl mb-4">
               तन्तुकला
             </div>
 
@@ -97,11 +97,11 @@ export const AtelierOpeningExperience: React.FC<AtelierOpeningProps> = ({
             <h2 className="font-serif text-4xl lg:text-5xl font-medium tracking-wider text-ivory-50">
               TANTUKALA DESIGNS
             </h2>
-            <p className="text-xs uppercase tracking-[0.35em] text-turmeric mt-2 font-semibold">
+            <p className="text-xs uppercase tracking-[0.35em] text-turmeric-light mt-2 font-semibold">
               Where Heritage Becomes Art
             </p>
-            <p className="text-xs text-ivory-200/60 mt-3 font-light tracking-widest uppercase">
-              Mithila &bull; Kutch &bull; Bhagalpur &bull; Bengal
+            <p className="text-xs text-ivory-200/65 mt-3 font-light tracking-widest uppercase">
+              Mithila &bull; Jitwarpur &bull; Bhagalpur &bull; Ranti
             </p>
 
             {/* Manual Enter / Skip CTA */}
@@ -136,10 +136,10 @@ export const AtelierOpeningExperience: React.FC<AtelierOpeningProps> = ({
             {/* Animated Lotus Mandala SVG */}
             <div className="w-20 h-20 relative flex items-center justify-center">
               <svg viewBox="0 0 100 100" className="w-full h-full text-terracotta animate-spin-slow duration-[25000ms]">
-                <circle cx="50" cy="50" r="42" fill="none" stroke="#D5A449" strokeWidth="1.5" strokeDasharray="4 3" />
-                <path d="M50 15 C45 35, 55 35, 50 15 Z M50 85 C45 65, 55 65, 50 85 Z M15 50 C35 45, 35 55, 15 50 Z M85 50 C65 45, 65 55, 85 50 Z" fill="#B65C43" opacity="0.8" />
-                <circle cx="50" cy="50" r="14" fill="#24364A" />
-                <circle cx="50" cy="50" r="6" fill="#F5F0E6" />
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#C28B32" strokeWidth="1.5" strokeDasharray="4 3" />
+                <path d="M50 15 C45 35, 55 35, 50 15 Z M50 85 C45 65, 55 65, 50 85 Z M15 50 C35 45, 35 55, 15 50 Z M85 50 C65 45, 65 55, 85 50 Z" fill="#B96548" opacity="0.85" />
+                <circle cx="50" cy="50" r="14" fill="#76513B" />
+                <circle cx="50" cy="50" r="6" fill="#E8DDC4" />
               </svg>
             </div>
 

@@ -106,7 +106,7 @@ export default function CartPage() {
                     <div className="flex items-center space-x-4 flex-1 min-w-0">
                       <div className="relative w-20 h-24 rounded-xl overflow-hidden bg-parchment flex-shrink-0 border border-parchment">
                         <Image
-                          src={item.product.images[0] || '/images/craft-hero.avif'}
+                          src={item.product.images[0] || '/media/p/bird-stole-1.jpg'}
                           alt={item.product.name}
                           fill
                           className="object-cover"

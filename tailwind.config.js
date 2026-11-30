@@ -8,48 +8,90 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // EARTHY SHADES PALETTE
+        // Oat Cream: #E8DDC4 | Taupe: #A89983 | Clay: #B96548
+        // Moss: #7C7A4D      | Brown: #76513B | Ochre: #C28B32
+        oat: {
+          DEFAULT: '#E8DDC4',
+          50: '#F4EFE2',
+          100: '#E8DDC4',
+          200: '#DDD0B1',
+          300: '#CFC09B',
+        },
+        taupe: {
+          DEFAULT: '#A89983',
+          light: '#CEC3B0',
+          dark: '#8C7D68',
+        },
+        clay: {
+          DEFAULT: '#B96548',
+          dark: '#994E35',
+          light: '#CC7D62',
+          50: '#F6EAE5',
+        },
+        moss: {
+          DEFAULT: '#7C7A4D',
+          dark: '#5F5D39',
+          light: '#969463',
+          50: '#F1F0E6',
+        },
+        brown: {
+          DEFAULT: '#76513B',
+          dark: '#573B2A',
+          deep: '#3E291D',
+          light: '#91674E',
+          50: '#F3EAE4',
+        },
+        ochre: {
+          DEFAULT: '#C28B32',
+          dark: '#9E6F22',
+          light: '#D6A14A',
+          50: '#F7EFE0',
+        },
+
+        // Semantic theme mappings across all components
         ivory: {
-          DEFAULT: '#F5F0E6',
-          50: '#FDFCF9',
-          100: '#F5F0E6',
-          200: '#ECE4D4',
-          300: '#E0D4BE',
+          DEFAULT: '#E8DDC4', // Oat Cream
+          50: '#F4EFE2',
+          100: '#E8DDC4',
+          200: '#DDD0B1',
+          300: '#CFC09B',
         },
         parchment: {
-          DEFAULT: '#E9DFCB',
-          light: '#F2ECDF',
-          dark: '#D5C7AC',
-        },
-        indigo: {
-          DEFAULT: '#24364A',
-          deep: '#1A2938',
-          dark: '#131D27',
-          light: '#354E69',
-          50: '#F0F4F8',
+          DEFAULT: '#C9BCA6', // Soft Taupe border/surface
+          light: '#DFD4BF',
+          dark: '#A89983', // Exact Taupe
         },
         terracotta: {
-          DEFAULT: '#B65C43',
-          dark: '#964832',
-          light: '#CE7861',
-          50: '#FAF3F1',
+          DEFAULT: '#B96548', // Exact Clay
+          dark: '#994E35',
+          light: '#CC7D62',
+          50: '#F6EAE5',
         },
         turmeric: {
-          DEFAULT: '#D5A449',
-          dark: '#B38531',
-          light: '#E6BA67',
-          50: '#FAF6EE',
+          DEFAULT: '#C28B32', // Exact Ochre
+          dark: '#9E6F22',
+          light: '#D6A14A',
+          50: '#F7EFE0',
         },
         forest: {
-          DEFAULT: '#435847',
-          dark: '#2E3E31',
-          light: '#5B7560',
-          50: '#F2F5F2',
+          DEFAULT: '#7C7A4D', // Exact Moss
+          dark: '#5F5D39',
+          light: '#969463',
+          50: '#F1F0E6',
+        },
+        indigo: {
+          DEFAULT: '#76513B', // Exact Brown
+          deep: '#5C3E2C',
+          dark: '#422C1F',
+          light: '#8E644B',
+          50: '#F3EAE4',
         },
         charcoal: {
-          DEFAULT: '#24221F',
-          dark: '#161513',
-          muted: '#5A5650',
-          light: '#8E8980',
+          DEFAULT: '#462F21', // Deep Earth Brown for primary ink & dark sections
+          dark: '#352318',
+          muted: '#76513B', // Exact Brown
+          light: '#A89983', // Exact Taupe
         },
       },
       fontFamily: {
@@ -62,9 +104,9 @@ module.exports = {
         'subtle': '0.04em',
       },
       boxShadow: {
-        'craft': '0 20px 40px -15px rgba(36, 54, 74, 0.08)',
-        'craft-hover': '0 30px 60px -12px rgba(36, 54, 74, 0.14)',
-        'elevated': '0 10px 30px rgba(36, 34, 31, 0.06)',
+        'craft': '0 20px 40px -15px rgba(118, 81, 59, 0.14)',
+        'craft-hover': '0 30px 60px -12px rgba(118, 81, 59, 0.22)',
+        'elevated': '0 10px 30px rgba(70, 47, 33, 0.09)',
       },
       animation: {
         'float-slow': 'floatSlow 7s ease-in-out infinite',

@@ -5,27 +5,35 @@
 :root {
   --font-serif: 'Fraunces', 'Playfair Display', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Earthy Shades CSS Variables */
+  --earth-clay: #B96548;
+  --earth-moss: #7C7A4D;
+  --earth-brown: #76513B;
+  --earth-oat: #E8DDC4;
+  --earth-taupe: #A89983;
+  --earth-ochre: #C28B32;
 }
 
 body {
-  color: #24221F;
-  background-color: #F5F0E6;
+  color: #462F21;
+  background-color: #E8DDC4;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  /* Authentic subtle organic kora cotton slub texture */
+  /* Authentic subtle organic kora cotton slub texture in Clay & Brown */
   background-image: 
-    radial-gradient(rgba(182, 92, 67, 0.025) 1px, transparent 1px),
-    radial-gradient(rgba(36, 54, 74, 0.02) 1px, transparent 1px);
+    radial-gradient(rgba(185, 101, 72, 0.04) 1px, transparent 1px),
+    radial-gradient(rgba(118, 81, 59, 0.035) 1px, transparent 1px);
   background-size: 24px 24px, 12px 12px;
   background-position: 0 0, 6px 6px;
 }
 
 /* Custom Selection */
 ::selection {
-  background-color: #B65C43;
-  color: #FFFFFF;
+  background-color: #B96548;
+  color: #F4EFE2;
 }
 
 /* Custom Scrollbar */
@@ -34,14 +42,14 @@ body {
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #ECE4D4;
+  background: #DDD0B1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #B65C43;
+  background: #B96548;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #964832;
+  background: #76513B;
 }
 
 /* Editorial Heading Enhancements */
@@ -54,8 +62,8 @@ h1, h2, h3, .font-editorial {
 .running-stitch-border {
   border-image: repeating-linear-gradient(
     to bottom,
-    #B65C43 0,
-    #B65C43 8px,
+    #B96548 0,
+    #B96548 8px,
     transparent 8px,
     transparent 14px
   ) 1;
@@ -64,8 +72,8 @@ h1, h2, h3, .font-editorial {
 .running-stitch-border-h {
   border-image: repeating-linear-gradient(
     to right,
-    #B65C43 0,
-    #B65C43 8px,
+    #B96548 0,
+    #B96548 8px,
     transparent 8px,
     transparent 14px
   ) 1;

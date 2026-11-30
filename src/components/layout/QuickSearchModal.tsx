@@ -137,7 +137,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({ isOpen, onCl
                 >
                   <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-parchment/60 flex-shrink-0 border border-parchment">
                     <Image
-                      src={product.images[0] || '/images/craft-hero.avif'}
+                      src={product.images[0] || '/media/p/bird-stole-1.jpg'}
                       alt={product.name}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-300"

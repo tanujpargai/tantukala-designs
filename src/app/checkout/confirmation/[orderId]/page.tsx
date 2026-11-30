@@ -31,7 +31,7 @@ export default function OrderConfirmationPage() {
         particleCount: 80,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#B65C43', '#D5A449', '#24364A', '#435847'],
+        colors: ['#B96548', '#C28B32', '#76513B', '#7C7A4D', '#A89983'],
       });
     } catch (e) {
       // ignore

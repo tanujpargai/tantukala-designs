@@ -9,15 +9,15 @@ export const BrandCampaign: React.FC = () => {
   return (
     <section className="relative py-28 sm:py-36 bg-indigo-deep text-ivory-50 overflow-hidden">
       {/* Background Cinematic Texture */}
-      <div className="absolute inset-0 z-0 opacity-40">
+      <div className="absolute inset-0 z-0 opacity-35">
         <Image
-          src="/images/jat.avif"
-          alt="Campaign Background Texture"
+          src="/media/p/mural-1.jpg"
+          alt="Kalpavriksha Clay Wall Mural by Tantukala Artisans"
           fill
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-indigo-deep/80 mix-blend-multiply" />
+        <div className="absolute inset-0 bg-brown-deep/80 mix-blend-multiply" />
       </div>
 
       <div className="relative z-10 max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 text-center">
@@ -48,10 +48,10 @@ export const BrandCampaign: React.FC = () => {
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
           <Link
-            href="/wholesale"
+            href="/craft"
             className="w-full sm:w-auto px-8 py-4 rounded-full bg-transparent hover:bg-white/10 text-ivory-100 border border-ivory-100/30 transition-all duration-300 font-semibold text-xs uppercase tracking-[0.2em]"
           >
-            Boutique &amp; Hospitality Curation
+            Explore Our Craft Process
           </Link>
         </div>
       </div>

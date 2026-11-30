@@ -71,7 +71,7 @@ export default function CheckoutPage() {
         id: `item-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
         productId: item.product.id,
         productName: item.product.name,
-        productImage: item.product.images[0] || '/images/craft-hero.avif',
+        productImage: item.product.images[0] || '/media/p/bird-stole-1.jpg',
         variantId: item.variant?.id,
         variantName: item.variant?.name,
         price: item.variant?.priceOverride ?? item.product.salePrice ?? item.product.price,
@@ -427,7 +427,7 @@ export default function CheckoutPage() {
                   <div key={`${item.product.id}-${item.variant?.id}`} className="py-3 flex space-x-3">
                     <div className="relative w-14 h-16 rounded-lg overflow-hidden bg-parchment flex-shrink-0 border border-parchment">
                       <Image
-                        src={item.product.images[0] || '/images/craft-hero.avif'}
+                        src={item.product.images[0] || '/media/p/bird-stole-1.jpg'}
                         alt={item.product.name}
                         fill
                         className="object-cover"
