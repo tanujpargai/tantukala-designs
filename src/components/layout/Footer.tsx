@@ -53,12 +53,13 @@ export const Footer: React.FC = () => {
           {/* Col 2: Navigation (2 Cols) */}
           <div className="md:col-span-2 space-y-3">
             <span className="text-[10px] uppercase tracking-[0.22em] text-turmeric-light font-medium block">
-              Catalogue
+              Collection
             </span>
             <ul className="space-y-2 text-xs text-ivory-100/75 font-light">
-              <li><Link href="/shop" className="hover:text-ivory-50 transition-colors">Shop All</Link></li>
-              <li><Link href="/collections" className="hover:text-ivory-50 transition-colors">Collections</Link></li>
-              {categories.slice(0, 4).map((cat) => (
+              <li><Link href="/shop" className="hover:text-ivory-50 transition-colors">Current Works</Link></li>
+              <li><Link href="/collections" className="hover:text-ivory-50 transition-colors">Editorial Releases</Link></li>
+              <li><Link href="/bespoke" className="hover:text-ivory-50 transition-colors">Bespoke Commissions</Link></li>
+              {categories.slice(0, 3).map((cat) => (
                 <li key={cat.id}>
                   <Link href={`/shop?category=${cat.id}`} className="hover:text-ivory-50 transition-colors">
                     {cat.name}
@@ -74,12 +75,12 @@ export const Footer: React.FC = () => {
               Atelier
             </span>
             <ul className="space-y-2 text-xs text-ivory-100/75 font-light">
-              <li><Link href="/craft" className="hover:text-ivory-50 transition-colors">Our Craft</Link></li>
-              <li><Link href="/patterns" className="hover:text-ivory-50 transition-colors">Patterns</Link></li>
-              <li><Link href="/artisans" className="hover:text-ivory-50 transition-colors">Artisans</Link></li>
+              <li><Link href="/craft" className="hover:text-ivory-50 transition-colors">Craft &amp; Materials</Link></li>
+              <li><Link href="/artisans" className="hover:text-ivory-50 transition-colors">The Makers</Link></li>
+              <li><Link href="/patterns" className="hover:text-ivory-50 transition-colors">Pattern Archive</Link></li>
               <li><Link href="/story" className="hover:text-ivory-50 transition-colors">Our Story</Link></li>
               <li><Link href="/journal" className="hover:text-ivory-50 transition-colors">Journal</Link></li>
-              <li><Link href="/contact" className="hover:text-ivory-50 transition-colors">Contact</Link></li>
+              <li><Link href="/contact" className="hover:text-ivory-50 transition-colors">Private Viewing</Link></li>
             </ul>
           </div>
 

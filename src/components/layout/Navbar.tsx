@@ -39,11 +39,11 @@ export const Navbar: React.FC = () => {
   }, [pathname]);
 
   const navLinks = [
-    { label: 'Shop', href: '/shop' },
-    { label: 'Collections', href: '/collections' },
-    { label: 'Craft', href: '/craft' },
-    { label: 'Story', href: '/story' },
+    { label: 'Collection', href: '/shop' },
+    { label: 'Atelier', href: '/craft' },
+    { label: 'Bespoke', href: '/bespoke' },
     { label: 'Journal', href: '/journal' },
+    { label: 'Enquire', href: '/contact' },
   ];
 
   return (
@@ -165,14 +165,15 @@ export const Navbar: React.FC = () => {
               <nav className="py-8 space-y-5">
                 {[
                   { label: 'Home', href: '/' },
-                  { label: 'Shop All', href: '/shop' },
-                  { label: 'Collections', href: '/collections' },
-                  { label: 'Our Craft', href: '/craft' },
-                  { label: 'Patterns Archive', href: '/patterns' },
+                  { label: 'The Collection', href: '/shop' },
+                  { label: 'Curated Releases', href: '/collections' },
+                  { label: 'The Atelier', href: '/craft' },
+                  { label: 'Bespoke Commissions', href: '/bespoke' },
                   { label: 'Artisans', href: '/artisans' },
+                  { label: 'Pattern Archive', href: '/patterns' },
                   { label: 'Our Story', href: '/story' },
                   { label: 'Journal', href: '/journal' },
-                  { label: 'Contact', href: '/contact' },
+                  { label: 'Enquire', href: '/contact' },
                 ].map((item) => (
                   <Link
                     key={item.href}
