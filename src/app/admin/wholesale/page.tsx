@@ -93,7 +93,7 @@ export default function AdminWholesalePage() {
             }`}
           >
             <Building2 className="w-3.5 h-3.5" />
-            <span>Custom / Bulk Requests ({enquiries.length})</span>
+            <span>Bespoke &amp; Trade Requests ({enquiries.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('subscribers')}

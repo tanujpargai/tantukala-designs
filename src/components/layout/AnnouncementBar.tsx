@@ -6,5 +6,26 @@ import { store } from '@/lib/store';
 import { initialSiteSettings } from '@/lib/data/initialData';
 
 export const AnnouncementBar: React.FC = () => {
-  return null;
+  const [settings, setSettings] = useState(initialSiteSettings);
+
+  useEffect(() => {
+    const sync = () => setSettings(store.getSettings());
+    sync();
+    window.addEventListener('tantukala-store-updated', sync);
+    return () => window.removeEventListener('tantukala-store-updated', sync);
+  }, []);
+
+  if (!settings.announcementActive) return null;
+
+  return (
+    <div className="bg-brown text-ivory-50/90 text-[10px] sm:text-[11px] uppercase tracking-[0.24em] py-2 px-4 text-center border-b border-brown-dark">
+      {settings.announcementLink ? (
+        <Link href={settings.announcementLink} className="hover:text-turmeric-light transition-colors">
+          {settings.announcementText}
+        </Link>
+      ) : (
+        <span>{settings.announcementText}</span>
+      )}
+    </div>
+  );
 };

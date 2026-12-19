@@ -1,56 +1,40 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-
-const MACRO_DETAILS = [
-  {
-    id: 'pigment',
-    label: 'Pigment',
-    detail: 'Lampblack soot & earth washes',
-    image: '/media/p/tracing-1.jpg',
-  },
-  {
-    id: 'weave',
-    label: 'Weave',
-    detail: 'Unbleached Bhagalpur Tussar',
-    image: '/media/p/bird-stole-3.jpg',
-  },
-  {
-    id: 'brushstroke',
-    label: 'Linework',
-    detail: 'Freehand Kachni nib strokes',
-    image: '/media/p/fish-linework-1.jpg',
-  },
-  {
-    id: 'bamboo',
-    label: 'Bamboo',
-    detail: 'Hand-split herringbone weave',
-    image: '/media/p/sikki-2.jpg',
-  },
-  {
-    id: 'edge',
-    label: 'Silk Edge',
-    detail: 'Hand-knotted raw fringes',
-    image: '/media/p/saree-2.jpg',
-  },
-];
+import { store } from '@/lib/store';
+import { initialHomepageContent } from '@/lib/data/initialData';
+import { HomepageContent } from '@/types';
 
 export const MacroStrip: React.FC = () => {
+  const [content, setContent] = useState<HomepageContent>(initialHomepageContent);
+
+  useEffect(() => {
+    const sync = () => setContent(store.getHomepageContent());
+    sync();
+    window.addEventListener('tantukala-store-updated', sync);
+    return () => window.removeEventListener('tantukala-store-updated', sync);
+  }, []);
+
+  const items =
+    content.macroItems && content.macroItems.length > 0
+      ? content.macroItems
+      : initialHomepageContent.macroItems;
+
   return (
     <section className="py-16 sm:py-24 bg-ivory-50 border-y border-parchment/70">
       <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3">
           <span className="text-[10px] uppercase tracking-[0.28em] text-terracotta font-medium">
-            Material Studies
+            {content.macroEyebrow || 'Material Studies'}
           </span>
           <p className="text-xs text-charcoal/65 font-light tracking-wide">
-            Pigment &middot; Weave &middot; Brushstroke &middot; Bamboo &middot; Silk Edge
+            {content.macroSummary || 'Pigment · Weave · Brushstroke · Bamboo · Silk Edge'}
           </p>
         </div>
 
         <div className="flex lg:grid lg:grid-cols-5 gap-5 sm:gap-6 overflow-x-auto pb-4 lg:pb-0 snap-x snap-mandatory scrollbar-none">
-          {MACRO_DETAILS.map((item) => (
+          {items.map((item) => (
             <div
               key={item.id}
               className="min-w-[210px] sm:min-w-[230px] lg:min-w-0 snap-start group"

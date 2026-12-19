@@ -258,26 +258,70 @@ export interface QuickDestination {
   href: string;
 }
 
+export interface MacroDetailItem {
+  id: string;
+  label: string;
+  detail: string;
+  image: string;
+}
+
+export interface MaterialLibraryItem {
+  id: string;
+  name: string;
+  origin: string;
+  note: string;
+  image: string;
+}
+
 export interface HomepageContent {
-  crestTitle: string;
-  crestSubtitle: string;
-  miniThumbnails: string[];
+  // Full-bleed Atelier Gallery Hero
+  heroVideo: string;
+  heroPoster: string;
   eyebrow: string;
-  headlineLine1: string;
-  headlineLine2: string;
-  headlineAccent: string;
-  description: string;
+  heroHeadline: string;
   primaryCtaText: string;
   primaryCtaHref: string;
-  secondaryCtaText: string;
-  secondaryCtaHref: string;
-  provenanceHighlights: ProvenanceHighlight[];
-  heroReels: HeroReel[];
-  companionReels: CompanionVideoCard[];
-  spotlightEyebrow: string;
-  spotlightQuote: string;
-  spotlightDoorways: SpotlightDoorway[];
-  quickDestinations: QuickDestination[];
+
+  // Horizontal Macro Material Studies Strip
+  macroEyebrow: string;
+  macroSummary: string;
+  macroItems: MacroDetailItem[];
+
+  // From the Atelier Section
+  atelierEyebrow: string;
+  atelierTitle: string;
+  atelierDescription: string;
+  atelierImage: string;
+  atelierVideo: string;
+  atelierCtaText: string;
+  atelierCtaHref: string;
+
+  // Private Viewing & Commissions Section
+  viewingEyebrow: string;
+  viewingTitle: string;
+  viewingSubtitle: string;
+  viewingPrimaryText: string;
+  viewingPrimaryHref: string;
+  viewingSecondaryText: string;
+  viewingSecondaryHref: string;
+
+  // Legacy fields retained for snapshot compatibility
+  crestTitle?: string;
+  crestSubtitle?: string;
+  miniThumbnails?: string[];
+  headlineLine1?: string;
+  headlineLine2?: string;
+  headlineAccent?: string;
+  description?: string;
+  secondaryCtaText?: string;
+  secondaryCtaHref?: string;
+  provenanceHighlights?: ProvenanceHighlight[];
+  heroReels?: HeroReel[];
+  companionReels?: CompanionVideoCard[];
+  spotlightEyebrow?: string;
+  spotlightQuote?: string;
+  spotlightDoorways?: SpotlightDoorway[];
+  quickDestinations?: QuickDestination[];
 }
 
 export interface CraftDiscipline {
@@ -290,6 +334,7 @@ export interface CraftDiscipline {
   image: string;
   video: string;
   shopCategory: string;
+  ctaLabel?: string;
 }
 
 export interface CraftProcessStep {

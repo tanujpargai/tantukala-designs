@@ -15,6 +15,8 @@ import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import { useAuth } from '@/context/AuthContext';
 import { QuickSearchModal } from './QuickSearchModal';
+import { store } from '@/lib/store';
+import { initialSiteSettings } from '@/lib/data/initialData';
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
@@ -25,6 +27,14 @@ export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [settings, setSettings] = useState(initialSiteSettings);
+
+  useEffect(() => {
+    const sync = () => setSettings(store.getSettings());
+    sync();
+    window.addEventListener('tantukala-store-updated', sync);
+    return () => window.removeEventListener('tantukala-store-updated', sync);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -68,8 +78,8 @@ export const Navbar: React.FC = () => {
               </button>
 
               <Link href="/" className="inline-block">
-                <span className="font-serif text-xl sm:text-2xl font-normal tracking-[0.18em] text-charcoal hover:text-terracotta transition-colors">
-                  TANTUKALA
+                <span className="font-serif text-xl sm:text-2xl font-normal tracking-[0.18em] text-charcoal hover:text-terracotta transition-colors uppercase">
+                  {settings.brandName.split(' ')[0] || 'TANTUKALA'}
                 </span>
               </Link>
             </div>
@@ -150,8 +160,8 @@ export const Navbar: React.FC = () => {
           <div className="fixed inset-y-0 left-0 w-full max-w-xs bg-ivory-100 border-r border-parchment flex flex-col justify-between p-8 overflow-y-auto">
             <div>
               <div className="flex items-center justify-between pb-6 border-b border-parchment">
-                <span className="font-serif text-lg tracking-[0.18em] text-charcoal">
-                  TANTUKALA
+                <span className="font-serif text-lg tracking-[0.18em] text-charcoal uppercase">
+                  {settings.brandName.split(' ')[0] || 'TANTUKALA'}
                 </span>
                 <button
                   onClick={() => setIsMobileOpen(false)}
@@ -187,8 +197,8 @@ export const Navbar: React.FC = () => {
             </div>
 
             <div className="pt-6 border-t border-parchment text-[11px] text-charcoal/60 space-y-1">
-              <p>care@tantukaladesigns.com</p>
-              <p>+91 93199 27100</p>
+              <p>{settings.supportEmail}</p>
+              <p>{settings.supportPhone}</p>
             </div>
           </div>
         </div>

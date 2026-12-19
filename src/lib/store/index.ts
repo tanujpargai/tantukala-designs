@@ -16,6 +16,7 @@ import {
   PatternArchiveItem,
   StoryPageContent,
   FAQItem,
+  MaterialLibraryItem,
 } from '@/types';
 import {
   initialCategories,
@@ -32,6 +33,7 @@ import {
   initialFaqs,
   initialCoupons,
   initialContactInquiries,
+  initialMaterialLibrary,
 } from '../data/initialData';
 
 // Initial sample orders so the Admin dashboard is immediately rich and informative
@@ -219,13 +221,14 @@ const STORAGE_KEYS = {
   COUPONS: 'tantukala_coupons_v2',
   ARTISANS: 'tantukala_artisans_v2',
   JOURNAL: 'tantukala_journal_v2',
-  HOMEPAGE: 'tantukala_homepage_v2',
-  CRAFT_DISCIPLINES: 'tantukala_craft_disciplines_v2',
+  HOMEPAGE: 'tantukala_homepage_v3',
+  CRAFT_DISCIPLINES: 'tantukala_craft_disciplines_v3',
+  MATERIAL_LIBRARY: 'tantukala_material_library_v3',
   CRAFT_STEPS: 'tantukala_craft_steps_v2',
   PATTERNS: 'tantukala_patterns_v2',
   STORY: 'tantukala_story_v2',
   FAQS: 'tantukala_faqs_v2',
-  SETTINGS: 'tantukala_settings_v2',
+  SETTINGS: 'tantukala_settings_v3',
   SUBSCRIBERS: 'tantukala_subscribers_v2',
 };
 
@@ -274,6 +277,7 @@ let serverArtisans = [...initialArtisans];
 let serverJournal = [...initialJournalPosts];
 let serverHomepage = { ...initialHomepageContent };
 let serverCraftDisciplines = [...initialCraftDisciplines];
+let serverMaterialLibrary = [...initialMaterialLibrary];
 let serverCraftSteps = [...initialCraftProcessSteps];
 let serverPatterns = [...initialPatternArchive];
 let serverStory = { ...initialStoryContent };
@@ -727,10 +731,11 @@ export const store = {
   },
 
   // ==========================================
-  // 11. HOMEPAGE, CRAFT, PATTERNS, STORY & FAQS CMS
+  // 11. HOMEPAGE, CRAFT, MATERIAL LIBRARY, PATTERNS, STORY & FAQS CMS
   // ==========================================
   getHomepageContent: (): HomepageContent => {
-    return getStored<HomepageContent>(STORAGE_KEYS.HOMEPAGE, serverHomepage);
+    const stored = getStored<HomepageContent>(STORAGE_KEYS.HOMEPAGE, serverHomepage);
+    return { ...initialHomepageContent, ...stored };
   },
 
   updateHomepageContent: (updates: Partial<HomepageContent>): HomepageContent => {
@@ -748,6 +753,16 @@ export const store = {
   saveCraftDisciplines: (list: CraftDiscipline[]): CraftDiscipline[] => {
     setStored(STORAGE_KEYS.CRAFT_DISCIPLINES, list);
     serverCraftDisciplines = list;
+    return list;
+  },
+
+  getMaterialLibrary: (): MaterialLibraryItem[] => {
+    return getStored<MaterialLibraryItem[]>(STORAGE_KEYS.MATERIAL_LIBRARY, serverMaterialLibrary);
+  },
+
+  saveMaterialLibrary: (list: MaterialLibraryItem[]): MaterialLibraryItem[] => {
+    setStored(STORAGE_KEYS.MATERIAL_LIBRARY, list);
+    serverMaterialLibrary = list;
     return list;
   },
 
@@ -810,7 +825,7 @@ export const store = {
 
   exportAllData: (): string => {
     const payload = {
-      version: '2.0',
+      version: '3.0',
       exportedAt: new Date().toISOString(),
       products: store.getProducts(),
       categories: store.getCategories(),
@@ -824,6 +839,7 @@ export const store = {
       journal: store.getJournalPosts(),
       homepage: store.getHomepageContent(),
       craftDisciplines: store.getCraftDisciplines(),
+      materialLibrary: store.getMaterialLibrary(),
       craftSteps: store.getCraftSteps(),
       patterns: store.getPatternArchive(),
       story: store.getStoryContent(),
@@ -848,6 +864,7 @@ export const store = {
       if (data.journal) setStored(STORAGE_KEYS.JOURNAL, data.journal);
       if (data.homepage) setStored(STORAGE_KEYS.HOMEPAGE, data.homepage);
       if (data.craftDisciplines) setStored(STORAGE_KEYS.CRAFT_DISCIPLINES, data.craftDisciplines);
+      if (data.materialLibrary) setStored(STORAGE_KEYS.MATERIAL_LIBRARY, data.materialLibrary);
       if (data.craftSteps) setStored(STORAGE_KEYS.CRAFT_STEPS, data.craftSteps);
       if (data.patterns) setStored(STORAGE_KEYS.PATTERNS, data.patterns);
       if (data.story) setStored(STORAGE_KEYS.STORY, data.story);

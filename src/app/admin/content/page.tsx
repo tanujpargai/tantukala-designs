@@ -23,7 +23,7 @@ import {
   HomepageContent,
   ArtisanStory,
   CraftDiscipline,
-  CraftProcessStep,
+  MaterialLibraryItem,
   PatternArchiveItem,
   JournalPost,
   StoryPageContent,
@@ -46,7 +46,7 @@ export default function AdminContentPage() {
   const [homepage, setHomepage] = useState<HomepageContent>(initialHomepageContent);
   const [artisans, setArtisans] = useState<ArtisanStory[]>([]);
   const [craftDisciplines, setCraftDisciplines] = useState<CraftDiscipline[]>([]);
-  const [craftSteps, setCraftSteps] = useState<CraftProcessStep[]>([]);
+  const [materialLibrary, setMaterialLibrary] = useState<MaterialLibraryItem[]>([]);
   const [patterns, setPatterns] = useState<PatternArchiveItem[]>([]);
   const [journalPosts, setJournalPosts] = useState<JournalPost[]>([]);
   const [story, setStory] = useState<StoryPageContent>(initialStoryContent);
@@ -96,7 +96,7 @@ export default function AdminContentPage() {
     setHomepage(store.getHomepageContent());
     setArtisans(store.getArtisans());
     setCraftDisciplines(store.getCraftDisciplines());
-    setCraftSteps(store.getCraftSteps());
+    setMaterialLibrary(store.getMaterialLibrary());
     setPatterns(store.getPatternArchive());
     setJournalPosts(store.getJournalPosts());
     setStory(store.getStoryContent());
@@ -120,38 +120,12 @@ export default function AdminContentPage() {
   };
 
   // ==========================================
-  // TAB 1: HOMEPAGE HERO & SPOTLIGHT HANDLERS
+  // TAB 1: HOMEPAGE HANDLERS
   // ==========================================
   const handleSaveHomepage = (e: React.FormEvent) => {
     e.preventDefault();
     store.updateHomepageContent(homepage);
-    flashSaved('Homepage Hero, Reels & Spotlight published live!');
-  };
-
-  const handleAddHeroReel = () => {
-    setHomepage((prev) => ({
-      ...prev,
-      heroReels: [
-        ...prev.heroReels,
-        {
-          id: `reel-${Date.now()}`,
-          label: 'New Atelier Study',
-          tag: 'Hand-Painted Tussar',
-          video: '/media/v/bird-stole.mp4',
-          poster: '/media/p/bird-stole-1.jpg',
-          caption: 'Freehand Mithila brushwork on unbleached handloom silk.',
-          href: '/shop',
-        },
-      ],
-    }));
-  };
-
-  const handleRemoveHeroReel = (idx: number) => {
-    if (homepage.heroReels.length <= 1) return;
-    setHomepage((prev) => ({
-      ...prev,
-      heroReels: prev.heroReels.filter((_, i) => i !== idx),
-    }));
+    flashSaved('Atelier Gallery Homepage published live!');
   };
 
   // ==========================================
@@ -278,9 +252,9 @@ export default function AdminContentPage() {
   };
 
   const tabs: { id: CMSTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { id: 'homepage', label: 'Homepage, Hero & Videos', icon: Home },
+    { id: 'homepage', label: 'Homepage, Hero & Macro Strip', icon: Home },
     { id: 'artisans', label: `Artisans (${artisans.length})`, icon: Users },
-    { id: 'crafts', label: `Crafts & Process (${craftDisciplines.length})`, icon: Compass },
+    { id: 'crafts', label: `Atelier Craft & Materials (${craftDisciplines.length})`, icon: Compass },
     { id: 'patterns', label: `Pattern Archive (${patterns.length})`, icon: Sparkles },
     { id: 'journal', label: `Journal Essays (${journalPosts.length})`, icon: BookOpen },
     { id: 'story', label: 'Our Story & FAQs', icon: HelpCircle },
@@ -329,79 +303,64 @@ export default function AdminContentPage() {
       </div>
 
       {/* ======================================================== */}
-      {/* TAB 1: HOMEPAGE HERO, STUDY REELS & SPOTLIGHT EDITOR     */}
+      {/* TAB 1: QUIET LUXURY ATELIER GALLERY HOMEPAGE CMS         */}
       {/* ======================================================== */}
       {activeTab === 'homepage' && (
         <form onSubmit={handleSaveHomepage} className="space-y-8 text-xs">
-          {/* 1A: Hero Left Column Copy & Crest */}
+          {/* 1A: Full-Bleed Atelier Gallery Hero */}
           <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-5">
             <h2 className="font-serif text-xl font-medium text-charcoal border-b border-parchment pb-3">
-              1. Homepage Hero Headline, Crest &amp; Call-To-Action Buttons
+              1. Full-Bleed Atelier Gallery Hero
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block font-semibold text-charcoal mb-1">Top-Left Crest Eyebrow</label>
-                <input
-                  type="text"
-                  value={homepage.crestTitle}
-                  onChange={(e) => setHomepage({ ...homepage, crestTitle: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
-                />
+                <label className="block font-semibold text-charcoal mb-1">Hero Background Video (.mp4)</label>
+                <div className="flex space-x-2">
+                  <input
+                    type="text"
+                    value={homepage.heroVideo}
+                    onChange={(e) => setHomepage({ ...homepage, heroVideo: e.target.value })}
+                    className="flex-1 px-3 py-2 rounded-xl bg-white border border-parchment font-mono text-[11px]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openPicker('video', (url) => setHomepage((p) => ({ ...p, heroVideo: url })))
+                    }
+                    className="px-3.5 py-2 rounded-xl bg-terracotta text-white font-semibold flex items-center space-x-1"
+                  >
+                    <Film className="w-3.5 h-3.5" />
+                    <span>Pick Video</span>
+                  </button>
+                </div>
               </div>
               <div>
-                <label className="block font-semibold text-charcoal mb-1">Top-Left Crest Subtitle</label>
-                <input
-                  type="text"
-                  value={homepage.crestSubtitle}
-                  onChange={(e) => setHomepage({ ...homepage, crestSubtitle: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
-                />
+                <label className="block font-semibold text-charcoal mb-1">Hero Poster Photo (.jpg)</label>
+                <div className="flex space-x-2">
+                  <input
+                    type="text"
+                    value={homepage.heroPoster}
+                    onChange={(e) => setHomepage({ ...homepage, heroPoster: e.target.value })}
+                    className="flex-1 px-3 py-2 rounded-xl bg-white border border-parchment font-mono text-[11px]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openPicker('photo', (url) => setHomepage((p) => ({ ...p, heroPoster: url })))
+                    }
+                    className="px-3.5 py-2 rounded-xl bg-brown text-ivory-50 font-semibold flex items-center space-x-1"
+                  >
+                    <ImageIcon className="w-3.5 h-3.5" />
+                    <span>Pick Photo</span>
+                  </button>
+                </div>
               </div>
             </div>
 
-            {/* 3 Circular Thumbnails */}
-            <div>
-              <label className="block font-semibold text-charcoal mb-1.5">
-                3 Circular Preview Thumbnails (Top-Left Strip)
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {homepage.miniThumbnails.slice(0, 3).map((thumb, idx) => (
-                  <div key={idx} className="flex items-center space-x-2 bg-white p-2 rounded-xl border border-parchment">
-                    <div className="relative w-10 h-10 rounded-full overflow-hidden bg-parchment flex-shrink-0">
-                      <Image src={thumb} alt="Thumb" fill sizes="40px" className="object-cover" />
-                    </div>
-                    <input
-                      type="text"
-                      value={thumb}
-                      onChange={(e) => {
-                        const next = [...homepage.miniThumbnails];
-                        next[idx] = e.target.value;
-                        setHomepage({ ...homepage, miniThumbnails: next });
-                      }}
-                      className="flex-1 px-2 py-1 rounded bg-ivory-50 border border-parchment font-mono text-[10px]"
-                    />
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openPicker('photo', (url) => {
-                          const next = [...homepage.miniThumbnails];
-                          next[idx] = url;
-                          setHomepage({ ...homepage, miniThumbnails: next });
-                        })
-                      }
-                      className="px-2 py-1 rounded bg-brown text-ivory-50 font-semibold text-[10px]"
-                    >
-                      Pick
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block font-semibold text-charcoal mb-1">Hero Eyebrow</label>
+                <label className="block font-semibold text-charcoal mb-1">Eyebrow Label</label>
                 <input
                   type="text"
                   value={homepage.eyebrow}
@@ -409,48 +368,20 @@ export default function AdminContentPage() {
                   className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
                 />
               </div>
-              <div>
-                <label className="block font-semibold text-charcoal mb-1">Headline Line 1</label>
+              <div className="sm:col-span-2">
+                <label className="block font-semibold text-charcoal mb-1">Positioning Statement Headline</label>
                 <input
                   type="text"
-                  value={homepage.headlineLine1}
-                  onChange={(e) => setHomepage({ ...homepage, headlineLine1: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
-                />
-              </div>
-              <div>
-                <label className="block font-semibold text-charcoal mb-1">Headline Line 2</label>
-                <input
-                  type="text"
-                  value={homepage.headlineLine2}
-                  onChange={(e) => setHomepage({ ...homepage, headlineLine2: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
-                />
-              </div>
-              <div>
-                <label className="block font-semibold text-charcoal mb-1">Italic Accent Word</label>
-                <input
-                  type="text"
-                  value={homepage.headlineAccent}
-                  onChange={(e) => setHomepage({ ...homepage, headlineAccent: e.target.value })}
+                  value={homepage.heroHeadline}
+                  onChange={(e) => setHomepage({ ...homepage, heroHeadline: e.target.value })}
                   className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
                 />
               </div>
             </div>
 
-            <div>
-              <label className="block font-semibold text-charcoal mb-1">Hero Editorial Description</label>
-              <textarea
-                rows={2}
-                value={homepage.description}
-                onChange={(e) => setHomepage({ ...homepage, description: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block font-semibold text-charcoal mb-1">Primary Button Text</label>
+                <label className="block font-semibold text-charcoal mb-1">CTA Link Label</label>
                 <input
                   type="text"
                   value={homepage.primaryCtaText}
@@ -459,7 +390,7 @@ export default function AdminContentPage() {
                 />
               </div>
               <div>
-                <label className="block font-semibold text-charcoal mb-1">Primary Button Link</label>
+                <label className="block font-semibold text-charcoal mb-1">CTA Target Route</label>
                 <input
                   type="text"
                   value={homepage.primaryCtaHref}
@@ -467,423 +398,280 @@ export default function AdminContentPage() {
                   className="w-full px-3 py-2 rounded-xl bg-white border border-parchment font-mono"
                 />
               </div>
-              <div>
-                <label className="block font-semibold text-charcoal mb-1">Secondary Link Text</label>
-                <input
-                  type="text"
-                  value={homepage.secondaryCtaText}
-                  onChange={(e) => setHomepage({ ...homepage, secondaryCtaText: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
-                />
-              </div>
-              <div>
-                <label className="block font-semibold text-charcoal mb-1">Secondary Link URL</label>
-                <input
-                  type="text"
-                  value={homepage.secondaryCtaHref}
-                  onChange={(e) => setHomepage({ ...homepage, secondaryCtaHref: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-parchment font-mono"
-                />
-              </div>
             </div>
           </div>
 
-          {/* 1B: Interactive Hero Study Video Reels */}
+          {/* 1B: Horizontal Macro Material Studies Strip */}
           <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-5">
             <div className="flex items-center justify-between border-b border-parchment pb-3">
               <div>
                 <h2 className="font-serif text-xl font-medium text-charcoal">
-                  2. Hero Interactive Study Video Reels ({homepage.heroReels.length})
+                  2. Material Studies Macro Strip ({homepage.macroItems.length} Tiles)
                 </h2>
                 <p className="text-[11px] text-charcoal/60">
-                  These are the pill buttons &amp; tall portrait video reels in the Hero section (play on mouse hover).
+                  Controls the 5 horizontal macro texture tiles (Pigment, Weave, Linework, Bamboo, Silk Edge) on the homepage.
                 </p>
               </div>
               <button
                 type="button"
-                onClick={handleAddHeroReel}
-                className="px-3.5 py-2 rounded-xl bg-brown text-ivory-50 font-semibold flex items-center space-x-1 hover:bg-terracotta transition-colors"
+                onClick={() =>
+                  setHomepage((prev) => ({
+                    ...prev,
+                    macroItems: [
+                      ...prev.macroItems,
+                      {
+                        id: `macro-${Date.now()}`,
+                        label: 'New Detail',
+                        detail: 'Natural handcraft detail',
+                        image: '/media/p/bird-stole-1.jpg',
+                      },
+                    ],
+                  }))
+                }
+                className="px-3.5 py-2 rounded-xl bg-brown text-ivory-50 font-semibold flex items-center space-x-1"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>Add Hero Study Reel</span>
+                <span>Add Tile</span>
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {homepage.heroReels.map((reel, idx) => (
-                <div key={reel.id || idx} className="p-4 rounded-2xl bg-white border border-parchment space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-semibold text-charcoal mb-1">Strip Eyebrow</label>
+                <input
+                  type="text"
+                  value={homepage.macroEyebrow}
+                  onChange={(e) => setHomepage({ ...homepage, macroEyebrow: e.target.value })}
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-charcoal mb-1">Right-Hand Summary Line</label>
+                <input
+                  type="text"
+                  value={homepage.macroSummary}
+                  onChange={(e) => setHomepage({ ...homepage, macroSummary: e.target.value })}
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {homepage.macroItems.map((item, idx) => (
+                <div key={item.id || idx} className="p-4 rounded-2xl bg-white border border-parchment space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-terracotta uppercase tracking-wider text-[10px]">
-                      Study Reel #{idx + 1}
+                    <span className="font-bold text-terracotta text-[10px] uppercase tracking-wider">
+                      Study #{idx + 1}
                     </span>
-                    {homepage.heroReels.length > 1 && (
+                    {homepage.macroItems.length > 1 && (
                       <button
                         type="button"
-                        onClick={() => handleRemoveHeroReel(idx)}
-                        className="text-red-600 hover:underline flex items-center space-x-1 text-[11px]"
+                        onClick={() =>
+                          setHomepage((prev) => ({
+                            ...prev,
+                            macroItems: prev.macroItems.filter((_, i) => i !== idx),
+                          }))
+                        }
+                        className="text-red-600 text-[11px] hover:underline"
                       >
-                        <Trash2 className="w-3 h-3" />
-                        <span>Remove</span>
+                        Remove
                       </button>
                     )}
                   </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block font-semibold text-charcoal mb-1">Pill / Title Label</label>
+                  <div className="flex items-center space-x-3">
+                    <div className="relative w-12 h-14 rounded-lg overflow-hidden bg-parchment flex-shrink-0">
+                      <Image src={item.image} alt={item.label} fill sizes="48px" className="object-cover" />
+                    </div>
+                    <div className="flex-1 space-y-1.5">
                       <input
                         type="text"
-                        value={reel.label}
+                        value={item.label}
                         onChange={(e) => {
-                          const next = [...homepage.heroReels];
+                          const next = [...homepage.macroItems];
                           next[idx] = { ...next[idx], label: e.target.value };
-                          setHomepage({ ...homepage, heroReels: next });
+                          setHomepage({ ...homepage, macroItems: next });
                         }}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-ivory-50 border border-parchment"
+                        className="w-full px-2.5 py-1 rounded-lg bg-ivory-50 border border-parchment font-semibold"
                       />
-                    </div>
-                    <div>
-                      <label className="block font-semibold text-charcoal mb-1">Top Badge Tag</label>
                       <input
                         type="text"
-                        value={reel.tag}
+                        value={item.detail}
                         onChange={(e) => {
-                          const next = [...homepage.heroReels];
-                          next[idx] = { ...next[idx], tag: e.target.value };
-                          setHomepage({ ...homepage, heroReels: next });
+                          const next = [...homepage.macroItems];
+                          next[idx] = { ...next[idx], detail: e.target.value };
+                          setHomepage({ ...homepage, macroItems: next });
                         }}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-ivory-50 border border-parchment"
+                        className="w-full px-2.5 py-1 rounded-lg bg-ivory-50 border border-parchment text-[11px]"
                       />
                     </div>
                   </div>
-
-                  <div>
-                    <label className="block font-semibold text-charcoal mb-1">Caption</label>
+                  <div className="flex space-x-1">
                     <input
                       type="text"
-                      value={reel.caption}
+                      value={item.image}
                       onChange={(e) => {
-                        const next = [...homepage.heroReels];
-                        next[idx] = { ...next[idx], caption: e.target.value };
-                        setHomepage({ ...homepage, heroReels: next });
+                        const next = [...homepage.macroItems];
+                        next[idx] = { ...next[idx], image: e.target.value };
+                        setHomepage({ ...homepage, macroItems: next });
                       }}
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-ivory-50 border border-parchment"
+                      className="flex-1 px-2 py-1 rounded-lg bg-ivory-50 border border-parchment font-mono text-[10px]"
                     />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <div>
-                      <label className="block font-semibold text-charcoal mb-1">Video File (.mp4)</label>
-                      <div className="flex space-x-1">
-                        <input
-                          type="text"
-                          value={reel.video}
-                          onChange={(e) => {
-                            const next = [...homepage.heroReels];
-                            next[idx] = { ...next[idx], video: e.target.value };
-                            setHomepage({ ...homepage, heroReels: next });
-                          }}
-                          className="flex-1 px-2 py-1.5 rounded-lg bg-ivory-50 border border-parchment font-mono text-[10px]"
-                        />
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openPicker('video', (url) => {
-                              const next = [...homepage.heroReels];
-                              next[idx] = { ...next[idx], video: url };
-                              setHomepage({ ...homepage, heroReels: next });
-                            })
-                          }
-                          className="px-2.5 py-1.5 rounded-lg bg-terracotta text-white font-semibold"
-                        >
-                          <Film className="w-3 h-3" />
-                        </button>
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block font-semibold text-charcoal mb-1">Poster Photo (.jpg)</label>
-                      <div className="flex space-x-1">
-                        <input
-                          type="text"
-                          value={reel.poster}
-                          onChange={(e) => {
-                            const next = [...homepage.heroReels];
-                            next[idx] = { ...next[idx], poster: e.target.value };
-                            setHomepage({ ...homepage, heroReels: next });
-                          }}
-                          className="flex-1 px-2 py-1.5 rounded-lg bg-ivory-50 border border-parchment font-mono text-[10px]"
-                        />
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openPicker('photo', (url) => {
-                              const next = [...homepage.heroReels];
-                              next[idx] = { ...next[idx], poster: url };
-                              setHomepage({ ...homepage, heroReels: next });
-                            })
-                          }
-                          className="px-2.5 py-1.5 rounded-lg bg-brown text-ivory-50 font-semibold"
-                        >
-                          <ImageIcon className="w-3 h-3" />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block font-semibold text-charcoal mb-1">Target Link (Inspect Piece)</label>
-                    <input
-                      type="text"
-                      value={reel.href}
-                      onChange={(e) => {
-                        const next = [...homepage.heroReels];
-                        next[idx] = { ...next[idx], href: e.target.value };
-                        setHomepage({ ...homepage, heroReels: next });
-                      }}
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-ivory-50 border border-parchment font-mono text-[11px]"
-                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openPicker('photo', (url) => {
+                          const next = [...homepage.macroItems];
+                          next[idx] = { ...next[idx], image: url };
+                          setHomepage({ ...homepage, macroItems: next });
+                        })
+                      }
+                      className="px-2.5 py-1 rounded-lg bg-brown text-ivory-50 font-semibold text-[10px]"
+                    >
+                      Pick
+                    </button>
                   </div>
                 </div>
               ))}
             </div>
-
-            {/* 2 Right-Hand Companion Video Cards */}
-            <div className="pt-4 border-t border-parchment">
-              <h3 className="font-serif text-base font-medium text-charcoal mb-3">
-                Right-Hand Stacked Companion Video Cards (Top &amp; Bottom)
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {homepage.companionReels.map((comp, idx) => (
-                  <div key={comp.id || idx} className="p-4 rounded-2xl bg-white border border-parchment space-y-3">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-brown">
-                      {idx === 0 ? 'Top Companion Reel' : 'Bottom Companion Reel'}
-                    </span>
-                    <div className="grid grid-cols-2 gap-2">
-                      <div>
-                        <label className="block font-semibold text-charcoal mb-1">Eyebrow</label>
-                        <input
-                          type="text"
-                          value={comp.eyebrow}
-                          onChange={(e) => {
-                            const next = [...homepage.companionReels];
-                            next[idx] = { ...next[idx], eyebrow: e.target.value };
-                            setHomepage({ ...homepage, companionReels: next });
-                          }}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-ivory-50 border border-parchment"
-                        />
-                      </div>
-                      <div>
-                        <label className="block font-semibold text-charcoal mb-1">Title</label>
-                        <input
-                          type="text"
-                          value={comp.title}
-                          onChange={(e) => {
-                            const next = [...homepage.companionReels];
-                            next[idx] = { ...next[idx], title: e.target.value };
-                            setHomepage({ ...homepage, companionReels: next });
-                          }}
-                          className="w-full px-2.5 py-1.5 rounded-lg bg-ivory-50 border border-parchment"
-                        />
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <div>
-                        <label className="block font-semibold text-charcoal mb-1">Video</label>
-                        <div className="flex space-x-1">
-                          <input
-                            type="text"
-                            value={comp.video}
-                            onChange={(e) => {
-                              const next = [...homepage.companionReels];
-                              next[idx] = { ...next[idx], video: e.target.value };
-                              setHomepage({ ...homepage, companionReels: next });
-                            }}
-                            className="flex-1 px-2 py-1.5 rounded-lg bg-ivory-50 border border-parchment font-mono text-[10px]"
-                          />
-                          <button
-                            type="button"
-                            onClick={() =>
-                              openPicker('video', (url) => {
-                                const next = [...homepage.companionReels];
-                                next[idx] = { ...next[idx], video: url };
-                                setHomepage({ ...homepage, companionReels: next });
-                              })
-                            }
-                            className="px-2 py-1.5 rounded-lg bg-terracotta text-white"
-                          >
-                            <Film className="w-3 h-3" />
-                          </button>
-                        </div>
-                      </div>
-                      <div>
-                        <label className="block font-semibold text-charcoal mb-1">Poster</label>
-                        <div className="flex space-x-1">
-                          <input
-                            type="text"
-                            value={comp.poster}
-                            onChange={(e) => {
-                              const next = [...homepage.companionReels];
-                              next[idx] = { ...next[idx], poster: e.target.value };
-                              setHomepage({ ...homepage, companionReels: next });
-                            }}
-                            className="flex-1 px-2 py-1.5 rounded-lg bg-ivory-50 border border-parchment font-mono text-[10px]"
-                          />
-                          <button
-                            type="button"
-                            onClick={() =>
-                              openPicker('photo', (url) => {
-                                const next = [...homepage.companionReels];
-                                next[idx] = { ...next[idx], poster: url };
-                                setHomepage({ ...homepage, companionReels: next });
-                              })
-                            }
-                            className="px-2 py-1.5 rounded-lg bg-brown text-ivory-50"
-                          >
-                            <ImageIcon className="w-3 h-3" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
 
-          {/* 1C: Heritage Spotlight Section (Bottom of Homepage) */}
-          <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-5">
+          {/* 1C: From the Atelier & Private Viewing Invitation */}
+          <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-6">
             <h2 className="font-serif text-xl font-medium text-charcoal border-b border-parchment pb-3">
-              3. Homepage Philosophy Quote &amp; Editorial Doorway Cards
+              3. &ldquo;From the Atelier&rdquo; Band &amp; Private Viewing Invitation
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block font-semibold text-charcoal mb-1">Philosophy Eyebrow</label>
+                <label className="block font-semibold text-charcoal mb-1">Atelier Eyebrow</label>
                 <input
                   type="text"
-                  value={homepage.spotlightEyebrow}
-                  onChange={(e) => setHomepage({ ...homepage, spotlightEyebrow: e.target.value })}
+                  value={homepage.atelierEyebrow}
+                  onChange={(e) => setHomepage({ ...homepage, atelierEyebrow: e.target.value })}
                   className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="block font-semibold text-charcoal mb-1">Philosophy Quote</label>
+                <label className="block font-semibold text-charcoal mb-1">Atelier Heading</label>
                 <input
                   type="text"
-                  value={homepage.spotlightQuote}
-                  onChange={(e) => setHomepage({ ...homepage, spotlightQuote: e.target.value })}
+                  value={homepage.atelierTitle}
+                  onChange={(e) => setHomepage({ ...homepage, atelierTitle: e.target.value })}
                   className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {homepage.spotlightDoorways.map((door, idx) => (
-                <div key={door.id || idx} className="p-4 rounded-2xl bg-white border border-parchment space-y-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-terracotta">
-                    Spotlight Card #{idx + 1}
-                  </span>
-                  <div className="grid grid-cols-2 gap-2">
-                    <div>
-                      <label className="block font-semibold text-charcoal mb-1">Eyebrow</label>
-                      <input
-                        type="text"
-                        value={door.eyebrow}
-                        onChange={(e) => {
-                          const next = [...homepage.spotlightDoorways];
-                          next[idx] = { ...next[idx], eyebrow: e.target.value };
-                          setHomepage({ ...homepage, spotlightDoorways: next });
-                        }}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-ivory-50 border border-parchment"
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-semibold text-charcoal mb-1">Title</label>
-                      <input
-                        type="text"
-                        value={door.title}
-                        onChange={(e) => {
-                          const next = [...homepage.spotlightDoorways];
-                          next[idx] = { ...next[idx], title: e.target.value };
-                          setHomepage({ ...homepage, spotlightDoorways: next });
-                        }}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-ivory-50 border border-parchment"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block font-semibold text-charcoal mb-1">Description</label>
-                    <textarea
-                      rows={2}
-                      value={door.description}
-                      onChange={(e) => {
-                        const next = [...homepage.spotlightDoorways];
-                        next[idx] = { ...next[idx], description: e.target.value };
-                        setHomepage({ ...homepage, spotlightDoorways: next });
-                      }}
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-ivory-50 border border-parchment"
-                    />
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <div>
-                      <label className="block font-semibold text-charcoal mb-1">Cover Photo</label>
-                      <div className="flex space-x-1">
-                        <input
-                          type="text"
-                          value={door.image}
-                          onChange={(e) => {
-                            const next = [...homepage.spotlightDoorways];
-                            next[idx] = { ...next[idx], image: e.target.value };
-                            setHomepage({ ...homepage, spotlightDoorways: next });
-                          }}
-                          className="flex-1 px-2 py-1.5 rounded-lg bg-ivory-50 border border-parchment font-mono text-[10px]"
-                        />
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openPicker('photo', (url) => {
-                              const next = [...homepage.spotlightDoorways];
-                              next[idx] = { ...next[idx], image: url };
-                              setHomepage({ ...homepage, spotlightDoorways: next });
-                            })
-                          }
-                          className="px-2 py-1.5 rounded-lg bg-brown text-ivory-50"
-                        >
-                          <ImageIcon className="w-3 h-3" />
-                        </button>
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block font-semibold text-charcoal mb-1">Hover Video</label>
-                      <div className="flex space-x-1">
-                        <input
-                          type="text"
-                          value={door.video}
-                          onChange={(e) => {
-                            const next = [...homepage.spotlightDoorways];
-                            next[idx] = { ...next[idx], video: e.target.value };
-                            setHomepage({ ...homepage, spotlightDoorways: next });
-                          }}
-                          className="flex-1 px-2 py-1.5 rounded-lg bg-ivory-50 border border-parchment font-mono text-[10px]"
-                        />
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openPicker('video', (url) => {
-                              const next = [...homepage.spotlightDoorways];
-                              next[idx] = { ...next[idx], video: url };
-                              setHomepage({ ...homepage, spotlightDoorways: next });
-                            })
-                          }
-                          className="px-2 py-1.5 rounded-lg bg-terracotta text-white"
-                        >
-                          <Film className="w-3 h-3" />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
+            <div>
+              <label className="block font-semibold text-charcoal mb-1">Atelier Narrative</label>
+              <textarea
+                rows={2}
+                value={homepage.atelierDescription}
+                onChange={(e) => setHomepage({ ...homepage, atelierDescription: e.target.value })}
+                className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-semibold text-charcoal mb-1">Still Photograph</label>
+                <div className="flex space-x-2">
+                  <input
+                    type="text"
+                    value={homepage.atelierImage}
+                    onChange={(e) => setHomepage({ ...homepage, atelierImage: e.target.value })}
+                    className="flex-1 px-3 py-2 rounded-xl bg-white border border-parchment font-mono text-[11px]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openPicker('photo', (url) => setHomepage((p) => ({ ...p, atelierImage: url })))
+                    }
+                    className="px-3 py-2 rounded-xl bg-brown text-ivory-50 font-semibold"
+                  >
+                    Pick Photo
+                  </button>
                 </div>
-              ))}
+              </div>
+              <div>
+                <label className="block font-semibold text-charcoal mb-1">Hover Video Reel</label>
+                <div className="flex space-x-2">
+                  <input
+                    type="text"
+                    value={homepage.atelierVideo}
+                    onChange={(e) => setHomepage({ ...homepage, atelierVideo: e.target.value })}
+                    className="flex-1 px-3 py-2 rounded-xl bg-white border border-parchment font-mono text-[11px]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openPicker('video', (url) => setHomepage((p) => ({ ...p, atelierVideo: url })))
+                    }
+                    className="px-3 py-2 rounded-xl bg-terracotta text-white font-semibold"
+                  >
+                    Pick Video
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-parchment space-y-4">
+              <h3 className="font-serif text-base font-medium text-charcoal">
+                Private Viewing &amp; Commissions Footer Band
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block font-semibold text-charcoal mb-1">Eyebrow</label>
+                  <input
+                    type="text"
+                    value={homepage.viewingEyebrow}
+                    onChange={(e) => setHomepage({ ...homepage, viewingEyebrow: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block font-semibold text-charcoal mb-1">Invitation Headline</label>
+                  <input
+                    type="text"
+                    value={homepage.viewingTitle}
+                    onChange={(e) => setHomepage({ ...homepage, viewingTitle: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block font-semibold text-charcoal mb-1">Subtitle</label>
+                  <input
+                    type="text"
+                    value={homepage.viewingSubtitle}
+                    onChange={(e) => setHomepage({ ...homepage, viewingSubtitle: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold text-charcoal mb-1">Primary Button Text</label>
+                  <input
+                    type="text"
+                    value={homepage.viewingPrimaryText}
+                    onChange={(e) =>
+                      setHomepage({ ...homepage, viewingPrimaryText: e.target.value })
+                    }
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold text-charcoal mb-1">Secondary Link Text</label>
+                  <input
+                    type="text"
+                    value={homepage.viewingSecondaryText}
+                    onChange={(e) =>
+                      setHomepage({ ...homepage, viewingSecondaryText: e.target.value })
+                    }
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                  />
+                </div>
+              </div>
             </div>
 
             <div className="pt-2">
@@ -900,7 +688,7 @@ export default function AdminContentPage() {
       )}
 
       {/* ======================================================== */}
-      {/* TAB 2: MASTER ARTISANS MANAGER (/artisans)               */}
+      {/* TAB 2: MASTER ARTISANS MANAGER (/artisans & /craft)      */}
       {/* ======================================================== */}
       {activeTab === 'artisans' && (
         <div className="space-y-6">
@@ -910,7 +698,7 @@ export default function AdminContentPage() {
                 Master Artisans Collective ({artisans.length})
               </h2>
               <p className="text-xs text-charcoal/60">
-                Add or update master artisan profiles displayed on the /artisans page.
+                Add or update master artisan profiles displayed on /artisans and /craft.
               </p>
             </div>
             <button
@@ -967,19 +755,19 @@ export default function AdminContentPage() {
       )}
 
       {/* ======================================================== */}
-      {/* TAB 3: CRAFT DISCIPLINES & 4-STEP PROCESS (/craft)       */}
+      {/* TAB 3: ATELIER CRAFT PRACTICES & MATERIAL LIBRARY (/craft)*/}
       {/* ======================================================== */}
       {activeTab === 'crafts' && (
         <div className="space-y-8 text-xs">
-          {/* Regional Craft Disciplines */}
+          {/* Signature Craft Practices */}
           <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-5">
             <div className="flex items-center justify-between border-b border-parchment pb-3">
               <div>
                 <h2 className="font-serif text-xl font-medium text-charcoal">
-                  Regional Craft Disciplines on /craft ({craftDisciplines.length})
+                  Signature Practices on /craft ({craftDisciplines.length})
                 </h2>
                 <p className="text-charcoal/60">
-                  Add, edit, or reorder craft chapters with live video reels and still photos.
+                  Controls the alternating image/hover-video editorial blocks on The Atelier (/craft) page.
                 </p>
               </div>
               <button
@@ -989,21 +777,22 @@ export default function AdminContentPage() {
                     ...craftDisciplines,
                     {
                       id: `craft-${Date.now()}`,
-                      title: 'New Craft Discipline',
-                      region: 'Mithila Atelier, Bihar',
+                      title: 'New Craft Practice',
+                      region: '04 · Mithila Atelier, Bihar',
                       era: 'Living Heritage Lineage',
                       desc: 'Describe the technique, brushes, and cultural significance.',
                       materials: '100% Handloom Tussar Silk & Earth Pigments',
                       image: '/media/p/bird-stole-1.jpg',
                       video: '/media/v/bird-stole.mp4',
                       shopCategory: categories[0]?.id || 'cat-dupattas',
+                      ctaLabel: 'Explore Works',
                     },
                   ])
                 }
                 className="px-4 py-2 rounded-xl bg-brown text-ivory-50 font-semibold flex items-center space-x-1"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>Add Craft Discipline</span>
+                <span>Add Practice</span>
               </button>
             </div>
 
@@ -1012,7 +801,7 @@ export default function AdminContentPage() {
                 <div key={c.id || idx} className="p-5 rounded-2xl bg-white border border-parchment space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-terracotta uppercase tracking-wider">
-                      Discipline #{idx + 1}: {c.title}
+                      Practice #{idx + 1}: {c.title}
                     </span>
                     <button
                       type="button"
@@ -1041,7 +830,7 @@ export default function AdminContentPage() {
                       />
                     </div>
                     <div>
-                      <label className="block font-semibold mb-1">Region</label>
+                      <label className="block font-semibold mb-1">Eyebrow / Region</label>
                       <input
                         type="text"
                         value={c.region}
@@ -1054,13 +843,13 @@ export default function AdminContentPage() {
                       />
                     </div>
                     <div>
-                      <label className="block font-semibold mb-1">Era / Badge</label>
+                      <label className="block font-semibold mb-1">CTA Link Label</label>
                       <input
                         type="text"
-                        value={c.era}
+                        value={c.ctaLabel || 'Explore Works'}
                         onChange={(e) => {
                           const next = [...craftDisciplines];
-                          next[idx] = { ...next[idx], era: e.target.value };
+                          next[idx] = { ...next[idx], ctaLabel: e.target.value };
                           setCraftDisciplines(next);
                         }}
                         className="w-full px-3 py-2 rounded-xl bg-ivory-50 border border-parchment"
@@ -1083,7 +872,7 @@ export default function AdminContentPage() {
                       />
                     </div>
                     <div>
-                      <label className="block font-semibold mb-1">Natural Materiality</label>
+                      <label className="block font-semibold mb-1">Natural Materiality Note</label>
                       <textarea
                         rows={2}
                         value={c.materials}
@@ -1127,7 +916,7 @@ export default function AdminContentPage() {
                       </div>
                     </div>
                     <div>
-                      <label className="block font-semibold mb-1">Video Reel</label>
+                      <label className="block font-semibold mb-1">Hover Video Reel</label>
                       <div className="flex space-x-1">
                         <input
                           type="text"
@@ -1181,138 +970,137 @@ export default function AdminContentPage() {
               type="button"
               onClick={() => {
                 store.saveCraftDisciplines(craftDisciplines);
-                flashSaved('Craft disciplines updated live!');
+                flashSaved('Signature Craft Practices published live!');
               }}
               className="px-6 py-3 rounded-xl bg-terracotta text-white font-semibold uppercase tracking-wider flex items-center space-x-2"
             >
               <Save className="w-4 h-4" />
-              <span>Save Craft Disciplines</span>
+              <span>Save Craft Practices</span>
             </button>
           </div>
 
-          {/* 4-Step Craftsmanship Process */}
+          {/* Horizontal Material Library (/craft) */}
           <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-5">
-            <h2 className="font-serif text-xl font-medium text-charcoal border-b border-parchment pb-3">
-              Interactive 4-Step Craftsmanship Process
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {craftSteps.map((step, idx) => (
-                <div key={step.id || idx} className="p-4 rounded-2xl bg-white border border-parchment space-y-3">
-                  <span className="font-mono font-bold text-terracotta">
-                    Phase {step.number}: {step.title}
-                  </span>
-                  <div className="grid grid-cols-2 gap-2">
-                    <div>
-                      <label className="block font-semibold mb-1">Phase Title</label>
-                      <input
-                        type="text"
-                        value={step.title}
-                        onChange={(e) => {
-                          const next = [...craftSteps];
-                          next[idx] = { ...next[idx], title: e.target.value };
-                          setCraftSteps(next);
-                        }}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-ivory-50 border border-parchment"
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-semibold mb-1">Subtitle</label>
-                      <input
-                        type="text"
-                        value={step.subtitle}
-                        onChange={(e) => {
-                          const next = [...craftSteps];
-                          next[idx] = { ...next[idx], subtitle: e.target.value };
-                          setCraftSteps(next);
-                        }}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-ivory-50 border border-parchment"
-                      />
-                    </div>
+            <div className="flex items-center justify-between border-b border-parchment pb-3">
+              <div>
+                <h2 className="font-serif text-xl font-medium text-charcoal">
+                  Material Library on /craft ({materialLibrary.length})
+                </h2>
+                <p className="text-charcoal/60">
+                  Manage the raw fibre, ink, pigment, and bamboo tiles shown in the horizontal Material Library.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setMaterialLibrary([
+                    ...materialLibrary,
+                    {
+                      id: `mat-${Date.now()}`,
+                      name: 'New Material',
+                      origin: 'Mithila, Bihar',
+                      note: 'Natural indigenous fibre or mineral wash.',
+                      image: '/media/p/saree-2.jpg',
+                    },
+                  ])
+                }
+                className="px-4 py-2 rounded-xl bg-brown text-ivory-50 font-semibold flex items-center space-x-1"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add Material</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {materialLibrary.map((mat, idx) => (
+                <div key={mat.id || idx} className="p-4 rounded-2xl bg-white border border-parchment space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-terracotta text-[10px] uppercase tracking-wider">
+                      Material #{idx + 1}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMaterialLibrary(materialLibrary.filter((_, i) => i !== idx))
+                      }
+                      className="text-red-600 text-[11px] hover:underline"
+                    >
+                      Remove
+                    </button>
                   </div>
-                  <div>
-                    <label className="block font-semibold mb-1">Description</label>
-                    <textarea
-                      rows={2}
-                      value={step.desc}
+                  <div className="grid grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      value={mat.name}
                       onChange={(e) => {
-                        const next = [...craftSteps];
-                        next[idx] = { ...next[idx], desc: e.target.value };
-                        setCraftSteps(next);
+                        const next = [...materialLibrary];
+                        next[idx] = { ...next[idx], name: e.target.value };
+                        setMaterialLibrary(next);
                       }}
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-ivory-50 border border-parchment"
+                      placeholder="Name"
+                      className="px-2.5 py-1.5 rounded-lg bg-ivory-50 border border-parchment font-semibold"
+                    />
+                    <input
+                      type="text"
+                      value={mat.origin}
+                      onChange={(e) => {
+                        const next = [...materialLibrary];
+                        next[idx] = { ...next[idx], origin: e.target.value };
+                        setMaterialLibrary(next);
+                      }}
+                      placeholder="Origin"
+                      className="px-2.5 py-1.5 rounded-lg bg-ivory-50 border border-parchment"
                     />
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <div>
-                      <label className="block font-semibold mb-1">Phase Video</label>
-                      <div className="flex space-x-1">
-                        <input
-                          type="text"
-                          value={step.video}
-                          onChange={(e) => {
-                            const next = [...craftSteps];
-                            next[idx] = { ...next[idx], video: e.target.value };
-                            setCraftSteps(next);
-                          }}
-                          className="flex-1 px-2 py-1.5 rounded-lg bg-ivory-50 border border-parchment font-mono text-[10px]"
-                        />
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openPicker('video', (url) => {
-                              const next = [...craftSteps];
-                              next[idx] = { ...next[idx], video: url };
-                              setCraftSteps(next);
-                            })
-                          }
-                          className="px-2 py-1.5 rounded-lg bg-terracotta text-white"
-                        >
-                          <Film className="w-3 h-3" />
-                        </button>
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block font-semibold mb-1">Poster Image</label>
-                      <div className="flex space-x-1">
-                        <input
-                          type="text"
-                          value={step.image}
-                          onChange={(e) => {
-                            const next = [...craftSteps];
-                            next[idx] = { ...next[idx], image: e.target.value };
-                            setCraftSteps(next);
-                          }}
-                          className="flex-1 px-2 py-1.5 rounded-lg bg-ivory-50 border border-parchment font-mono text-[10px]"
-                        />
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openPicker('photo', (url) => {
-                              const next = [...craftSteps];
-                              next[idx] = { ...next[idx], image: url };
-                              setCraftSteps(next);
-                            })
-                          }
-                          className="px-2 py-1.5 rounded-lg bg-brown text-ivory-50"
-                        >
-                          <ImageIcon className="w-3 h-3" />
-                        </button>
-                      </div>
-                    </div>
+                  <textarea
+                    rows={2}
+                    value={mat.note}
+                    onChange={(e) => {
+                      const next = [...materialLibrary];
+                      next[idx] = { ...next[idx], note: e.target.value };
+                      setMaterialLibrary(next);
+                    }}
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-ivory-50 border border-parchment"
+                  />
+                  <div className="flex space-x-1">
+                    <input
+                      type="text"
+                      value={mat.image}
+                      onChange={(e) => {
+                        const next = [...materialLibrary];
+                        next[idx] = { ...next[idx], image: e.target.value };
+                        setMaterialLibrary(next);
+                      }}
+                      className="flex-1 px-2 py-1 rounded-lg bg-ivory-50 border border-parchment font-mono text-[10px]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openPicker('photo', (url) => {
+                          const next = [...materialLibrary];
+                          next[idx] = { ...next[idx], image: url };
+                          setMaterialLibrary(next);
+                        })
+                      }
+                      className="px-2.5 py-1 rounded-lg bg-brown text-ivory-50 font-semibold text-[10px]"
+                    >
+                      Pick
+                    </button>
                   </div>
                 </div>
               ))}
             </div>
+
             <button
               type="button"
               onClick={() => {
-                store.saveCraftSteps(craftSteps);
-                flashSaved('4-Step Craftsmanship Process saved!');
+                store.saveMaterialLibrary(materialLibrary);
+                flashSaved('Material Library published live!');
               }}
               className="px-6 py-3 rounded-xl bg-terracotta text-white font-semibold uppercase tracking-wider flex items-center space-x-2"
             >
               <Save className="w-4 h-4" />
-              <span>Save 4-Step Process</span>
+              <span>Save Material Library</span>
             </button>
           </div>
         </div>

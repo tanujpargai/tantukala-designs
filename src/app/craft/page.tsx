@@ -5,87 +5,25 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { store } from '@/lib/store';
-import { initialArtisans } from '@/lib/data/initialData';
-import { ArtisanStory } from '@/types';
-
-const SIGNATURE_PRACTICES = [
-  {
-    id: 'kachni-silk',
-    eyebrow: '01 · Jitwarpur & Ranti, Mithila',
-    title: 'Kachni Silk Painting',
-    description:
-      'Drawn freehand with fine bamboo nibs on unbleached Tussar and linen-silk. Thousands of parallel contour strokes build the Vriksha banyan canopy, temple Jharokha arches, and sacred Matsya fish without a single traced stencil.',
-    material: 'Hand-spun Bhagalpur Tussar, lampblack soot ink, and mineral washes.',
-    image: '/media/p/bird-stole-2.jpg',
-    video: '/media/v/bird-stole.mp4',
-    href: '/shop?category=cat-dupattas',
-    cta: 'View Hand-Painted Stoles',
-  },
-  {
-    id: 'ceremonial-saree',
-    eyebrow: '02 · Madhubani & Bhagalpur',
-    title: 'Ceremonial Saree Painting',
-    description:
-      'Six-and-a-half meters of raw handloom Tussar silk are stretched across the atelier floor and painted collaboratively over weeks. Royal Gaja-Kamal processions and checkered Mithila pallus are composed to move gracefully with the body.',
-    material: 'Wild forest Tussar silk with tamarind-seed and acacia gum binders.',
-    image: '/media/p/saree-1.jpg',
-    video: '/media/v/saree-painting.mp4',
-    href: '/shop?category=cat-sarees',
-    cta: 'View Ceremonial Sarees',
-  },
-  {
-    id: 'bamboo-interior',
-    eyebrow: '03 · Darbhanga & Mithila',
-    title: 'Bamboo & Interior Craft',
-    description:
-      'Extending Mithila brushwork into architecture and living spaces—from earthen clay Kalpavriksha murals to hand-plaited bamboo Soop winnowing platters and seasoned hardwood objects.',
-    material: 'Seasoned split bamboo, terracotta clay plaster, and natural mineral pigments.',
-    image: '/media/p/sikki-1.jpg',
-    video: '/media/v/sikki-finished.mp4',
-    href: '/shop?category=cat-living',
-    cta: 'View Interior Objects',
-  },
-];
-
-const MATERIAL_LIBRARY = [
-  {
-    name: 'Tussar Silk',
-    origin: 'Bhagalpur, Bihar',
-    note: 'Wild, unbleached kora silk prized for its golden slub and luminous drape.',
-    image: '/media/p/saree-2.jpg',
-  },
-  {
-    name: 'Lampblack Ink',
-    origin: 'Soot & Acacia Gum',
-    note: 'Velvety charcoal linework applied with fine nibs for Kachni hatching.',
-    image: '/media/p/tracing-1.jpg',
-  },
-  {
-    name: 'Clay Pigment',
-    origin: 'Terracotta Earth',
-    note: 'Warm iron-rich clay washes rooted in Mithila courtyard wall painting.',
-    image: '/media/p/mural-1.jpg',
-  },
-  {
-    name: 'Muted Ochre',
-    origin: 'Botanical & Mineral',
-    note: 'Sun-warmed golden ochre used for sacred fruits, lotuses, and borders.',
-    image: '/media/p/bird-stole-3.jpg',
-  },
-  {
-    name: 'Split Bamboo',
-    origin: 'Darbhanga Weavers',
-    note: 'Hand-plaited herringbone bamboo primed for botanical brushwork.',
-    image: '/media/p/sikki-2.jpg',
-  },
-];
+import {
+  initialArtisans,
+  initialCraftDisciplines,
+  initialMaterialLibrary,
+} from '@/lib/data/initialData';
+import { ArtisanStory, CraftDiscipline, MaterialLibraryItem } from '@/types';
 
 export default function CraftPage() {
   const [artisans, setArtisans] = useState<ArtisanStory[]>(initialArtisans);
+  const [practices, setPractices] = useState<CraftDiscipline[]>(initialCraftDisciplines);
+  const [materials, setMaterials] = useState<MaterialLibraryItem[]>(initialMaterialLibrary);
   const [hoveredPractice, setHoveredPractice] = useState<string | null>(null);
 
   useEffect(() => {
-    const sync = () => setArtisans(store.getArtisans());
+    const sync = () => {
+      setArtisans(store.getArtisans());
+      setPractices(store.getCraftDisciplines());
+      setMaterials(store.getMaterialLibrary());
+    };
     sync();
     window.addEventListener('tantukala-store-updated', sync);
     return () => window.removeEventListener('tantukala-store-updated', sync);
@@ -117,15 +55,15 @@ export default function CraftPage() {
         </div>
       </section>
 
-      {/* 2. Three Signature Practices (Alternating Image-Text Blocks) */}
+      {/* 2. Signature Practices (Alternating Image-Text Blocks, managed via Admin CMS) */}
       <section className="py-24 sm:py-32">
         <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16 space-y-24 sm:space-y-32">
-          {SIGNATURE_PRACTICES.map((practice, idx) => {
+          {practices.map((practice, idx) => {
             const isReversed = idx % 2 !== 0;
             const isHovered = hoveredPractice === practice.id;
             return (
               <div
-                key={practice.id}
+                key={practice.id || practice.title}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
               >
                 <div
@@ -137,6 +75,7 @@ export default function CraftPage() {
                 >
                   {isHovered && practice.video ? (
                     <video
+                      key={practice.video}
                       src={practice.video}
                       poster={practice.image}
                       autoPlay
@@ -162,7 +101,7 @@ export default function CraftPage() {
                   }`}
                 >
                   <span className="text-[10px] uppercase tracking-[0.26em] text-terracotta font-medium block">
-                    {practice.eyebrow}
+                    {practice.region}
                   </span>
 
                   <h2 className="font-serif text-3xl sm:text-4xl font-normal text-charcoal">
@@ -170,19 +109,19 @@ export default function CraftPage() {
                   </h2>
 
                   <p className="text-sm text-charcoal/75 font-light leading-relaxed">
-                    {practice.description}
+                    {practice.desc}
                   </p>
 
                   <p className="text-xs text-charcoal/60 font-light border-t border-parchment/70 pt-4">
-                    {practice.material}
+                    {practice.materials}
                   </p>
 
                   <div className="pt-2">
                     <Link
-                      href={practice.href}
+                      href={`/shop?category=${practice.shopCategory}`}
                       className="inline-flex items-center space-x-2.5 text-[11px] uppercase tracking-[0.22em] text-charcoal hover:text-terracotta font-medium border-b border-charcoal/35 hover:border-terracotta pb-1 transition-colors group"
                     >
-                      <span>{practice.cta}</span>
+                      <span>{practice.ctaLabel || 'Explore Works'}</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                     </Link>
                   </div>
@@ -193,7 +132,7 @@ export default function CraftPage() {
         </div>
       </section>
 
-      {/* 3. Horizontal Material Library */}
+      {/* 3. Horizontal Material Library (managed via Admin CMS) */}
       <section className="py-20 sm:py-28 bg-ivory-50 border-y border-parchment/70">
         <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
@@ -211,9 +150,9 @@ export default function CraftPage() {
           </div>
 
           <div className="flex lg:grid lg:grid-cols-5 gap-6 overflow-x-auto pb-4 lg:pb-0 snap-x snap-mandatory scrollbar-none">
-            {MATERIAL_LIBRARY.map((mat) => (
+            {materials.map((mat) => (
               <div
-                key={mat.name}
+                key={mat.id || mat.name}
                 className="min-w-[220px] lg:min-w-0 snap-start space-y-3 group"
               >
                 <div className="relative aspect-[3/4] overflow-hidden bg-parchment/30">
