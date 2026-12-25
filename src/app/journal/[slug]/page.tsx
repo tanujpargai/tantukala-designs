@@ -31,19 +31,19 @@ export default function SingleJournalPostPage() {
   const otherPosts = store.getJournalPosts().filter((p) => p.id !== post.id).slice(0, 2);
 
   return (
-    <div className="py-12 sm:py-20 bg-ivory-100 min-h-screen">
+    <div className="py-10 sm:py-20 bg-ivory-100 min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <Link
           href="/journal"
-          className="inline-flex items-center space-x-1.5 text-xs uppercase tracking-widest text-charcoal/60 hover:text-terracotta mb-8"
+          className="inline-flex items-center space-x-1.5 min-h-[40px] text-xs uppercase tracking-widest text-charcoal/60 hover:text-terracotta mb-5 sm:mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Journal</span>
         </Link>
 
         {/* Article Header */}
-        <div className="space-y-4 mb-8">
-          <div className="flex items-center space-x-3 text-xs text-terracotta font-semibold uppercase tracking-wider">
+        <div className="space-y-3.5 sm:space-y-4 mb-6 sm:mb-8">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-terracotta font-semibold uppercase tracking-wider">
             <span>{post.category}</span>
             <span>•</span>
             <span className="flex items-center space-x-1 text-charcoal/60">
@@ -56,7 +56,7 @@ export default function SingleJournalPostPage() {
             {post.title}
           </h1>
 
-          <div className="flex items-center space-x-4 text-xs text-charcoal/60 pt-2 border-t border-parchment">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-charcoal/60 pt-2 border-t border-parchment">
             <span>Published by {post.author}</span>
             <span>•</span>
             <span>
@@ -70,7 +70,7 @@ export default function SingleJournalPostPage() {
         </div>
 
         {/* Cover Image */}
-        <div className="relative aspect-[16/9] rounded-3xl overflow-hidden shadow-craft border border-parchment bg-parchment mb-12">
+        <div className="relative aspect-[16/10] sm:aspect-[16/9] rounded-2xl sm:rounded-3xl overflow-hidden shadow-craft border border-parchment bg-parchment mb-8 sm:mb-12">
           <Image
             src={post.coverImage}
             alt={post.title}
@@ -82,11 +82,11 @@ export default function SingleJournalPostPage() {
         </div>
 
         {/* Content Body */}
-        <article className="prose prose-stone max-w-none text-charcoal/80 text-sm sm:text-base leading-relaxed space-y-6 font-light">
+        <article className="prose prose-stone max-w-none text-charcoal/80 text-sm sm:text-base leading-relaxed space-y-5 sm:space-y-6 font-light">
           {post.content.split('\n\n').map((paragraph, idx) => {
             if (paragraph.startsWith('### ')) {
               return (
-                <h3 key={idx} className="font-serif text-2xl font-medium text-charcoal pt-4">
+                <h3 key={idx} className="font-serif text-xl sm:text-2xl font-medium text-charcoal pt-4">
                   {paragraph.replace('### ', '')}
                 </h3>
               );
@@ -96,15 +96,15 @@ export default function SingleJournalPostPage() {
         </article>
 
         {/* Author Bio Box */}
-        <div className="mt-14 p-6 sm:p-8 bg-ivory-50 rounded-2xl border border-parchment flex items-center space-x-4">
+        <div className="mt-10 sm:mt-14 p-5 sm:p-8 bg-ivory-50 rounded-2xl border border-parchment flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-4">
           <div className="w-12 h-12 rounded-full bg-charcoal text-ivory-50 font-serif font-bold text-lg flex items-center justify-center flex-shrink-0">
             T
           </div>
-          <div className="text-xs">
-            <h4 className="font-serif text-sm font-semibold text-charcoal">
+          <div className="text-xs sm:text-sm">
+            <h4 className="font-serif text-sm sm:text-base font-semibold text-charcoal">
               The Tantukala Curatorial Team
             </h4>
-            <p className="text-charcoal/70 mt-1">
+            <p className="text-charcoal/70 mt-1 leading-relaxed">
               Documenting regional Indian weaving lineages, textile anthropology, and master artisan oral histories across Mithila, Kutch, and Bengal.
             </p>
           </div>
@@ -112,7 +112,7 @@ export default function SingleJournalPostPage() {
 
         {/* Other Reading */}
         {otherPosts.length > 0 && (
-          <div className="mt-20 pt-10 border-t border-parchment">
+          <div className="mt-14 sm:mt-20 pt-8 sm:pt-10 border-t border-parchment">
             <h3 className="font-serif text-2xl text-charcoal font-medium mb-6">
               More Essays from the Archive
             </h3>

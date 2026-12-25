@@ -33,10 +33,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="py-16 sm:py-24 bg-ivory-100 min-h-[80vh] flex items-center justify-center">
+    <div className="py-10 sm:py-24 bg-ivory-100 min-h-[75dvh] flex items-center justify-center">
       <div className="w-full max-w-md mx-auto px-4">
         {/* Header */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-6 sm:mb-8">
           <span className="text-xs uppercase tracking-[0.25em] text-terracotta font-semibold block mb-1">
             The Patron Circle
           </span>
@@ -49,12 +49,13 @@ export default function LoginPage() {
         </div>
 
         {/* Card */}
-        <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-6">
+        <div className="bg-ivory-50 rounded-2xl sm:rounded-3xl border border-parchment p-5 sm:p-8 shadow-craft space-y-5 sm:space-y-6">
           {/* Tabs */}
-          <div className="flex border-b border-parchment pb-2">
+          <div className="flex border-b border-parchment">
             <button
+              type="button"
               onClick={() => setMode('signin')}
-              className={`flex-1 pb-2 text-xs uppercase tracking-widest font-semibold transition-all border-b-2 ${
+              className={`flex-1 min-h-[44px] text-xs uppercase tracking-widest font-semibold transition-all border-b-2 ${
                 mode === 'signin'
                   ? 'border-terracotta text-terracotta'
                   : 'border-transparent text-charcoal/50 hover:text-charcoal'
@@ -63,8 +64,9 @@ export default function LoginPage() {
               Sign In
             </button>
             <button
+              type="button"
               onClick={() => setMode('register')}
-              className={`flex-1 pb-2 text-xs uppercase tracking-widest font-semibold transition-all border-b-2 ${
+              className={`flex-1 min-h-[44px] text-xs uppercase tracking-widest font-semibold transition-all border-b-2 ${
                 mode === 'register'
                   ? 'border-terracotta text-terracotta'
                   : 'border-transparent text-charcoal/50 hover:text-charcoal'
@@ -85,7 +87,7 @@ export default function LoginPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Ananya Deshmukh"
-                  className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                  className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                 />
               </div>
             )}
@@ -98,7 +100,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="ananya.d@heritage.in"
-                className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
               />
             </div>
 
@@ -110,13 +112,13 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-terracotta text-white font-semibold text-xs uppercase tracking-[0.2em] hover:bg-terracotta-dark transition-all shadow-md flex items-center justify-center space-x-2"
+              className="w-full min-h-[48px] py-3.5 rounded-xl bg-terracotta text-white font-semibold text-xs uppercase tracking-[0.2em] hover:bg-terracotta-dark transition-all shadow-md flex items-center justify-center space-x-2"
             >
               <span>{mode === 'signin' ? 'Sign In' : 'Create Account'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -125,21 +127,21 @@ export default function LoginPage() {
 
           {/* Quick Demo Access Bar for Evaluator Convenience */}
           <div className="pt-4 border-t border-parchment">
-            <span className="text-[10px] uppercase tracking-wider text-charcoal/50 font-bold block text-center mb-2">
+            <span className="text-[10px] uppercase tracking-wider text-charcoal/50 font-bold block text-center mb-2.5">
               One-Click Quick Access
             </span>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={handleQuickCustomer}
-                className="py-2.5 px-3 rounded-xl border border-parchment bg-white hover:bg-parchment/60 transition-colors text-[11px] font-semibold text-charcoal text-center"
+                className="min-h-[44px] py-2.5 px-3 rounded-xl border border-parchment bg-white hover:bg-parchment/60 transition-colors text-xs font-semibold text-charcoal text-center"
               >
                 Log In as Patron
               </button>
               <button
                 type="button"
                 onClick={handleQuickAdmin}
-                className="py-2.5 px-3 rounded-xl border border-indigo/40 bg-indigo text-white hover:bg-indigo-deep transition-colors text-[11px] font-semibold text-center flex items-center justify-center space-x-1"
+                className="min-h-[44px] py-2.5 px-3 rounded-xl border border-indigo/40 bg-indigo text-white hover:bg-indigo-deep transition-colors text-xs font-semibold text-center flex items-center justify-center space-x-1.5"
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-turmeric" />
                 <span>Log In as Admin</span>

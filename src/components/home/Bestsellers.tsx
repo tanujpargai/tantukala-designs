@@ -31,7 +31,7 @@ export const Bestsellers: React.FC = () => {
 
   const featuredWorks = [stole, saree, panel].filter(Boolean).slice(0, 3) as Product[];
 
-  // Asymmetric column spans & vertical offsets matching Atelier Gallery wireframe
+  // Asymmetric column spans & vertical offsets matching Atelier Gallery wireframe on desktop
   const layoutClasses = [
     'lg:col-span-5',
     'lg:col-span-4 lg:mt-16',
@@ -41,26 +41,26 @@ export const Bestsellers: React.FC = () => {
   const aspectClasses = [
     'aspect-[4/5]',
     'aspect-[4/5]',
-    'aspect-[3/4]',
+    'aspect-[4/5] lg:aspect-[3/4]',
   ];
 
   return (
-    <section id="featured-collections-section" className="py-24 sm:py-32 bg-ivory-100">
-      <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16">
+    <section id="featured-collections-section" className="py-16 sm:py-24 lg:py-32 bg-ivory-100">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16">
         {/* Quiet Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-14 pb-6 border-b border-parchment/70 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-14 pb-5 sm:pb-6 border-b border-parchment/70 gap-4">
           <div>
-            <span className="text-[10px] uppercase tracking-[0.28em] text-terracotta font-medium block mb-2">
+            <span className="text-[10px] uppercase tracking-[0.26em] text-terracotta font-medium block mb-2">
               Current Release
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-charcoal">
+            <h2 className="font-serif text-2xl sm:text-4xl font-normal text-charcoal">
               Three Works from the Atelier
             </h2>
           </div>
 
           <Link
             href="/shop"
-            className="inline-flex items-center space-x-2 text-[11px] uppercase tracking-[0.22em] text-charcoal hover:text-terracotta transition-colors group"
+            className="min-h-[40px] inline-flex items-center space-x-2 text-[11px] uppercase tracking-[0.22em] text-charcoal hover:text-terracotta transition-colors group self-start sm:self-auto"
           >
             <span>View the Collection</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -68,7 +68,7 @@ export const Bestsellers: React.FC = () => {
         </div>
 
         {/* Asymmetric Three-Work Gallery Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
           {featuredWorks.map((product, idx) => {
             const primaryImage = product.images[0] || '/media/p/bird-stole-1.jpg';
             const secondaryImage = product.images[1] || primaryImage;
@@ -84,7 +84,7 @@ export const Bestsellers: React.FC = () => {
               >
                 <Link
                   href={`/product/${product.slug}`}
-                  className={`relative block w-full overflow-hidden bg-parchment/30 mb-5 ${
+                  className={`relative block w-full overflow-hidden bg-parchment/30 mb-4 sm:mb-5 ${
                     aspectClasses[idx] || 'aspect-[4/5]'
                   }`}
                 >
@@ -117,7 +117,7 @@ export const Bestsellers: React.FC = () => {
 
                     <Link
                       href={`/product/${product.slug}`}
-                      className="text-[10px] uppercase tracking-[0.22em] text-terracotta hover:text-brown font-medium border-b border-transparent hover:border-brown pb-0.5 transition-colors"
+                      className="min-h-[36px] inline-flex items-center text-[10px] uppercase tracking-[0.22em] text-terracotta hover:text-brown font-medium border-b border-transparent hover:border-brown pb-0.5 transition-colors"
                     >
                       Discover
                     </Link>

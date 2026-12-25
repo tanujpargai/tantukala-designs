@@ -127,24 +127,24 @@ export default function AdminOverviewPage() {
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <Link
             href="/admin/products"
-            className="px-4 py-2.5 rounded-xl bg-terracotta text-white font-semibold text-xs uppercase tracking-wider hover:bg-terracotta-dark transition-colors flex items-center space-x-1.5 shadow-sm"
+            className="min-h-[42px] px-4 py-2.5 rounded-xl bg-terracotta text-white font-semibold text-xs uppercase tracking-wider hover:bg-terracotta-dark transition-colors flex items-center space-x-1.5 shadow-sm"
           >
             <Plus className="w-4 h-4" />
             <span>Manage Products</span>
           </Link>
           <Link
             href="/admin/content"
-            className="px-4 py-2.5 rounded-xl bg-brown text-ivory-50 font-semibold text-xs uppercase tracking-wider hover:bg-terracotta transition-colors flex items-center space-x-1.5 shadow-sm"
+            className="min-h-[42px] px-4 py-2.5 rounded-xl bg-brown text-ivory-50 font-semibold text-xs uppercase tracking-wider hover:bg-terracotta transition-colors flex items-center space-x-1.5 shadow-sm"
           >
             <FileEdit className="w-4 h-4" />
             <span>Edit Homepage &amp; CMS</span>
           </Link>
           <Link
             href="/admin/settings"
-            className="px-4 py-2.5 rounded-xl border border-parchment bg-white text-charcoal font-semibold text-xs uppercase tracking-wider hover:bg-parchment/60 transition-colors flex items-center space-x-1.5"
+            className="min-h-[42px] px-4 py-2.5 rounded-xl border border-parchment bg-white text-charcoal font-semibold text-xs uppercase tracking-wider hover:bg-parchment/60 transition-colors flex items-center space-x-1.5"
           >
             <Settings className="w-4 h-4" />
             <span>Settings &amp; Backup</span>
@@ -153,89 +153,89 @@ export default function AdminOverviewPage() {
       </div>
 
       {/* 4 Primary Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="bg-ivory-50 rounded-2xl border border-parchment p-6 shadow-craft space-y-2">
-          <div className="flex items-center justify-between text-charcoal/60 text-xs">
-            <span>Gross Revenue</span>
-            <div className="w-8 h-8 rounded-lg bg-forest/15 text-forest flex items-center justify-center font-bold">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div className="bg-ivory-50 rounded-2xl border border-parchment p-4 sm:p-6 shadow-craft space-y-2">
+          <div className="flex items-center justify-between text-charcoal/60 text-[11px] sm:text-xs gap-1">
+            <span className="truncate">Gross Revenue</span>
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-forest/15 text-forest flex items-center justify-center font-bold flex-shrink-0">
               ₹
             </div>
           </div>
-          <div className="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          <div className="font-serif text-xl sm:text-3xl font-bold text-charcoal truncate">
             ₹{totalRevenue.toLocaleString('en-IN')}
           </div>
-          <span className="text-[11px] text-forest font-semibold flex items-center space-x-1">
-            <TrendingUp className="w-3 h-3" />
-            <span>{orders.length} total orders recorded</span>
+          <span className="text-[10px] sm:text-[11px] text-forest font-semibold flex items-center space-x-1">
+            <TrendingUp className="w-3 h-3 flex-shrink-0" />
+            <span>{orders.length} orders</span>
           </span>
         </div>
 
-        <div className="bg-ivory-50 rounded-2xl border border-parchment p-6 shadow-craft space-y-2">
-          <div className="flex items-center justify-between text-charcoal/60 text-xs">
-            <span>Catalogue Inventory</span>
-            <div className="w-8 h-8 rounded-lg bg-terracotta/15 text-terracotta flex items-center justify-center">
+        <div className="bg-ivory-50 rounded-2xl border border-parchment p-4 sm:p-6 shadow-craft space-y-2">
+          <div className="flex items-center justify-between text-charcoal/60 text-[11px] sm:text-xs gap-1">
+            <span className="truncate">Inventory</span>
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-terracotta/15 text-terracotta flex items-center justify-center flex-shrink-0">
               <Package className="w-4 h-4" />
             </div>
           </div>
-          <div className="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          <div className="font-serif text-xl sm:text-3xl font-bold text-charcoal">
             {products.length} Works
           </div>
-          <span className="text-[11px] text-charcoal/65">
-            Across {categories.length} categories &amp; {collections.length} collections
+          <span className="text-[10px] sm:text-[11px] text-charcoal/65 block">
+            {categories.length} categories &bull; {collections.length} chapters
           </span>
         </div>
 
-        <div className="bg-ivory-50 rounded-2xl border border-parchment p-6 shadow-craft space-y-2">
-          <div className="flex items-center justify-between text-charcoal/60 text-xs">
-            <span>Active Promotions</span>
-            <div className="w-8 h-8 rounded-lg bg-turmeric/20 text-brown flex items-center justify-center">
+        <div className="bg-ivory-50 rounded-2xl border border-parchment p-4 sm:p-6 shadow-craft space-y-2">
+          <div className="flex items-center justify-between text-charcoal/60 text-[11px] sm:text-xs gap-1">
+            <span className="truncate">Promotions</span>
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-turmeric/20 text-brown flex items-center justify-center flex-shrink-0">
               <Tag className="w-4 h-4" />
             </div>
           </div>
-          <div className="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          <div className="font-serif text-xl sm:text-3xl font-bold text-charcoal">
             {coupons.filter((c) => c.isActive).length} Coupons
           </div>
-          <span className="text-[11px] text-charcoal/65">
-            {pendingOrders.length} orders awaiting dispatch
+          <span className="text-[10px] sm:text-[11px] text-charcoal/65 block">
+            {pendingOrders.length} awaiting dispatch
           </span>
         </div>
 
-        <div className="bg-ivory-50 rounded-2xl border border-parchment p-6 shadow-craft space-y-2">
-          <div className="flex items-center justify-between text-charcoal/60 text-xs">
-            <span>Client Inbox &amp; Circle</span>
-            <div className="w-8 h-8 rounded-lg bg-brown/15 text-brown flex items-center justify-center">
+        <div className="bg-ivory-50 rounded-2xl border border-parchment p-4 sm:p-6 shadow-craft space-y-2">
+          <div className="flex items-center justify-between text-charcoal/60 text-[11px] sm:text-xs gap-1">
+            <span className="truncate">Client Inbox</span>
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-brown/15 text-brown flex items-center justify-center flex-shrink-0">
               <MessageSquare className="w-4 h-4" />
             </div>
           </div>
-          <div className="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+          <div className="font-serif text-xl sm:text-3xl font-bold text-charcoal">
             {inquiries.length} Notes
           </div>
-          <span className="text-[11px] text-terracotta font-semibold">
-            {newInquiries.length} unread &bull; {subscribers.length} subscribers
+          <span className="text-[10px] sm:text-[11px] text-terracotta font-semibold block">
+            {newInquiries.length} unread &bull; {subscribers.length} subs
           </span>
         </div>
       </div>
 
       {/* Quick Control Modules Grid */}
       <div>
-        <h2 className="font-serif text-xl font-medium text-charcoal mb-4">
+        <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal mb-4">
           Site Control Modules (Edit Everything Without Touching Code)
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {controlModules.map((mod) => {
             const Icon = mod.icon;
             return (
               <Link
                 key={mod.title}
                 href={mod.href}
-                className="group bg-ivory-50 hover:bg-white rounded-3xl border border-parchment hover:border-terracotta p-6 shadow-craft transition-all flex flex-col justify-between space-y-4"
+                className="group bg-ivory-50 hover:bg-white rounded-2xl sm:rounded-3xl border border-parchment hover:border-terracotta p-5 sm:p-6 shadow-craft transition-all flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="w-10 h-10 rounded-2xl bg-brown/10 text-brown group-hover:bg-terracotta group-hover:text-white transition-colors flex items-center justify-center">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="w-10 h-10 rounded-2xl bg-brown/10 text-brown group-hover:bg-terracotta group-hover:text-white transition-colors flex items-center justify-center flex-shrink-0">
                       <Icon className="w-5 h-5" />
                     </span>
-                    <span className="text-[10px] uppercase tracking-wider font-bold text-terracotta bg-terracotta/10 px-2.5 py-1 rounded-full">
+                    <span className="text-[10px] uppercase tracking-wider font-bold text-terracotta bg-terracotta/10 px-2.5 py-1 rounded-full text-right">
                       {mod.count}
                     </span>
                   </div>
@@ -258,10 +258,10 @@ export default function AdminOverviewPage() {
       </div>
 
       {/* Recent Orders Management Table */}
-      <div className="bg-ivory-50 rounded-3xl border border-parchment shadow-craft overflow-hidden p-6 sm:p-8 space-y-6">
-        <div className="flex items-center justify-between">
+      <div className="bg-ivory-50 rounded-2xl sm:rounded-3xl border border-parchment shadow-craft overflow-hidden p-4 sm:p-8 space-y-5 sm:space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-serif text-xl font-medium text-charcoal">
+            <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal">
               Recent Customer Orders
             </h2>
             <p className="text-xs text-charcoal/60 mt-0.5">
@@ -270,14 +270,19 @@ export default function AdminOverviewPage() {
           </div>
           <Link
             href="/admin/orders"
-            className="text-xs text-terracotta font-semibold hover:underline flex items-center space-x-1"
+            className="text-xs text-terracotta font-semibold hover:underline flex items-center space-x-1 min-h-[36px]"
           >
             <span>Open Orders &amp; Coupons &rarr;</span>
           </Link>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-charcoal">
+        <div
+          role="region"
+          tabIndex={0}
+          aria-label="Recent customer orders table"
+          className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0"
+        >
+          <table className="w-full min-w-[640px] text-left text-xs text-charcoal">
             <thead className="bg-parchment/40 text-charcoal/60 uppercase tracking-wider text-[10px]">
               <tr>
                 <th className="p-3">Order Ref</th>
@@ -291,24 +296,24 @@ export default function AdminOverviewPage() {
             <tbody className="divide-y divide-parchment/60">
               {orders.slice(0, 5).map((ord) => (
                 <tr key={ord.id} className="hover:bg-white/60 transition-colors">
-                  <td className="p-3 font-mono font-bold text-charcoal">
+                  <td className="p-3 font-mono font-bold text-charcoal whitespace-nowrap">
                     {ord.orderNumber}
                   </td>
                   <td className="p-3">
                     <span className="font-medium block">{ord.customerName}</span>
                     <span className="text-[11px] text-charcoal/50">{ord.shippingAddress.city}</span>
                   </td>
-                  <td className="p-3 text-charcoal/70">
+                  <td className="p-3 text-charcoal/70 whitespace-nowrap">
                     {ord.items.length} {ord.items.length === 1 ? 'item' : 'items'}
                   </td>
-                  <td className="p-3 font-serif font-bold text-charcoal">
+                  <td className="p-3 font-serif font-bold text-charcoal whitespace-nowrap">
                     ₹{ord.totalAmount.toLocaleString('en-IN')}
                   </td>
                   <td className="p-3">
                     <select
                       value={ord.status}
                       onChange={(e) => handleStatusChange(ord.id, e.target.value as OrderStatus)}
-                      className={`text-xs px-2.5 py-1 rounded-lg border focus:outline-none ${
+                      className={`text-xs px-2.5 py-1.5 rounded-lg border focus:outline-none ${
                         ord.status === 'delivered'
                           ? 'bg-forest/15 border-forest text-forest font-semibold'
                           : ord.status === 'processing'
@@ -324,7 +329,7 @@ export default function AdminOverviewPage() {
                       <option value="cancelled">cancelled</option>
                     </select>
                   </td>
-                  <td className="p-3 text-charcoal/50">
+                  <td className="p-3 text-charcoal/50 whitespace-nowrap">
                     {new Date(ord.createdAt).toLocaleDateString('en-IN', {
                       day: 'numeric',
                       month: 'short',
@@ -339,13 +344,13 @@ export default function AdminOverviewPage() {
 
       {/* Low Stock Atelier Alert */}
       {lowStockProducts.length > 0 && (
-        <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-4">
-          <div className="flex items-center justify-between">
-            <h3 className="font-serif text-lg font-medium text-charcoal flex items-center space-x-2">
-              <AlertTriangle className="w-4 h-4 text-terracotta" />
+        <div className="bg-ivory-50 rounded-2xl sm:rounded-3xl border border-parchment p-4 sm:p-8 shadow-craft space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-serif text-base sm:text-lg font-medium text-charcoal flex items-center space-x-2">
+              <AlertTriangle className="w-4 h-4 text-terracotta flex-shrink-0" />
               <span>Low Atelier Stock Alert (&le; 4 units)</span>
             </h3>
-            <Link href="/admin/products" className="text-xs text-terracotta font-semibold hover:underline">
+            <Link href="/admin/products" className="text-xs text-terracotta font-semibold hover:underline min-h-[36px] inline-flex items-center">
               Replenish Inventory &rarr;
             </Link>
           </div>

@@ -18,9 +18,9 @@ export const AnnouncementBar: React.FC = () => {
   if (!settings.announcementActive) return null;
 
   return (
-    <div className="bg-brown text-ivory-50/90 text-[10px] sm:text-[11px] uppercase tracking-[0.24em] py-2 px-4 text-center border-b border-brown-dark">
+    <div className="bg-brown text-ivory-50/90 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.24em] leading-relaxed py-2 px-3 sm:px-4 text-center border-b border-brown-dark">
       {settings.announcementLink ? (
-        <Link href={settings.announcementLink} className="hover:text-turmeric-light transition-colors">
+        <Link href={settings.announcementLink} className="hover:text-turmeric-light transition-colors inline-block">
           {settings.announcementText}
         </Link>
       ) : (

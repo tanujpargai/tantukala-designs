@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '@/context/AuthContext';
@@ -21,43 +21,89 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: 'swap',
 });
 
+import { ClientExperienceShell } from '@/components/layout/ClientExperienceShell';
+import { JsonLd } from '@/components/seo/JsonLd';
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_TAGLINE,
+  DEFAULT_DESCRIPTION,
+  getOrganizationSchema,
+  getWebsiteSchema,
+} from '@/lib/seo';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#E8DDC4',
+};
+
 export const metadata: Metadata = {
-  title: 'Tantukala Designs | Where Heritage Becomes Art | Handcrafted Indian Textiles & Folk Art',
-  description:
-    'Contemporary Indian craft house celebrating authentic handlooms, sacred Madhubani art panels, Sujni running-stitch, and Kutch nomad weaves. Direct artisan provenance.',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} | ${SITE_TAGLINE} | Hand-Painted Mithila Silks & Indian Handlooms`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  category: 'Handloom Textiles & Indian Folk Art',
   keywords: [
     'Tantukala Designs',
-    'Indian handloom',
-    'Madhubani art',
-    'Tussar silk saree',
-    'Sujni embroidery',
-    'Kutch Rabari craft',
-    'Bela block print',
-    'artisan textiles',
-    'luxury Indian heritage',
+    'Tantukala',
+    'Madhubani silk saree',
+    'hand-painted Tussar silk stole',
+    'Mithila painting textiles',
+    'Kachni art dupatta',
+    'Bhagalpur Tussar silk',
+    'authentic Indian handloom',
+    'Madhubani art panels',
+    'handcrafted Indian luxury textiles',
+    'direct artisan provenance India',
   ],
-  authors: [{ name: 'Tantukala Designs' }],
-  metadataBase: new URL('https://tantukaladesigns.com'),
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'Tantukala Designs | Threads of a Living Heritage',
-    description:
-      'Discover rare authentic Indian handlooms, sacred Madhubani art panels, and artisanal living textiles.',
-    url: 'https://tantukaladesigns.com',
-    siteName: 'Tantukala Designs',
-    images: [
-      {
-        url: '/media/p/bird-stole-1.jpg',
-        width: 478,
-        height: 850,
-        alt: 'Tantukala Designs - Hand-Painted Indian Silks & Folk Art',
-      },
-    ],
+    title: `${SITE_NAME} | ${SITE_TAGLINE}`,
+    description: DEFAULT_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     locale: 'en_IN',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${SITE_NAME} | ${SITE_TAGLINE}`,
+    description: DEFAULT_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
 };
-
-import { ClientExperienceShell } from '@/components/layout/ClientExperienceShell';
 
 export default function RootLayout({
   children,
@@ -67,6 +113,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${fraunces.variable} ${plusJakartaSans.variable}`}>
       <body className="min-h-screen flex flex-col bg-ivory-100 text-charcoal selection:bg-terracotta selection:text-white">
+        <JsonLd data={[getOrganizationSchema(), getWebsiteSchema()]} />
         <AuthProvider>
           <CartProvider>
             <WishlistProvider>

@@ -599,8 +599,8 @@ export const initialHomepageContent: HomepageContent = {
   heroPoster: '/media/p/tracing-1.jpg',
   eyebrow: 'Mithila Atelier · Bhagalpur Tussar',
   heroHeadline: 'Hand-painted Tussar textiles from the living ateliers of Mithila.',
-  primaryCtaText: 'Explore the Atelier',
-  primaryCtaHref: '/craft',
+  primaryCtaText: 'Explore the Collection',
+  primaryCtaHref: '/shop',
 
   macroEyebrow: 'Material Studies',
   macroSummary: 'Pigment · Weave · Brushstroke · Bamboo · Silk Edge',
@@ -637,20 +637,20 @@ export const initialHomepageContent: HomepageContent = {
     },
   ],
 
-  atelierEyebrow: 'From the Atelier',
+  atelierEyebrow: 'About the Founders',
   atelierTitle: 'Made slowly, by hand.',
   atelierDescription:
     'In Jitwarpur and Bhagalpur, our artists draw each line freehand with bamboo nibs and earth pigments on unbleached Tussar silk. Every piece is made in small, numbered editions.',
   atelierImage: '/media/p/lotus-1.jpg',
   atelierVideo: '/media/v/lotus-workshop.mp4',
-  atelierCtaText: 'Discover the Atelier',
-  atelierCtaHref: '/craft',
+  atelierCtaText: 'Read Our Story',
+  atelierCtaHref: '/story',
 
   viewingEyebrow: 'Private Viewing & Commissions',
   viewingTitle: 'Enter the atelier by appointment, or commission a singular piece.',
   viewingSubtitle: 'For collectors, interior architects, and bridal trousseaux.',
-  viewingPrimaryText: 'Book a Private Viewing',
-  viewingPrimaryHref: '/contact',
+  viewingPrimaryText: 'Connect to Us',
+  viewingPrimaryHref: '/connect',
   viewingSecondaryText: 'Bespoke Commissions',
   viewingSecondaryHref: '/bespoke',
 };
@@ -843,17 +843,17 @@ export const initialPatternArchive: PatternArchiveItem[] = [
 ];
 
 export const initialStoryContent: StoryPageContent = {
-  eyebrow: 'The Tantukala Genesis',
-  title: 'Threads of a Living Heritage',
-  subtitle: 'Where ancestral craftsmanship meets contemporary editorial living.',
+  eyebrow: 'About the Founders',
+  title: 'The Story of Tantukala Designs',
+  subtitle: 'How a shared reverence for living Indian handcraft grew into a contemporary craft house.',
   videoUrl: '/media/v/mural.mp4',
   videoPoster: '/media/p/mural-1.jpg',
   secondaryImage: '/media/p/lotus-1.jpg',
-  ethosEyebrow: 'Our Founding Ethos',
+  ethosEyebrow: 'Founders’ Vision & Company Story',
   ethosTitle: 'A Living Continuum, Not a Museum Relic',
   paragraphs: [
     'In the Sanskrit lexicon, Tantu (तन्तु) represents the primordial warp thread — the sacred filament that binds cosmos, human heart, and physical memory. Kala (कला) is the disciplined artistic mastery of hand and spirit. Together, Tantukala translates to the timeless art of the thread.',
-    'Founded to bridge the quiet village courtyards of Bihar, Gujarat, and Bengal with discerning collectors worldwide, Tantukala operates not as a commercial middleman, but as an intentional craft house.',
+    'Tantukala Designs was founded to bridge the quiet village courtyards of Bihar, Gujarat, and Bengal with discerning collectors worldwide — operating not as a commercial middleman, but as an intentional craft house rooted in direct artisan partnership.',
     'We reject the rushed pace of mechanized fast fashion. Each handloom drape, hand-painted stole, and bamboo platter is allowed the time it naturally requires: weeks of freehand Kachni nib strokes, collaborative saree brushwork, and sun-cured earth pigments.',
   ],
   covenantEyebrow: 'Our Sacred Covenant',

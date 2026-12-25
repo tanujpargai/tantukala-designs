@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { X } from 'lucide-react';
+import { X, SlidersHorizontal, ChevronDown } from 'lucide-react';
 import { Product, Category } from '@/types';
 import { ProductCard } from '@/components/ecommerce/ProductCard';
 import { store } from '@/lib/store';
@@ -12,11 +12,14 @@ function ShopContent() {
   const searchParams = useSearchParams();
   const initialCategoryParam = searchParams.get('category');
   const initialCraftParam = searchParams.get('craft');
+  const initialQueryParam = searchParams.get('q') || '';
 
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [dbCategories, setDbCategories] = useState<Category[]>(initialCategories);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  // Filters limited to: Object, Textile, Technique, Colour, Availability
+  // Filters limited to: Object, Textile, Technique, Colour, Availability + optional URL ?q=
+  const [searchQuery, setSearchQuery] = useState<string>(initialQueryParam);
   const [selectedObject, setSelectedObject] = useState<string>(initialCategoryParam || 'all');
   const [selectedTextile, setSelectedTextile] = useState<string>('all');
   const [selectedTechnique, setSelectedTechnique] = useState<string>(initialCraftParam || 'all');
@@ -38,6 +41,10 @@ function ShopContent() {
       setSelectedObject(initialCategoryParam);
     }
   }, [initialCategoryParam]);
+
+  useEffect(() => {
+    setSearchQuery(initialQueryParam);
+  }, [initialQueryParam]);
 
   const objects = [
     { id: 'all', name: 'All Objects' },
@@ -65,8 +72,14 @@ function ShopContent() {
   ];
 
   const filteredProducts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return products.filter((p) => {
       if (!p.isPublished) return false;
+      if (q) {
+        const haystack =
+          `${p.name} ${p.shortDescription} ${p.craftType} ${p.material} ${p.categoryName} ${p.collectionName}`.toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
       if (selectedObject !== 'all' && p.categoryId !== selectedObject) return false;
 
       if (selectedTextile !== 'all') {
@@ -91,9 +104,10 @@ function ShopContent() {
 
       return true;
     });
-  }, [products, selectedObject, selectedTextile, selectedTechnique, selectedColour, selectedAvailability]);
+  }, [products, searchQuery, selectedObject, selectedTextile, selectedTechnique, selectedColour, selectedAvailability]);
 
   const resetFilters = () => {
+    setSearchQuery('');
     setSelectedObject('all');
     setSelectedTextile('all');
     setSelectedTechnique('all');
@@ -101,22 +115,26 @@ function ShopContent() {
     setSelectedAvailability('all');
   };
 
-  const hasActiveFilters =
-    selectedObject !== 'all' ||
-    selectedTextile !== 'all' ||
-    selectedTechnique !== 'all' ||
-    selectedColour !== 'all' ||
-    selectedAvailability !== 'all';
+  const activeFilterCount = [
+    searchQuery.trim().length > 0,
+    selectedObject !== 'all',
+    selectedTextile !== 'all',
+    selectedTechnique !== 'all',
+    selectedColour !== 'all',
+    selectedAvailability !== 'all',
+  ].filter(Boolean).length;
+
+  const hasActiveFilters = activeFilterCount > 0;
 
   return (
-    <div className="py-16 sm:py-24 bg-ivory-100 min-h-screen">
-      <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16">
+    <div className="py-10 sm:py-20 lg:py-24 bg-ivory-100 min-h-screen">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16">
         {/* Large Collection Title & One-Sentence Description */}
-        <div className="max-w-2xl mb-14 space-y-3">
-          <span className="text-[10px] uppercase tracking-[0.28em] text-terracotta font-medium block">
+        <div className="max-w-2xl mb-8 sm:mb-14 space-y-2.5 sm:space-y-3">
+          <span className="text-[10px] uppercase tracking-[0.26em] text-terracotta font-medium block">
             Current Release
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl font-normal text-charcoal">
+          <h1 className="font-serif text-3xl sm:text-5xl font-normal text-charcoal">
             The Collection
           </h1>
           <p className="text-sm sm:text-base text-charcoal/75 font-light leading-relaxed">
@@ -124,15 +142,71 @@ function ShopContent() {
           </p>
         </div>
 
-        {/* Hairline Filter Bar: Textile, Object, Technique, Colour, Availability */}
-        <div className="border-y border-parchment/80 py-5 mb-14 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-center">
+        {/* Mobile Quick Category Pills (< sm) */}
+        <div className="sm:hidden flex items-center space-x-2 overflow-x-auto scrollbar-none -mx-5 px-5 pb-4">
+          {objects.map((o) => (
+            <button
+              key={o.id}
+              onClick={() => setSelectedObject(o.id)}
+              className={`min-h-[40px] px-4 py-2 text-[11px] uppercase tracking-[0.16em] whitespace-nowrap flex-shrink-0 border transition-colors ${
+                selectedObject === o.id
+                  ? 'bg-brown text-ivory-50 border-brown font-medium'
+                  : 'bg-ivory-50 text-charcoal/75 border-parchment'
+              }`}
+            >
+              {o.name}
+            </button>
+          ))}
+        </div>
+
+        {/* Mobile Filter Toggle Row (< sm) */}
+        <div className="sm:hidden flex items-center justify-between border-y border-parchment/80 py-2.5 mb-6">
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen((prev) => !prev)}
+            className="min-h-[42px] inline-flex items-center space-x-2 text-[11px] uppercase tracking-[0.2em] text-charcoal font-medium"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5 text-terracotta" />
+            <span>
+              Refine {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
+            </span>
+            <ChevronDown
+              className={`w-3.5 h-3.5 transition-transform ${mobileFiltersOpen ? 'rotate-180' : ''}`}
+            />
+          </button>
+
+          <div className="flex items-center space-x-3">
+            {hasActiveFilters && (
+              <button
+                onClick={resetFilters}
+                className="min-h-[40px] text-[10px] uppercase tracking-[0.18em] text-terracotta font-medium flex items-center space-x-1"
+              >
+                <X className="w-3 h-3" />
+                <span>Clear</span>
+              </button>
+            )}
+            <span className="text-[11px] text-charcoal/55 font-light">
+              {filteredProducts.length} works
+            </span>
+          </div>
+        </div>
+
+        {/* Hairline Filter Bar (Always open on sm+, collapsible on mobile) */}
+        <div
+          className={`${
+            mobileFiltersOpen ? 'grid' : 'hidden sm:grid'
+          } border-b sm:border-y border-parchment/80 pb-5 sm:py-5 mb-8 sm:mb-14 grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-center`}
+        >
           {/* Object */}
           <div className="flex flex-col space-y-1">
-            <span className="text-[9px] uppercase tracking-[0.22em] text-charcoal/50">Object</span>
+            <label htmlFor="filter-object" className="text-[10px] sm:text-[9px] uppercase tracking-[0.22em] text-charcoal/55">
+              Object
+            </label>
             <select
+              id="filter-object"
               value={selectedObject}
               onChange={(e) => setSelectedObject(e.target.value)}
-              className="bg-transparent text-xs text-charcoal focus:outline-none cursor-pointer"
+              className="min-h-[44px] sm:min-h-0 px-3 sm:px-0 py-2 sm:py-1 bg-ivory-50 sm:bg-transparent border border-parchment sm:border-0 text-xs text-charcoal focus:outline-none cursor-pointer"
             >
               {objects.map((o) => (
                 <option key={o.id} value={o.id}>
@@ -144,11 +218,14 @@ function ShopContent() {
 
           {/* Textile */}
           <div className="flex flex-col space-y-1">
-            <span className="text-[9px] uppercase tracking-[0.22em] text-charcoal/50">Textile</span>
+            <label htmlFor="filter-textile" className="text-[10px] sm:text-[9px] uppercase tracking-[0.22em] text-charcoal/55">
+              Textile
+            </label>
             <select
+              id="filter-textile"
               value={selectedTextile}
               onChange={(e) => setSelectedTextile(e.target.value)}
-              className="bg-transparent text-xs text-charcoal focus:outline-none cursor-pointer"
+              className="min-h-[44px] sm:min-h-0 px-3 sm:px-0 py-2 sm:py-1 bg-ivory-50 sm:bg-transparent border border-parchment sm:border-0 text-xs text-charcoal focus:outline-none cursor-pointer"
             >
               {textiles.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -160,11 +237,14 @@ function ShopContent() {
 
           {/* Technique */}
           <div className="flex flex-col space-y-1">
-            <span className="text-[9px] uppercase tracking-[0.22em] text-charcoal/50">Technique</span>
+            <label htmlFor="filter-technique" className="text-[10px] sm:text-[9px] uppercase tracking-[0.22em] text-charcoal/55">
+              Technique
+            </label>
             <select
+              id="filter-technique"
               value={selectedTechnique}
               onChange={(e) => setSelectedTechnique(e.target.value)}
-              className="bg-transparent text-xs text-charcoal focus:outline-none cursor-pointer"
+              className="min-h-[44px] sm:min-h-0 px-3 sm:px-0 py-2 sm:py-1 bg-ivory-50 sm:bg-transparent border border-parchment sm:border-0 text-xs text-charcoal focus:outline-none cursor-pointer"
             >
               {techniques.map((tech) => (
                 <option key={tech} value={tech}>
@@ -176,11 +256,14 @@ function ShopContent() {
 
           {/* Colour */}
           <div className="flex flex-col space-y-1">
-            <span className="text-[9px] uppercase tracking-[0.22em] text-charcoal/50">Colour</span>
+            <label htmlFor="filter-colour" className="text-[10px] sm:text-[9px] uppercase tracking-[0.22em] text-charcoal/55">
+              Colour
+            </label>
             <select
+              id="filter-colour"
               value={selectedColour}
               onChange={(e) => setSelectedColour(e.target.value)}
-              className="bg-transparent text-xs text-charcoal focus:outline-none cursor-pointer"
+              className="min-h-[44px] sm:min-h-0 px-3 sm:px-0 py-2 sm:py-1 bg-ivory-50 sm:bg-transparent border border-parchment sm:border-0 text-xs text-charcoal focus:outline-none cursor-pointer"
             >
               {colours.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -192,11 +275,14 @@ function ShopContent() {
 
           {/* Availability */}
           <div className="flex flex-col space-y-1">
-            <span className="text-[9px] uppercase tracking-[0.22em] text-charcoal/50">Availability</span>
+            <label htmlFor="filter-availability" className="text-[10px] sm:text-[9px] uppercase tracking-[0.22em] text-charcoal/55">
+              Availability
+            </label>
             <select
+              id="filter-availability"
               value={selectedAvailability}
               onChange={(e) => setSelectedAvailability(e.target.value)}
-              className="bg-transparent text-xs text-charcoal focus:outline-none cursor-pointer"
+              className="min-h-[44px] sm:min-h-0 px-3 sm:px-0 py-2 sm:py-1 bg-ivory-50 sm:bg-transparent border border-parchment sm:border-0 text-xs text-charcoal focus:outline-none cursor-pointer"
             >
               <option value="all">All Releases</option>
               <option value="in-stock">Ready in Atelier</option>
@@ -204,8 +290,8 @@ function ShopContent() {
             </select>
           </div>
 
-          {/* Clear / Count */}
-          <div className="flex items-center justify-end">
+          {/* Desktop Clear / Count */}
+          <div className="hidden sm:flex items-center justify-end">
             {hasActiveFilters ? (
               <button
                 onClick={resetFilters}
@@ -222,15 +308,15 @@ function ShopContent() {
           </div>
         </div>
 
-        {/* Calm 2–3 Column Product Grid */}
+        {/* Calm Product Grid */}
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 lg:gap-x-10 gap-y-12 sm:gap-y-16">
             {filteredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
         ) : (
-          <div className="py-24 text-center border border-parchment/70 bg-ivory-50">
+          <div className="py-16 sm:py-24 px-5 text-center border border-parchment/70 bg-ivory-50">
             <p className="font-serif text-2xl text-charcoal font-normal">
               No works match this selection.
             </p>
@@ -239,7 +325,7 @@ function ShopContent() {
             </p>
             <button
               onClick={resetFilters}
-              className="px-7 py-3 bg-brown text-ivory-50 text-[11px] uppercase tracking-[0.2em] hover:bg-terracotta transition-colors"
+              className="min-h-[46px] px-7 py-3 bg-brown text-ivory-50 text-[11px] uppercase tracking-[0.2em] hover:bg-terracotta transition-colors"
             >
               View All Works
             </button>

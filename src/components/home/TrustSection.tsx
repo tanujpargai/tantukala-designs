@@ -85,10 +85,10 @@ export const TrustSection: React.FC = () => {
               Call +91 93199 27100
             </a>
             <Link
-              href="/contact"
+              href="/connect"
               className="px-4 py-2 rounded-xl border border-parchment bg-white hover:bg-parchment/60 transition-colors font-medium text-xs whitespace-nowrap"
             >
-              Contact Studio
+              Connect with Studio
             </Link>
           </div>
         </div>

@@ -11,11 +11,8 @@ import {
   User,
   LogOut,
   ShieldCheck,
-  ChevronRight,
-  ExternalLink,
   ShoppingBag,
   Trash2,
-  CheckCircle2,
   Truck,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
@@ -28,7 +25,7 @@ function AccountContent() {
   const searchParams = useSearchParams();
   const initialTab = searchParams.get('tab') || 'orders';
 
-  const { user, isAdmin, logout, quickCustomerLogin, quickAdminLogin, isLoggedIn } = useAuth();
+  const { user, isAdmin, logout, quickCustomerLogin, isLoggedIn } = useAuth();
   const { wishlistProducts, toggleWishlist } = useWishlist();
   const { addToCart } = useCart();
 
@@ -45,11 +42,10 @@ function AccountContent() {
     }
   }, [searchParams]);
 
-  // If not logged in, prompt sign in or quick login
   if (!isLoggedIn) {
     return (
-      <div className="py-24 sm:py-32 bg-ivory-100 min-h-[70vh] flex items-center justify-center">
-        <div className="text-center max-w-md mx-auto px-4 bg-ivory-50 rounded-3xl border border-parchment p-8 sm:p-10 shadow-craft">
+      <div className="py-16 sm:py-32 bg-ivory-100 min-h-[70dvh] flex items-center justify-center px-4">
+        <div className="text-center max-w-md w-full mx-auto bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-10 shadow-craft">
           <div className="w-16 h-16 rounded-full bg-parchment flex items-center justify-center text-charcoal/40 mx-auto mb-4">
             <User className="w-8 h-8" />
           </div>
@@ -62,13 +58,13 @@ function AccountContent() {
           <div className="space-y-3">
             <Link
               href="/login"
-              className="w-full block py-3 rounded-xl bg-terracotta text-white font-semibold text-xs uppercase tracking-widest hover:bg-terracotta-dark transition-colors"
+              className="w-full min-h-[46px] flex items-center justify-center py-3 rounded-xl bg-terracotta text-white font-semibold text-xs uppercase tracking-widest hover:bg-terracotta-dark transition-colors"
             >
               Sign In to Account
             </Link>
             <button
               onClick={quickCustomerLogin}
-              className="w-full py-3 rounded-xl border border-parchment bg-white text-charcoal font-semibold text-xs uppercase tracking-widest hover:bg-parchment transition-colors"
+              className="w-full min-h-[46px] py-3 rounded-xl border border-parchment bg-white text-charcoal font-semibold text-xs uppercase tracking-widest hover:bg-parchment transition-colors"
             >
               Instant Demo Patron Login
             </button>
@@ -78,18 +74,25 @@ function AccountContent() {
     );
   }
 
+  const accountTabs = [
+    { id: 'orders', label: `Orders (${orders.length})`, fullLabel: `Order History (${orders.length})`, icon: Package },
+    { id: 'wishlist', label: `Wishlist (${wishlistProducts.length})`, fullLabel: `Wishlist (${wishlistProducts.length})`, icon: Heart },
+    { id: 'addresses', label: 'Addresses', fullLabel: 'Saved Addresses', icon: MapPin },
+    { id: 'profile', label: 'Profile', fullLabel: 'Profile Credentials', icon: User },
+  ];
+
   return (
-    <div className="py-12 sm:py-20 bg-ivory-100 min-h-screen">
-      <div className="max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+    <div className="py-8 sm:py-16 lg:py-20 bg-ivory-100 min-h-screen">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-16">
         {/* Header Greeting */}
-        <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center space-x-2">
+        <div className="bg-ivory-50 rounded-3xl border border-parchment p-5 sm:p-8 shadow-craft mb-6 sm:mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs uppercase tracking-widest text-terracotta font-semibold">
                 Patron Portal
               </span>
               {isAdmin && (
-                <span className="px-2 py-0.5 rounded-full bg-indigo text-white text-[10px] font-bold uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded-full bg-brown text-ivory-50 text-[10px] font-bold uppercase tracking-wider">
                   Curator Admin
                 </span>
               )}
@@ -97,22 +100,22 @@ function AccountContent() {
             <h1 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal mt-1">
               Namaste, {user?.fullName}
             </h1>
-            <p className="text-xs text-charcoal/60 mt-0.5">{user?.email}</p>
+            <p className="text-xs text-charcoal/60 mt-0.5 break-all">{user?.email}</p>
           </div>
 
-          <div className="flex items-center space-x-3 self-start md:self-auto">
+          <div className="flex flex-wrap items-center gap-2.5 self-stretch md:self-auto">
             {isAdmin && (
               <Link
                 href="/admin"
-                className="px-4 py-2.5 rounded-xl bg-indigo text-white text-xs uppercase tracking-wider font-semibold hover:bg-indigo-deep transition-colors flex items-center space-x-1.5 shadow-sm"
+                className="flex-1 md:flex-none min-h-[44px] px-4 py-2.5 rounded-xl bg-brown text-ivory-50 text-xs uppercase tracking-wider font-semibold hover:bg-terracotta transition-colors flex items-center justify-center space-x-1.5 shadow-sm"
               >
-                <ShieldCheck className="w-4 h-4 text-turmeric" />
-                <span>Admin Dashboard</span>
+                <ShieldCheck className="w-4 h-4 text-turmeric-light" />
+                <span>Admin Panel</span>
               </Link>
             )}
             <button
               onClick={logout}
-              className="px-4 py-2.5 rounded-xl border border-parchment bg-white text-charcoal/70 hover:text-charcoal hover:bg-parchment/60 transition-colors text-xs font-semibold flex items-center space-x-1.5"
+              className="flex-1 md:flex-none min-h-[44px] px-4 py-2.5 rounded-xl border border-parchment bg-white text-charcoal/75 hover:text-charcoal hover:bg-parchment/60 transition-colors text-xs font-semibold flex items-center justify-center space-x-1.5"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
@@ -121,86 +124,58 @@ function AccountContent() {
         </div>
 
         {/* Account Tabs & Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Tab Sidebar (3 cols) */}
-          <div className="lg:col-span-3 bg-ivory-50 rounded-2xl border border-parchment p-3 shadow-craft space-y-1">
-            <button
-              onClick={() => setActiveTab('orders')}
-              className={`w-full flex items-center space-x-2.5 px-4 py-3 rounded-xl text-xs font-semibold transition-all ${
-                activeTab === 'orders'
-                  ? 'bg-charcoal text-white shadow-sm'
-                  : 'text-charcoal/70 hover:bg-parchment/50 hover:text-charcoal'
-              }`}
-            >
-              <Package className="w-4 h-4" />
-              <span>Order History ({orders.length})</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('wishlist')}
-              className={`w-full flex items-center space-x-2.5 px-4 py-3 rounded-xl text-xs font-semibold transition-all ${
-                activeTab === 'wishlist'
-                  ? 'bg-charcoal text-white shadow-sm'
-                  : 'text-charcoal/70 hover:bg-parchment/50 hover:text-charcoal'
-              }`}
-            >
-              <Heart className="w-4 h-4" />
-              <span>Wishlist ({wishlistProducts.length})</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('addresses')}
-              className={`w-full flex items-center space-x-2.5 px-4 py-3 rounded-xl text-xs font-semibold transition-all ${
-                activeTab === 'addresses'
-                  ? 'bg-charcoal text-white shadow-sm'
-                  : 'text-charcoal/70 hover:bg-parchment/50 hover:text-charcoal'
-              }`}
-            >
-              <MapPin className="w-4 h-4" />
-              <span>Saved Addresses</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('profile')}
-              className={`w-full flex items-center space-x-2.5 px-4 py-3 rounded-xl text-xs font-semibold transition-all ${
-                activeTab === 'profile'
-                  ? 'bg-charcoal text-white shadow-sm'
-                  : 'text-charcoal/70 hover:bg-parchment/50 hover:text-charcoal'
-              }`}
-            >
-              <User className="w-4 h-4" />
-              <span>Profile Credentials</span>
-            </button>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+          {/* Mobile Horizontal Scrollable Tab Strip / Desktop Sidebar (3 cols) */}
+          <div className="lg:col-span-3 bg-ivory-50 rounded-2xl border border-parchment p-2 sm:p-3 shadow-craft flex lg:flex-col gap-1.5 overflow-x-auto scrollbar-none">
+            {accountTabs.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`min-h-[44px] flex-shrink-0 lg:w-full flex items-center space-x-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+                    isActive
+                      ? 'bg-brown text-ivory-50 shadow-sm'
+                      : 'text-charcoal/70 hover:bg-parchment/50 hover:text-charcoal'
+                  }`}
+                >
+                  <Icon className="w-4 h-4 flex-shrink-0" />
+                  <span className="lg:hidden">{tab.label}</span>
+                  <span className="hidden lg:inline">{tab.fullLabel}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Main Tab Content (9 cols) */}
-          <div className="lg:col-span-9">
+          <div className="lg:col-span-9 min-w-0">
             {/* 1. ORDERS TAB */}
             {activeTab === 'orders' && (
-              <div className="space-y-6">
+              <div className="space-y-5 sm:space-y-6">
                 <h2 className="font-serif text-xl font-medium text-charcoal">
                   Your Order History
                 </h2>
 
                 {orders.length === 0 ? (
-                  <div className="py-16 text-center bg-ivory-50 rounded-3xl border border-parchment">
+                  <div className="py-14 text-center bg-ivory-50 rounded-3xl border border-parchment px-4">
                     <Package className="w-8 h-8 text-charcoal/30 mx-auto mb-2" />
                     <p className="text-sm text-charcoal">No previous orders placed yet.</p>
                     <Link
                       href="/shop"
-                      className="mt-4 inline-block px-6 py-2 rounded-full bg-charcoal text-white text-xs font-semibold"
+                      className="mt-4 inline-flex items-center justify-center min-h-[44px] px-6 py-2 rounded-full bg-brown text-ivory-50 text-xs font-semibold"
                     >
-                      Shop Handlooms
+                      Explore Collection
                     </Link>
                   </div>
                 ) : (
                   orders.map((ord) => (
                     <div
                       key={ord.id}
-                      className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-6"
+                      className="bg-ivory-50 rounded-3xl border border-parchment p-5 sm:p-8 shadow-craft space-y-5"
                     >
-                      {/* Order top bar */}
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-parchment gap-3 text-xs">
+                      {/* Order top bar — crisp 2x2 grid on mobile, 4-col row on sm+ */}
+                      <div className="grid grid-cols-2 sm:grid-cols-4 pb-4 border-b border-parchment gap-3 text-xs">
                         <div>
                           <span className="text-[10px] uppercase text-charcoal/50 font-bold block">
                             Order Number
@@ -226,18 +201,18 @@ function AccountContent() {
                             Status
                           </span>
                           <span
-                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${
+                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize mt-0.5 ${
                               ord.status === 'delivered'
                                 ? 'bg-forest/15 text-forest'
                                 : ord.status === 'processing'
-                                ? 'bg-turmeric-50 text-turmeric-dark'
-                                : 'bg-indigo/10 text-indigo'
+                                ? 'bg-turmeric/20 text-brown'
+                                : 'bg-terracotta/15 text-terracotta'
                             }`}
                           >
                             {ord.status}
                           </span>
                         </div>
-                        <div>
+                        <div className="sm:text-right">
                           <span className="text-[10px] uppercase text-charcoal/50 font-bold block">
                             Total
                           </span>
@@ -250,20 +225,24 @@ function AccountContent() {
                       {/* Items */}
                       <div className="divide-y divide-parchment">
                         {ord.items.map((it) => (
-                          <div key={it.id} className="py-3 flex items-center justify-between text-xs">
-                            <div className="flex items-center space-x-3">
+                          <div key={it.id} className="py-3 flex items-start justify-between gap-3 text-xs">
+                            <div className="flex items-start space-x-3 min-w-0">
                               <div className="relative w-12 h-14 rounded-lg overflow-hidden bg-parchment border border-parchment flex-shrink-0">
-                                <Image src={it.productImage} alt={it.productName} fill className="object-cover" />
+                                <Image src={it.productImage} alt={it.productName} fill sizes="48px" className="object-cover" />
                               </div>
-                              <div>
-                                <h4 className="font-serif text-xs font-medium text-charcoal">{it.productName}</h4>
+                              <div className="min-w-0">
+                                <h4 className="font-serif text-xs sm:text-sm font-medium text-charcoal leading-snug">
+                                  {it.productName}
+                                </h4>
                                 {it.variantName && (
-                                  <p className="text-[10px] text-terracotta">{it.variantName}</p>
+                                  <p className="text-[10px] text-terracotta mt-0.5">{it.variantName}</p>
                                 )}
-                                <span className="text-[11px] text-charcoal/60">Qty: {it.quantity}</span>
+                                <span className="text-[11px] text-charcoal/60 block mt-0.5">
+                                  Qty: {it.quantity}
+                                </span>
                               </div>
                             </div>
-                            <span className="font-semibold text-charcoal">
+                            <span className="font-semibold text-charcoal flex-shrink-0">
                               ₹{it.lineTotal.toLocaleString('en-IN')}
                             </span>
                           </div>
@@ -272,14 +251,17 @@ function AccountContent() {
 
                       {/* Courier Tracking if available */}
                       {ord.trackingNumber && (
-                        <div className="p-3.5 bg-parchment/40 rounded-xl border border-parchment text-xs text-charcoal flex items-center justify-between">
-                          <div className="flex items-center space-x-2">
-                            <Truck className="w-4 h-4 text-terracotta" />
-                            <span>
-                              Carrier: <strong>{ord.carrier || 'Express Courier'}</strong> &bull; AWB: <code className="font-mono">{ord.trackingNumber}</code>
+                        <div className="p-3.5 bg-parchment/40 rounded-xl border border-parchment text-xs text-charcoal flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                          <div className="flex items-start sm:items-center space-x-2 min-w-0">
+                            <Truck className="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5 sm:mt-0" />
+                            <span className="break-words">
+                              Carrier: <strong>{ord.carrier || 'Express Courier'}</strong> &bull; AWB:{' '}
+                              <code className="font-mono">{ord.trackingNumber}</code>
                             </span>
                           </div>
-                          <span className="text-forest font-semibold text-[11px]">In Transit</span>
+                          <span className="text-forest font-semibold text-[11px] flex-shrink-0">
+                            In Transit
+                          </span>
                         </div>
                       )}
                     </div>
@@ -296,48 +278,52 @@ function AccountContent() {
                 </h2>
 
                 {wishlistProducts.length === 0 ? (
-                  <div className="py-16 text-center bg-ivory-50 rounded-3xl border border-parchment">
+                  <div className="py-14 text-center bg-ivory-50 rounded-3xl border border-parchment px-4">
                     <Heart className="w-8 h-8 text-charcoal/30 mx-auto mb-2" />
                     <p className="text-sm text-charcoal">Your wishlist is currently empty.</p>
                     <Link
                       href="/shop"
-                      className="mt-4 inline-block px-6 py-2 rounded-full bg-charcoal text-white text-xs font-semibold"
+                      className="mt-4 inline-flex items-center justify-center min-h-[44px] px-6 py-2 rounded-full bg-brown text-ivory-50 text-xs font-semibold"
                     >
-                      Browse Catalogue
+                      Browse Collection
                     </Link>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
                     {wishlistProducts.map((p) => (
                       <div
                         key={p.id}
                         className="bg-ivory-50 rounded-2xl border border-parchment overflow-hidden p-4 flex flex-col justify-between space-y-3"
                       >
-                        <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-parchment">
-                          <Image src={p.images[0]} alt={p.name} fill className="object-cover" />
-                        </div>
+                        <Link
+                          href={`/product/${p.slug}`}
+                          className="relative aspect-[4/5] rounded-xl overflow-hidden bg-parchment block"
+                        >
+                          <Image src={p.images[0]} alt={p.name} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />
+                        </Link>
                         <div>
                           <span className="text-[10px] uppercase text-terracotta font-semibold">
                             {p.craftType}
                           </span>
-                          <h4 className="font-serif text-sm font-medium text-charcoal line-clamp-1">
-                            {p.name}
+                          <h4 className="font-serif text-sm font-medium text-charcoal line-clamp-2">
+                            <Link href={`/product/${p.slug}`}>{p.name}</Link>
                           </h4>
                           <span className="font-serif font-bold text-sm text-charcoal block mt-1">
                             ₹{(p.salePrice ?? p.price).toLocaleString('en-IN')}
                           </span>
                         </div>
-                        <div className="flex space-x-2 pt-2">
+                        <div className="flex space-x-2 pt-1">
                           <button
                             onClick={() => addToCart(p, 1, p.variants[0])}
-                            className="flex-1 py-2 rounded-xl bg-charcoal text-white hover:bg-terracotta text-xs font-semibold transition-colors flex items-center justify-center space-x-1"
+                            className="flex-1 min-h-[42px] py-2 rounded-xl bg-brown text-ivory-50 hover:bg-terracotta text-xs font-semibold transition-colors flex items-center justify-center space-x-1.5"
                           >
                             <ShoppingBag className="w-3.5 h-3.5" />
                             <span>Add to Bag</span>
                           </button>
                           <button
                             onClick={() => toggleWishlist(p)}
-                            className="p-2 rounded-xl border border-parchment bg-white text-charcoal/60 hover:text-terracotta transition-colors"
+                            className="min-w-[42px] min-h-[42px] flex items-center justify-center rounded-xl border border-parchment bg-white text-charcoal/60 hover:text-terracotta transition-colors"
+                            aria-label="Remove from wishlist"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -351,7 +337,7 @@ function AccountContent() {
 
             {/* 3. ADDRESSES TAB */}
             {activeTab === 'addresses' && (
-              <div className="bg-ivory-50 rounded-3xl border border-parchment p-8 shadow-craft space-y-6">
+              <div className="bg-ivory-50 rounded-3xl border border-parchment p-5 sm:p-8 shadow-craft space-y-5">
                 <h2 className="font-serif text-xl font-medium text-charcoal">
                   Primary Delivery Address
                 </h2>
@@ -370,7 +356,7 @@ function AccountContent() {
 
             {/* 4. PROFILE TAB */}
             {activeTab === 'profile' && (
-              <div className="bg-ivory-50 rounded-3xl border border-parchment p-8 shadow-craft space-y-6">
+              <div className="bg-ivory-50 rounded-3xl border border-parchment p-5 sm:p-8 shadow-craft space-y-5">
                 <h2 className="font-serif text-xl font-medium text-charcoal">
                   Profile Credentials
                 </h2>
@@ -381,7 +367,7 @@ function AccountContent() {
                       type="text"
                       disabled
                       value={user?.fullName || ''}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment text-charcoal/80"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-parchment text-charcoal/80"
                     />
                   </div>
                   <div>
@@ -390,7 +376,7 @@ function AccountContent() {
                       type="email"
                       disabled
                       value={user?.email || ''}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment text-charcoal/80"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-parchment text-charcoal/80"
                     />
                   </div>
                   <div>

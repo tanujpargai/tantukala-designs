@@ -19,19 +19,19 @@ export default function ArtisansPage() {
   }, []);
 
   return (
-    <div className="py-14 sm:py-24 bg-ivory-100 min-h-screen">
+    <div className="py-10 sm:py-24 bg-ivory-100 min-h-screen">
       <div className="max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         {/* Navigation Breadcrumb */}
         <Link
           href="/"
-          className="inline-flex items-center space-x-1.5 text-xs uppercase tracking-widest text-charcoal/60 hover:text-terracotta transition-colors mb-8"
+          className="inline-flex items-center space-x-1.5 min-h-[40px] text-xs uppercase tracking-widest text-charcoal/60 hover:text-terracotta transition-colors mb-5 sm:mb-8"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Return to Atelier Home</span>
         </Link>
 
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
           <span className="text-xs uppercase tracking-[0.25em] text-terracotta font-semibold block mb-2">
             Custodians of Living Wisdom
           </span>
@@ -44,11 +44,11 @@ export default function ArtisansPage() {
         </div>
 
         {/* Artisans Editorial Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-14 sm:mb-20">
           {artisans.map((artisan) => (
             <div
               key={artisan.id}
-              className="bg-ivory-50 rounded-3xl overflow-hidden border border-parchment shadow-craft hover:shadow-craft-hover transition-all duration-300 flex flex-col group"
+              className="bg-ivory-50 rounded-2xl sm:rounded-3xl overflow-hidden border border-parchment shadow-craft hover:shadow-craft-hover transition-all duration-300 flex flex-col group"
             >
               {/* Portrait / Studio Live Video Container */}
               <div className="relative aspect-[4/5] overflow-hidden bg-brown">
@@ -74,7 +74,7 @@ export default function ArtisansPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <div className="flex items-center space-x-1.5 text-xs text-turmeric font-medium mb-0.5">
-                    <MapPin className="w-3.5 h-3.5" />
+                    <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
                     <span>{artisan.villageRegion}, {artisan.state}</span>
                   </div>
                   <h3 className="font-serif text-xl sm:text-2xl font-medium">
@@ -87,8 +87,8 @@ export default function ArtisansPage() {
               </div>
 
               {/* Artisan Bio & Quote */}
-              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
-                <p className="text-xs sm:text-sm text-charcoal/80 leading-relaxed font-light">
+              <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
+                <p className="text-sm text-charcoal/80 leading-relaxed font-light">
                   {artisan.bio}
                 </p>
 
@@ -96,14 +96,14 @@ export default function ArtisansPage() {
                   &ldquo;{artisan.quote}&rdquo;
                 </blockquote>
 
-                <div className="pt-2 flex items-center justify-between border-t border-parchment text-xs text-charcoal/60">
+                <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-parchment text-xs text-charcoal/60">
                   <div className="flex items-center space-x-1">
-                    <Award className="w-3.5 h-3.5 text-terracotta" />
+                    <Award className="w-3.5 h-3.5 text-terracotta flex-shrink-0" />
                     <span>{artisan.experienceYears}+ Years Craft Mastery</span>
                   </div>
                   <Link
                     href="/shop"
-                    className="text-terracotta hover:underline font-semibold flex items-center space-x-1"
+                    className="text-terracotta hover:underline font-semibold inline-flex items-center space-x-1 min-h-[36px]"
                   >
                     <span>View Works</span>
                     <ArrowRight className="w-3 h-3" />
@@ -115,8 +115,8 @@ export default function ArtisansPage() {
         </div>
 
         {/* Artisan Patronage Pledge */}
-        <div className="bg-charcoal text-ivory-100 rounded-3xl p-8 sm:p-14 border border-charcoal-muted">
-          <div className="max-w-3xl mx-auto text-center space-y-6">
+        <div className="bg-charcoal text-ivory-100 rounded-2xl sm:rounded-3xl p-6 sm:p-14 border border-charcoal-muted">
+          <div className="max-w-3xl mx-auto text-center space-y-5 sm:space-y-6">
             <div className="w-12 h-12 rounded-full border border-turmeric/50 flex items-center justify-center text-turmeric mx-auto">
               <Heart className="w-5 h-5" />
             </div>
@@ -126,19 +126,19 @@ export default function ArtisansPage() {
             <h2 className="font-serif text-2xl sm:text-4xl text-ivory-50">
               Direct Patronage. Zero Middlemen. Total Dignity.
             </h2>
-            <p className="text-xs sm:text-sm text-ivory-200/80 leading-relaxed font-light">
+            <p className="text-sm text-ivory-200/80 leading-relaxed font-light">
               Every creation sold on Tantukala directly funds the artisan households in Jitwarpur, Ranti, and Darbhanga. Compensation is disbursed upfront before the brushwork begins, insulating artisan families from the volatility of commercial middlemen.
             </p>
-            <div className="pt-4 flex flex-wrap justify-center gap-4">
+            <div className="pt-3 sm:pt-4 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
               <Link
                 href="/shop"
-                className="px-8 py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs uppercase tracking-widest font-semibold transition-all shadow-md"
+                className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs uppercase tracking-widest font-semibold transition-all shadow-md"
               >
                 Patronize an Heirloom
               </Link>
               <Link
                 href="/story"
-                className="px-8 py-3.5 rounded-full border border-ivory-100/30 text-ivory-100 hover:bg-white/10 text-xs uppercase tracking-widest font-semibold transition-all"
+                className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center px-8 py-3.5 rounded-full border border-ivory-100/30 text-ivory-100 hover:bg-white/10 text-xs uppercase tracking-widest font-semibold transition-all"
               >
                 Read Our Story
               </Link>

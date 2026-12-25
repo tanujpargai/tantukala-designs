@@ -104,16 +104,16 @@ export const PatternExhibition: React.FC = () => {
   const diagramSvg = PATTERN_SVGS[safeIdx % 4];
 
   return (
-    <section className="py-24 sm:py-32 bg-charcoal text-ivory-100 overflow-hidden relative">
+    <section className="py-16 sm:py-24 lg:py-32 bg-charcoal text-ivory-100 overflow-hidden relative">
       {/* Decorative background aura */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-brown/25 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] h-[500px] sm:h-[700px] bg-brown/25 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-16 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center space-x-2 mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+          <div className="inline-flex items-center space-x-2 mb-3 sm:mb-4">
             <Sparkles className="w-3.5 h-3.5 text-turmeric-light" />
-            <span className="text-[11px] uppercase tracking-[0.25em] font-semibold text-turmeric-light">
+            <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.24em] font-semibold text-turmeric-light">
               Interactive Curatorial Archive
             </span>
           </div>
@@ -125,15 +125,15 @@ export const PatternExhibition: React.FC = () => {
           </p>
         </div>
 
-        {/* Pattern Selectors */}
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
+        {/* Pattern Selectors — Horizontally scrollable on mobile, centered wrap on sm+ */}
+        <div className="flex sm:flex-wrap sm:justify-center gap-2 sm:gap-3 mb-8 sm:mb-12 overflow-x-auto scrollbar-none -mx-5 px-5 sm:mx-0 sm:px-0 pb-1">
           {patterns.map((p, idx) => (
             <button
               key={p.id}
               onClick={() => setActivePatternIndex(idx)}
-              className={`text-xs px-5 py-3 rounded-full uppercase tracking-wider font-semibold transition-all ${
+              className={`min-h-[44px] flex-shrink-0 whitespace-nowrap text-xs px-5 py-2.5 rounded-full uppercase tracking-wider font-semibold transition-all ${
                 safeIdx === idx
-                  ? 'bg-terracotta text-ivory-50 shadow-lg scale-105'
+                  ? 'bg-terracotta text-ivory-50 shadow-lg'
                   : 'bg-charcoal-dark border border-charcoal-muted text-ivory-200/75 hover:text-ivory-50 hover:border-ivory-200/40'
               }`}
             >
@@ -143,7 +143,7 @@ export const PatternExhibition: React.FC = () => {
         </div>
 
         {/* Exhibition Display Showcase */}
-        <div className="bg-charcoal-dark border border-charcoal-muted/60 rounded-3xl overflow-hidden shadow-2xl p-6 sm:p-10 lg:p-12">
+        <div className="bg-charcoal-dark border border-charcoal-muted/60 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl p-5 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left: SVG Diagram + Live Atelier Video Pair (6 Cols) */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">

@@ -15,19 +15,66 @@
   --earth-ochre: #C28B32;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   color: #462F21;
   background-color: #E8DDC4;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: rgba(185, 101, 72, 0.14);
   /* Authentic subtle organic kora cotton slub texture in Clay & Brown */
-  background-image: 
+  background-image:
     radial-gradient(rgba(185, 101, 72, 0.04) 1px, transparent 1px),
     radial-gradient(rgba(118, 81, 59, 0.035) 1px, transparent 1px);
   background-size: 24px 24px, 12px 12px;
   background-position: 0 0, 6px 6px;
+}
+
+/* Prevent iOS Safari auto-zoom when focusing inputs on mobile */
+@media (max-width: 639px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Eliminate 300ms tap delay on mobile interactive elements */
+button,
+a,
+select,
+summary,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+/* Safe word-breaking for long URLs & code inside narrow mobile layouts */
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+/* Editorial Heading Enhancements & Modern Text Wrapping */
+h1,
+h2,
+h3,
+.font-editorial {
+  font-family: var(--font-serif);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 /* Custom Selection */
@@ -36,7 +83,25 @@ body {
   color: #F4EFE2;
 }
 
-/* Custom Scrollbar */
+/* Hide scrollbars cleanly for horizontal snap strips and mobile tab rows */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe-area padding utilities for notched phones & gesture bars */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+}
+
+/* Custom Scrollbar (Desktop) */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -50,12 +115,6 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #76513B;
-}
-
-/* Editorial Heading Enhancements */
-h1, h2, h3, .font-editorial {
-  font-family: var(--font-serif);
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
 /* Running Stitch Dashed Border (Sujni/Kantha Motifs) */
@@ -81,19 +140,35 @@ h1, h2, h3, .font-editorial {
 
 /* Custom keyframes */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes shuttleMove {
-  0% { transform: translateX(-100%); }
-  50% { transform: translateX(100%); }
-  100% { transform: translateX(-100%); }
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
 
 @keyframes verticalUnfurl {
-  from { transform: translateY(0%); }
-  to { transform: translateY(-100%); }
+  from {
+    transform: translateY(0%);
+  }
+  to {
+    transform: translateY(-100%);
+  }
 }
 
 .animate-fade-in {

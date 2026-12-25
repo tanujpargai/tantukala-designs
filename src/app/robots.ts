@@ -1,4 +1,5 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,9 +7,19 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/checkout/confirmation/'],
+        disallow: [
+          '/admin',
+          '/admin/',
+          '/api/',
+          '/account',
+          '/cart',
+          '/checkout',
+          '/checkout/',
+          '/login',
+        ],
       },
     ],
-    sitemap: 'https://tantukaladesigns.com/sitemap.xml',
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

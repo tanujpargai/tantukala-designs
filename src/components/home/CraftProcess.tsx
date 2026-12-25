@@ -23,10 +23,10 @@ export const CraftProcess: React.FC = () => {
   const current = steps[safeIdx] || initialCraftProcessSteps[0];
 
   return (
-    <section className="py-24 sm:py-32 bg-parchment-light/40 border-y border-parchment">
+    <section className="py-14 sm:py-24 lg:py-32 bg-parchment-light/40 border-y border-parchment">
       <div className="max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
           <span className="text-xs uppercase tracking-[0.25em] text-terracotta font-semibold block mb-2">
             The Journey of Making
           </span>
@@ -38,8 +38,8 @@ export const CraftProcess: React.FC = () => {
           </p>
         </div>
 
-        {/* Step Tabs / Indicators */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-12">
+        {/* Step Tabs / Indicators — horizontal snap strip on narrow mobile, grid on sm+ */}
+        <div className="flex sm:grid sm:grid-cols-2 md:grid-cols-4 overflow-x-auto scrollbar-none snap-x snap-mandatory gap-3 sm:gap-4 mb-8 sm:mb-12 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 sm:pb-0">
           {steps.map((s, idx) => {
             const Icon = STEP_ICONS[idx % STEP_ICONS.length];
             const isActive = safeIdx === idx;
@@ -47,7 +47,7 @@ export const CraftProcess: React.FC = () => {
               <button
                 key={s.id || s.number}
                 onClick={() => setActiveStep(idx)}
-                className={`p-4 sm:p-5 rounded-2xl text-left transition-all border ${
+                className={`min-w-[185px] sm:min-w-0 flex-shrink-0 snap-start p-4 sm:p-5 rounded-2xl text-left transition-all border min-h-[76px] ${
                   isActive
                     ? 'bg-ivory-50 border-terracotta shadow-craft'
                     : 'bg-transparent border-parchment hover:bg-ivory-50/60'
@@ -80,12 +80,12 @@ export const CraftProcess: React.FC = () => {
         </div>
 
         {/* Active Step Showcase */}
-        <div className="bg-ivory-50 rounded-3xl overflow-hidden border border-parchment shadow-craft p-6 sm:p-10 lg:p-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="bg-ivory-50 rounded-2xl sm:rounded-3xl overflow-hidden border border-parchment shadow-craft p-5 sm:p-10 lg:p-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left: Content */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-terracotta font-bold">
+                <span className="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-terracotta font-bold">
                   Phase {current.number} of 0{steps.length} • {current.subtitle}
                 </span>
                 <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-charcoal font-medium mt-1">
@@ -100,17 +100,17 @@ export const CraftProcess: React.FC = () => {
               {/* Details List */}
               <div className="space-y-2.5 pt-2">
                 {current.details.map((item, i) => (
-                  <div key={i} className="flex items-center space-x-2.5 text-xs text-charcoal/90">
-                    <CheckCircle2 className="w-4 h-4 text-forest flex-shrink-0" />
+                  <div key={i} className="flex items-start space-x-2.5 text-xs sm:text-sm text-charcoal/90">
+                    <CheckCircle2 className="w-4 h-4 text-forest flex-shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-4 flex items-center space-x-4">
+              <div className="pt-3 sm:pt-4 flex flex-wrap items-center gap-4">
                 <button
                   onClick={() => setActiveStep((prev) => (prev + 1) % steps.length)}
-                  className="px-6 py-2.5 rounded-full bg-brown text-ivory-50 hover:bg-terracotta transition-colors text-xs uppercase tracking-widest font-semibold flex items-center space-x-1.5"
+                  className="min-h-[44px] px-6 py-2.5 rounded-full bg-brown text-ivory-50 hover:bg-terracotta transition-colors text-xs uppercase tracking-widest font-semibold flex items-center space-x-1.5"
                 >
                   <span>Next Phase</span>
                   <ArrowRight className="w-3.5 h-3.5" />

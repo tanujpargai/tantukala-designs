@@ -67,10 +67,10 @@ export default function WholesalePage() {
   };
 
   return (
-    <div className="py-14 sm:py-24 bg-ivory-100 min-h-screen">
+    <div className="py-10 sm:py-24 bg-ivory-100 min-h-screen">
       <div className="max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
           <span className="text-xs uppercase tracking-[0.25em] text-terracotta font-semibold block mb-2">
             Institutional, Boutique &amp; Trade Partnerships
           </span>
@@ -82,10 +82,10 @@ export default function WholesalePage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
           {/* Left: Value Proposition for Retailers (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-ivory-50 rounded-3xl border border-parchment p-8 shadow-craft space-y-6">
+            <div className="bg-ivory-50 rounded-2xl sm:rounded-3xl border border-parchment p-5 sm:p-8 shadow-craft space-y-5 sm:space-y-6">
               <h3 className="font-serif text-2xl text-charcoal font-medium">
                 Why Partner with Tantukala?
               </h3>
@@ -124,24 +124,24 @@ export default function WholesalePage() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-parchment text-xs text-charcoal/60 space-y-1">
+              <div className="pt-4 border-t border-parchment text-xs text-charcoal/60 space-y-1.5">
                 <p><strong>Trade Inquiries Hotline:</strong> +91 93199 27100</p>
-                <p><strong>Wholesale Desk:</strong> wholesale@tantukaladesigns.com</p>
+                <p className="break-all"><strong>Wholesale Desk:</strong> wholesale@tantukaladesigns.com</p>
               </div>
             </div>
           </div>
 
           {/* Right: Wholesale Inquiry Form (7 Cols) */}
-          <div className="lg:col-span-7 bg-ivory-50 rounded-3xl border border-parchment p-8 sm:p-10 shadow-craft">
+          <div className="lg:col-span-7 bg-ivory-50 rounded-2xl sm:rounded-3xl border border-parchment p-5 sm:p-10 shadow-craft">
             {isSuccess ? (
-              <div className="py-16 text-center space-y-4">
+              <div className="py-12 sm:py-16 text-center space-y-4">
                 <div className="w-16 h-16 rounded-full bg-forest/10 text-forest flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h3 className="font-serif text-2xl text-charcoal font-medium">
                   Wholesale Dossier Initiated
                 </h3>
-                <p className="text-xs sm:text-sm text-charcoal/70 max-w-md mx-auto leading-relaxed">
+                <p className="text-sm text-charcoal/70 max-w-md mx-auto leading-relaxed">
                   Thank you, <strong>{formData.contactPerson}</strong>. Our institutional trade director will review your enterprise details and transmit our confidential wholesale lookbook and pricing sheet within 24 business hours.
                 </p>
                 <div className="pt-4">
@@ -162,14 +162,14 @@ export default function WholesalePage() {
                         message: '',
                       });
                     }}
-                    className="px-6 py-2.5 rounded-full border border-parchment bg-white text-xs uppercase tracking-widest font-semibold hover:bg-parchment transition-colors"
+                    className="min-h-[44px] px-6 py-2.5 rounded-full border border-parchment bg-white text-xs uppercase tracking-widest font-semibold hover:bg-parchment transition-colors"
                   >
                     Submit Another Inquiry
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
                 <div>
                   <h3 className="font-serif text-2xl text-charcoal font-medium">
                     Commercial Partnership Inquiry
@@ -190,7 +190,7 @@ export default function WholesalePage() {
                       value={formData.businessName}
                       onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
                       placeholder="e.g. Virasat Luxury Concept Store"
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                      className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                     />
                   </div>
 
@@ -204,7 +204,7 @@ export default function WholesalePage() {
                       value={formData.contactPerson}
                       onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
                       placeholder="e.g. Sanjana Mehra"
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                      className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                     />
                   </div>
 
@@ -218,7 +218,7 @@ export default function WholesalePage() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="buyer@yourcompany.com"
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                      className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                     />
                   </div>
 
@@ -232,7 +232,7 @@ export default function WholesalePage() {
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="+91 98102 77811"
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                      className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                     />
                   </div>
 
@@ -243,7 +243,7 @@ export default function WholesalePage() {
                     <select
                       value={formData.businessType}
                       onChange={(e) => setFormData({ ...formData, businessType: e.target.value })}
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                      className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                     >
                       <option>Boutique Retailer</option>
                       <option>Multi-brand Concept Store</option>
@@ -264,7 +264,7 @@ export default function WholesalePage() {
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                       placeholder="e.g. New Delhi, India"
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                      className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                     />
                   </div>
 
@@ -277,7 +277,7 @@ export default function WholesalePage() {
                       value={formData.taxId}
                       onChange={(e) => setFormData({ ...formData, taxId: e.target.value })}
                       placeholder="e.g. 07AAACV9812K1Z9"
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                      className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                     />
                   </div>
 
@@ -288,7 +288,7 @@ export default function WholesalePage() {
                     <select
                       value={formData.estimatedQuantity}
                       onChange={(e) => setFormData({ ...formData, estimatedQuantity: e.target.value })}
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                      className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                     >
                       <option>10 – 25 units (Trial Batch)</option>
                       <option>25 – 50 units</option>
@@ -304,17 +304,17 @@ export default function WholesalePage() {
                   <label className="block text-xs font-semibold text-charcoal mb-2">
                     Select Handloom Disciplines of Interest:
                   </label>
-                  <div className="space-y-2">
+                  <div className="space-y-1">
                     {interestOptions.map((opt) => (
                       <label
                         key={opt}
-                        className="flex items-center space-x-2 text-xs text-charcoal/80 cursor-pointer"
+                        className="flex items-start space-x-2.5 py-1.5 text-xs sm:text-sm text-charcoal/80 cursor-pointer"
                       >
                         <input
                           type="checkbox"
                           checked={formData.productInterests.includes(opt)}
                           onChange={() => handleInterestToggle(opt)}
-                          className="rounded border-parchment text-terracotta focus:ring-terracotta"
+                          className="w-4 h-4 mt-0.5 flex-shrink-0 rounded border-parchment text-terracotta focus:ring-terracotta"
                         />
                         <span>{opt}</span>
                       </label>
@@ -339,7 +339,7 @@ export default function WholesalePage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 rounded-2xl bg-terracotta text-white font-semibold text-xs uppercase tracking-[0.2em] hover:bg-terracotta-dark transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg disabled:opacity-50"
+                  className="w-full min-h-[48px] py-4 rounded-2xl bg-terracotta text-white font-semibold text-xs uppercase tracking-[0.2em] hover:bg-terracotta-dark transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
                   <span>{isSubmitting ? 'Transmitting Enquiry...' : 'Submit Wholesale Inquiry'}</span>

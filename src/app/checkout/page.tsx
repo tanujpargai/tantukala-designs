@@ -156,13 +156,13 @@ export default function CheckoutPage() {
           </div>
         )}
 
-        <form onSubmit={handlePlaceOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <form onSubmit={handlePlaceOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Left Form: Details & Delivery (7 Cols) */}
-          <div className="lg:col-span-7 space-y-8">
+          <div className="lg:col-span-7 space-y-6 sm:space-y-8">
             {/* Step 1: Customer Contact */}
-            <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-4">
+            <div className="bg-ivory-50 rounded-3xl border border-parchment p-5 sm:p-8 shadow-craft space-y-4">
               <div className="flex items-center space-x-2 border-b border-parchment pb-4">
-                <span className="w-6 h-6 rounded-full bg-charcoal text-white text-xs font-bold flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-charcoal text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
                   1
                 </span>
                 <h2 className="font-serif text-lg font-medium text-charcoal">
@@ -181,7 +181,7 @@ export default function CheckoutPage() {
                     value={formData.fullName}
                     onChange={handleChange}
                     required
-                    className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                    className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                   />
                 </div>
                 <div>
@@ -194,7 +194,7 @@ export default function CheckoutPage() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                    className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -207,16 +207,16 @@ export default function CheckoutPage() {
                     value={formData.phone}
                     onChange={handleChange}
                     required
-                    className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                    className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                   />
                 </div>
               </div>
             </div>
 
             {/* Step 2: Shipping Destination */}
-            <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-4">
+            <div className="bg-ivory-50 rounded-3xl border border-parchment p-5 sm:p-8 shadow-craft space-y-4">
               <div className="flex items-center space-x-2 border-b border-parchment pb-4">
-                <span className="w-6 h-6 rounded-full bg-charcoal text-white text-xs font-bold flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-charcoal text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
                   2
                 </span>
                 <h2 className="font-serif text-lg font-medium text-charcoal">
@@ -236,7 +236,7 @@ export default function CheckoutPage() {
                     onChange={handleChange}
                     required
                     placeholder="e.g. 402, Samudra Towers, Worli Sea Face"
-                    className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                    className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                   />
                 </div>
 
@@ -250,7 +250,7 @@ export default function CheckoutPage() {
                       name="apartment"
                       value={formData.apartment}
                       onChange={handleChange}
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                      className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                     />
                   </div>
                   <div>
@@ -259,12 +259,13 @@ export default function CheckoutPage() {
                     </label>
                     <input
                       type="text"
+                      inputMode="numeric"
                       name="pincode"
                       value={formData.pincode}
                       onChange={handleChange}
                       required
                       placeholder="e.g. 400018"
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                      className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                     />
                   </div>
                   <div>
@@ -277,7 +278,7 @@ export default function CheckoutPage() {
                       value={formData.city}
                       onChange={handleChange}
                       required
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                      className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                     />
                   </div>
                   <div>
@@ -290,7 +291,7 @@ export default function CheckoutPage() {
                       value={formData.state}
                       onChange={handleChange}
                       required
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                      className="w-full min-h-[44px] text-xs px-3.5 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                     />
                   </div>
                 </div>
@@ -298,9 +299,9 @@ export default function CheckoutPage() {
             </div>
 
             {/* Step 3: Shipping Method & Transit */}
-            <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-4">
+            <div className="bg-ivory-50 rounded-3xl border border-parchment p-5 sm:p-8 shadow-craft space-y-4">
               <div className="flex items-center space-x-2 border-b border-parchment pb-4">
-                <span className="w-6 h-6 rounded-full bg-charcoal text-white text-xs font-bold flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-charcoal text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
                   3
                 </span>
                 <h2 className="font-serif text-lg font-medium text-charcoal">
@@ -311,30 +312,30 @@ export default function CheckoutPage() {
               <div className="space-y-3 pt-2">
                 <label
                   onClick={() => setShippingMethod('standard')}
-                  className={`flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition-all ${
+                  className={`flex items-start sm:items-center justify-between gap-3 p-4 rounded-2xl border cursor-pointer transition-all ${
                     shippingMethod === 'standard'
                       ? 'border-terracotta bg-terracotta/5 shadow-sm'
                       : 'border-parchment bg-white hover:border-charcoal/50'
                   }`}
                 >
-                  <div className="flex items-center space-x-3">
+                  <div className="flex items-start sm:items-center space-x-3 min-w-0">
                     <input
                       type="radio"
                       name="shippingMethod"
                       checked={shippingMethod === 'standard'}
                       onChange={() => setShippingMethod('standard')}
-                      className="text-terracotta focus:ring-terracotta"
+                      className="mt-1 sm:mt-0 text-terracotta focus:ring-terracotta flex-shrink-0"
                     />
-                    <div>
+                    <div className="min-w-0">
                       <span className="text-xs font-semibold text-charcoal block">
                         Standard Insured Courier (BlueDart / DTDC)
                       </span>
-                      <span className="text-[11px] text-charcoal/60">
+                      <span className="text-[11px] text-charcoal/60 block mt-0.5">
                         Delivered in 4–6 business days in tamper-proof archival packaging
                       </span>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-charcoal">
+                  <span className="text-xs font-semibold text-charcoal flex-shrink-0">
                     {shippingFee === 0 ? (
                       <span className="text-forest">FREE</span>
                     ) : (
@@ -345,38 +346,38 @@ export default function CheckoutPage() {
 
                 <label
                   onClick={() => setShippingMethod('express')}
-                  className={`flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition-all ${
+                  className={`flex items-start sm:items-center justify-between gap-3 p-4 rounded-2xl border cursor-pointer transition-all ${
                     shippingMethod === 'express'
                       ? 'border-terracotta bg-terracotta/5 shadow-sm'
                       : 'border-parchment bg-white hover:border-charcoal/50'
                   }`}
                 >
-                  <div className="flex items-center space-x-3">
+                  <div className="flex items-start sm:items-center space-x-3 min-w-0">
                     <input
                       type="radio"
                       name="shippingMethod"
                       checked={shippingMethod === 'express'}
                       onChange={() => setShippingMethod('express')}
-                      className="text-terracotta focus:ring-terracotta"
+                      className="mt-1 sm:mt-0 text-terracotta focus:ring-terracotta flex-shrink-0"
                     />
-                    <div>
+                    <div className="min-w-0">
                       <span className="text-xs font-semibold text-charcoal block">
                         Priority Air Express (Next Flight Dispatch)
                       </span>
-                      <span className="text-[11px] text-charcoal/60">
+                      <span className="text-[11px] text-charcoal/60 block mt-0.5">
                         Delivered in 2–3 business days with dedicated art handling
                       </span>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-charcoal">₹450</span>
+                  <span className="text-xs font-semibold text-charcoal flex-shrink-0">₹450</span>
                 </label>
               </div>
             </div>
 
             {/* Step 4: Payment Selection */}
-            <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-4">
+            <div className="bg-ivory-50 rounded-3xl border border-parchment p-5 sm:p-8 shadow-craft space-y-4">
               <div className="flex items-center space-x-2 border-b border-parchment pb-4">
-                <span className="w-6 h-6 rounded-full bg-charcoal text-white text-xs font-bold flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-charcoal text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
                   4
                 </span>
                 <h2 className="font-serif text-lg font-medium text-charcoal">
@@ -387,30 +388,30 @@ export default function CheckoutPage() {
               <div className="space-y-3 pt-2">
                 <label
                   onClick={() => setPaymentOption('razorpay')}
-                  className={`flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition-all ${
+                  className={`flex items-start sm:items-center justify-between gap-3 p-4 rounded-2xl border cursor-pointer transition-all ${
                     paymentOption === 'razorpay'
                       ? 'border-terracotta bg-terracotta/5 shadow-sm'
                       : 'border-parchment bg-white'
                   }`}
                 >
-                  <div className="flex items-center space-x-3">
+                  <div className="flex items-start sm:items-center space-x-3 min-w-0">
                     <input
                       type="radio"
                       name="paymentOption"
                       checked={paymentOption === 'razorpay'}
                       onChange={() => setPaymentOption('razorpay')}
-                      className="text-terracotta focus:ring-terracotta"
+                      className="mt-1 sm:mt-0 text-terracotta focus:ring-terracotta flex-shrink-0"
                     />
-                    <div>
+                    <div className="min-w-0">
                       <span className="text-xs font-semibold text-charcoal block">
                         Razorpay Secure Checkout (UPI, Cards, NetBanking)
                       </span>
-                      <span className="text-[11px] text-charcoal/60">
+                      <span className="text-[11px] text-charcoal/60 block mt-0.5">
                         Instant payment via Google Pay, PhonePe, Paytm, Visa, Mastercard, RuPay &amp; Amex
                       </span>
                     </div>
                   </div>
-                  <CreditCard className="w-5 h-5 text-indigo" />
+                  <CreditCard className="w-5 h-5 text-brown flex-shrink-0" />
                 </label>
               </div>
             </div>
@@ -418,23 +419,24 @@ export default function CheckoutPage() {
 
           {/* Right Summary Sidebar (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-5 sticky top-28">
+            <div className="bg-ivory-50 rounded-3xl border border-parchment p-5 sm:p-8 shadow-craft space-y-5 lg:sticky lg:top-28">
               <h2 className="font-serif text-xl font-medium text-charcoal">Order Overview</h2>
 
               {/* Items List */}
               <div className="divide-y divide-parchment/60 max-h-72 overflow-y-auto">
                 {items.map((item) => (
-                  <div key={`${item.product.id}-${item.variant?.id}`} className="py-3 flex space-x-3">
+                  <div key={`${item.product.id}-${item.variant?.id}`} className="py-3 flex items-start space-x-3">
                     <div className="relative w-14 h-16 rounded-lg overflow-hidden bg-parchment flex-shrink-0 border border-parchment">
                       <Image
                         src={item.product.images[0] || '/media/p/bird-stole-1.jpg'}
                         alt={item.product.name}
                         fill
+                        sizes="56px"
                         className="object-cover"
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-serif text-xs font-medium text-charcoal truncate">
+                      <h4 className="font-serif text-xs font-medium text-charcoal leading-snug line-clamp-2">
                         {item.product.name}
                       </h4>
                       {item.variant && (
@@ -447,7 +449,7 @@ export default function CheckoutPage() {
                         ).toLocaleString('en-IN')}
                       </p>
                     </div>
-                    <span className="text-xs font-semibold text-charcoal">
+                    <span className="text-xs font-semibold text-charcoal flex-shrink-0">
                       ₹{item.lineTotal.toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -486,9 +488,9 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={isProcessing}
-                className="w-full py-4 rounded-2xl bg-terracotta text-white font-medium text-xs uppercase tracking-[0.2em] hover:bg-terracotta-dark transition-all duration-300 flex items-center justify-center space-x-2 shadow-xl hover:shadow-terracotta/30 disabled:opacity-50"
+                className="w-full min-h-[52px] py-4 rounded-2xl bg-brown hover:bg-terracotta text-ivory-50 font-medium text-xs uppercase tracking-[0.2em] transition-all duration-300 flex items-center justify-center space-x-2 shadow-xl disabled:opacity-50"
               >
-                <Lock className="w-4 h-4" />
+                <Lock className="w-4 h-4 flex-shrink-0" />
                 <span>
                   {isProcessing ? 'Processing Order...' : `Pay ₹${finalTotal.toLocaleString('en-IN')} & Confirm`}
                 </span>

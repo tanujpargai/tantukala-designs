@@ -15,6 +15,7 @@ export const AtelierOpeningExperience: React.FC<AtelierOpeningProps> = ({
   const [isVisible, setIsVisible] = useState(false);
   const [isOpening, setIsOpening] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [touchStartY, setTouchStartY] = useState<number | null>(null);
 
   useEffect(() => {
     // Check if user has already seen opening in this session
@@ -121,12 +122,20 @@ export const AtelierOpeningExperience: React.FC<AtelierOpeningProps> = ({
             MOBILE OPENING: The Vertical Handloom Scroll Unfurl (Glides Upward)
            ========================================================================= */
         <div
-          className={`fixed inset-0 w-full h-[100dvh] bg-ivory-100 text-charcoal z-20 flex flex-col justify-between p-8 transition-transform duration-900 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+          onTouchStart={(e) => setTouchStartY(e.touches[0]?.clientY ?? null)}
+          onTouchEnd={(e) => {
+            const endY = e.changedTouches[0]?.clientY;
+            if (touchStartY !== null && endY !== undefined && touchStartY - endY > 36) {
+              triggerOpen();
+            }
+            setTouchStartY(null);
+          }}
+          className={`fixed inset-0 w-full h-[100dvh] bg-ivory-100 text-charcoal z-20 flex flex-col justify-between px-6 py-6 pt-safe pb-safe transition-transform duration-[900ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
             isOpening ? '-translate-y-full' : 'translate-y-0'
           }`}
         >
           {/* Top Running Stitch Border */}
-          <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-terracotta font-semibold pt-4">
+          <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-terracotta font-semibold pt-2">
             <span>Atelier Estd. 2026</span>
             <span className="font-serif">तन्तुकला</span>
           </div>
@@ -158,10 +167,10 @@ export const AtelierOpeningExperience: React.FC<AtelierOpeningProps> = ({
           </div>
 
           {/* Bottom Tactile Swipe-up / Tap Action */}
-          <div className="flex flex-col items-center pb-6">
+          <div className="flex flex-col items-center pb-4">
             <button
               onClick={triggerOpen}
-              className="w-full py-4 rounded-2xl bg-charcoal text-ivory-50 text-xs uppercase tracking-[0.2em] font-semibold shadow-xl flex items-center justify-center space-x-2 active:scale-95 transition-transform"
+              className="w-full min-h-[48px] py-4 rounded-2xl bg-charcoal text-ivory-50 text-xs uppercase tracking-[0.2em] font-semibold shadow-xl flex items-center justify-center space-x-2 active:scale-95 transition-transform"
             >
               <span>Unfurl The Weave</span>
               <ChevronUp className="w-4 h-4 animate-bounce text-turmeric" />

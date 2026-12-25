@@ -10,6 +10,7 @@ import {
   User,
   Menu,
   X,
+  ArrowRight,
 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
@@ -48,51 +49,71 @@ export const Navbar: React.FC = () => {
     setIsMobileOpen(false);
   }, [pathname]);
 
+  // Lock body scroll and listen for Escape when mobile drawer is open
+  useEffect(() => {
+    if (!isMobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isMobileOpen]);
+
   const navLinks = [
     { label: 'Collection', href: '/shop' },
-    { label: 'Atelier', href: '/craft' },
-    { label: 'Bespoke', href: '/bespoke' },
     { label: 'Journal', href: '/journal' },
-    { label: 'Enquire', href: '/contact' },
+    { label: 'About the Founders', href: '/story' },
+    { label: 'Bespoke', href: '/bespoke' },
+    { label: 'Connect to Us', href: '/connect' },
   ];
+
+  const brandWordmark = settings.brandName.split(' ')[0] || 'TANTUKALA';
 
   return (
     <>
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'bg-ivory-100/95 backdrop-blur-md border-b border-parchment py-4'
-            : 'bg-ivory-100 border-b border-parchment/50 py-5'
+            ? 'bg-ivory-100/95 backdrop-blur-md border-b border-parchment py-2.5 sm:py-4'
+            : 'bg-ivory-100 border-b border-parchment/50 py-3 sm:py-5'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="flex items-center justify-between">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-14">
+          <div className="flex items-center justify-between gap-2">
             {/* Left: Mobile Menu Toggle + Brand Wordmark */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2 sm:space-x-4 min-w-0 flex-shrink-0">
               <button
                 onClick={() => setIsMobileOpen(true)}
-                className="lg:hidden p-1.5 -ml-1.5 text-charcoal hover:text-terracotta transition-colors"
+                className="lg:hidden min-w-[44px] min-h-[44px] -ml-2 flex items-center justify-center text-charcoal hover:text-terracotta transition-colors"
                 aria-label="Open navigation menu"
               >
                 <Menu className="w-5 h-5" />
               </button>
 
-              <Link href="/" className="inline-block">
-                <span className="font-serif text-xl sm:text-2xl font-normal tracking-[0.18em] text-charcoal hover:text-terracotta transition-colors uppercase">
-                  {settings.brandName.split(' ')[0] || 'TANTUKALA'}
+              <Link href="/" className="inline-block truncate">
+                <span className="font-serif text-lg sm:text-2xl font-normal tracking-[0.16em] sm:tracking-[0.18em] text-charcoal hover:text-terracotta transition-colors uppercase">
+                  {brandWordmark}
                 </span>
               </Link>
             </div>
 
-            {/* Center: Clean Minimalist Desktop Navigation */}
-            <nav className="hidden lg:flex items-center space-x-10 text-[11px] uppercase tracking-[0.22em] font-medium text-charcoal/80">
+            {/* Center: Clean Minimalist Desktop Navigation (5 Core Sections) */}
+            <nav
+              aria-label="Primary Navigation"
+              className="hidden lg:flex items-center space-x-6 xl:space-x-9 text-[11px] uppercase tracking-[0.18em] xl:tracking-[0.2em] font-medium text-charcoal/80"
+            >
               {navLinks.map((link) => {
                 const isActive = pathname.startsWith(link.href);
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`hover:text-terracotta transition-colors py-1 ${
+                    className={`whitespace-nowrap hover:text-terracotta transition-colors py-1 ${
                       isActive ? 'text-terracotta font-semibold' : ''
                     }`}
                   >
@@ -102,11 +123,11 @@ export const Navbar: React.FC = () => {
               })}
             </nav>
 
-            {/* Right: Minimal Actions */}
-            <div className="flex items-center space-x-4 sm:space-x-6">
+            {/* Right: Touch-Friendly Minimal Actions */}
+            <div className="flex items-center space-x-0.5 sm:space-x-4">
               <button
                 onClick={() => setIsSearchOpen(true)}
-                className="text-charcoal/80 hover:text-terracotta transition-colors"
+                className="min-w-[42px] min-h-[42px] flex items-center justify-center text-charcoal/80 hover:text-terracotta transition-colors"
                 aria-label="Search"
               >
                 <Search className="w-4 h-4" />
@@ -114,12 +135,12 @@ export const Navbar: React.FC = () => {
 
               <Link
                 href="/account?tab=wishlist"
-                className="relative text-charcoal/80 hover:text-terracotta transition-colors hidden sm:block"
+                className="relative min-w-[42px] min-h-[42px] hidden sm:flex items-center justify-center text-charcoal/80 hover:text-terracotta transition-colors"
                 aria-label="Wishlist"
               >
                 <Heart className="w-4 h-4" />
                 {totalWishlist > 0 && (
-                  <span className="absolute -top-1.5 -right-2 text-[9px] font-semibold text-terracotta">
+                  <span className="absolute top-1.5 right-1 text-[9px] font-semibold text-terracotta">
                     {totalWishlist}
                   </span>
                 )}
@@ -127,7 +148,7 @@ export const Navbar: React.FC = () => {
 
               <Link
                 href={isAdmin ? '/admin' : '/account'}
-                className="text-charcoal/80 hover:text-terracotta transition-colors"
+                className="min-w-[42px] min-h-[42px] flex items-center justify-center text-charcoal/80 hover:text-terracotta transition-colors"
                 aria-label="Account"
               >
                 <User className="w-4 h-4" />
@@ -135,11 +156,11 @@ export const Navbar: React.FC = () => {
 
               <button
                 onClick={openCart}
-                className="text-charcoal hover:text-terracotta transition-colors flex items-center space-x-1.5"
+                className="min-h-[42px] px-2 sm:px-2.5 text-charcoal hover:text-terracotta transition-colors flex items-center space-x-1.5"
                 aria-label={`Shopping bag with ${totalItems} items`}
               >
                 <ShoppingBag className="w-4 h-4" />
-                <span className="text-[11px] uppercase tracking-[0.18em] font-medium">
+                <span className="text-[11px] uppercase tracking-[0.14em] font-medium">
                   ({totalItems})
                 </span>
               </button>
@@ -150,55 +171,90 @@ export const Navbar: React.FC = () => {
 
       <QuickSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
 
-      {/* Minimalist Mobile Drawer */}
+      {/* Minimalist Full-Height Mobile Navigation Drawer */}
       {isMobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div
+          className="fixed inset-0 z-50 lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+        >
           <div
-            className="fixed inset-0 bg-charcoal/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-charcoal/45 backdrop-blur-xs"
             onClick={() => setIsMobileOpen(false)}
           />
-          <div className="fixed inset-y-0 left-0 w-full max-w-xs bg-ivory-100 border-r border-parchment flex flex-col justify-between p-8 overflow-y-auto">
+          <div className="fixed inset-y-0 left-0 w-[86vw] max-w-xs h-[100dvh] bg-ivory-100 border-r border-parchment flex flex-col justify-between px-6 pt-5 pb-safe overflow-y-auto shadow-2xl">
             <div>
-              <div className="flex items-center justify-between pb-6 border-b border-parchment">
+              <div className="flex items-center justify-between pb-4 border-b border-parchment">
                 <span className="font-serif text-lg tracking-[0.18em] text-charcoal uppercase">
-                  {settings.brandName.split(' ')[0] || 'TANTUKALA'}
+                  {brandWordmark}
                 </span>
                 <button
                   onClick={() => setIsMobileOpen(false)}
-                  className="p-1 text-charcoal/60 hover:text-charcoal"
+                  className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-charcoal/70 hover:text-charcoal"
                   aria-label="Close menu"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <nav className="py-8 space-y-5">
+              <nav className="py-5 divide-y divide-parchment/40">
                 {[
                   { label: 'Home', href: '/' },
-                  { label: 'The Collection', href: '/shop' },
-                  { label: 'Curated Releases', href: '/collections' },
-                  { label: 'The Atelier', href: '/craft' },
-                  { label: 'Bespoke Commissions', href: '/bespoke' },
-                  { label: 'Artisans', href: '/artisans' },
-                  { label: 'Pattern Archive', href: '/patterns' },
-                  { label: 'Our Story', href: '/story' },
+                  { label: 'Collection', href: '/shop' },
                   { label: 'Journal', href: '/journal' },
-                  { label: 'Enquire', href: '/contact' },
-                ].map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="block text-xs uppercase tracking-[0.22em] text-charcoal hover:text-terracotta transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+                  { label: 'About the Founders', href: '/story' },
+                  { label: 'Bespoke', href: '/bespoke' },
+                  { label: 'Connect to Us', href: '/connect' },
+                ].map((item) => {
+                  const active =
+                    item.href === '/'
+                      ? pathname === '/'
+                      : pathname.startsWith(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`min-h-[48px] flex items-center justify-between text-xs uppercase tracking-[0.2em] transition-colors ${
+                        active
+                          ? 'text-terracotta font-semibold'
+                          : 'text-charcoal hover:text-terracotta'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight className="w-3.5 h-3.5 opacity-40" />
+                    </Link>
+                  );
+                })}
               </nav>
+
+              <div className="pt-2 border-t border-parchment/60">
+                <Link
+                  href="/account?tab=wishlist"
+                  className="min-h-[44px] flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-charcoal/70 hover:text-terracotta transition-colors"
+                >
+                  <span>Saved Wishlist ({totalWishlist})</span>
+                  <Heart className="w-3.5 h-3.5 opacity-60" />
+                </Link>
+              </div>
             </div>
 
-            <div className="pt-6 border-t border-parchment text-[11px] text-charcoal/60 space-y-1">
-              <p>{settings.supportEmail}</p>
-              <p>{settings.supportPhone}</p>
+            <div className="pt-5 border-t border-parchment text-[11px] text-charcoal/65 space-y-2 pb-3">
+              <a href={`mailto:${settings.supportEmail}`} className="block hover:text-terracotta">
+                {settings.supportEmail}
+              </a>
+              <a
+                href={`tel:${settings.supportPhone.replace(/\s+/g, '')}`}
+                className="block hover:text-terracotta"
+              >
+                {settings.supportPhone}
+              </a>
+              <Link
+                href="/admin"
+                className="inline-block pt-1 text-[10px] uppercase tracking-[0.2em] text-terracotta font-semibold"
+              >
+                Curator Admin Panel &rarr;
+              </Link>
             </div>
           </div>
         </div>

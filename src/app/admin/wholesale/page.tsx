@@ -72,39 +72,39 @@ export default function AdminWholesalePage() {
           </h1>
         </div>
 
-        <div className="flex flex-wrap bg-ivory-50 p-1.5 rounded-2xl border border-parchment text-xs gap-1">
+        <div className="flex overflow-x-auto scrollbar-none bg-ivory-50 p-1.5 rounded-2xl border border-parchment text-xs gap-1.5 whitespace-nowrap max-w-full">
           <button
             onClick={() => setActiveTab('inquiries')}
-            className={`px-4 py-2 rounded-xl font-semibold flex items-center space-x-1.5 transition-all ${
+            className={`flex-shrink-0 min-h-[40px] px-4 py-2 rounded-xl font-semibold flex items-center space-x-1.5 transition-all ${
               activeTab === 'inquiries'
                 ? 'bg-brown text-ivory-50 shadow-xs'
                 : 'text-charcoal/70 hover:text-charcoal'
             }`}
           >
             <MessageSquare className="w-3.5 h-3.5" />
-            <span>Contact Form Inquiries ({inquiries.length})</span>
+            <span>Contact Inquiries ({inquiries.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('wholesale')}
-            className={`px-4 py-2 rounded-xl font-semibold flex items-center space-x-1.5 transition-all ${
+            className={`flex-shrink-0 min-h-[40px] px-4 py-2 rounded-xl font-semibold flex items-center space-x-1.5 transition-all ${
               activeTab === 'wholesale'
                 ? 'bg-brown text-ivory-50 shadow-xs'
                 : 'text-charcoal/70 hover:text-charcoal'
             }`}
           >
             <Building2 className="w-3.5 h-3.5" />
-            <span>Bespoke &amp; Trade Requests ({enquiries.length})</span>
+            <span>Bespoke &amp; Trade ({enquiries.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('subscribers')}
-            className={`px-4 py-2 rounded-xl font-semibold flex items-center space-x-1.5 transition-all ${
+            className={`flex-shrink-0 min-h-[40px] px-4 py-2 rounded-xl font-semibold flex items-center space-x-1.5 transition-all ${
               activeTab === 'subscribers'
                 ? 'bg-brown text-ivory-50 shadow-xs'
                 : 'text-charcoal/70 hover:text-charcoal'
             }`}
           >
             <Users className="w-3.5 h-3.5" />
-            <span>Newsletter Circle ({subscribers.length})</span>
+            <span>Newsletter ({subscribers.length})</span>
           </button>
         </div>
       </div>
@@ -113,36 +113,36 @@ export default function AdminWholesalePage() {
       {activeTab === 'inquiries' && (
         <div className="space-y-5">
           {inquiries.length === 0 ? (
-            <div className="bg-ivory-50 rounded-3xl border border-parchment p-12 text-center text-xs text-charcoal/60">
-              No customer contact inquiries logged yet. Submissions from /contact appear here automatically.
+            <div className="bg-ivory-50 rounded-2xl sm:rounded-3xl border border-parchment p-8 sm:p-12 text-center text-xs text-charcoal/60">
+              No customer contact inquiries logged yet. Submissions from /connect appear here automatically.
             </div>
           ) : (
             inquiries.map((inq) => (
               <div
                 key={inq.id}
-                className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-4 text-xs"
+                className="bg-ivory-50 rounded-2xl sm:rounded-3xl border border-parchment p-4 sm:p-8 shadow-craft space-y-4 text-xs"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-parchment gap-3">
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[10px] uppercase tracking-wider text-terracotta font-bold">
                       {inq.subject}
                     </span>
                     <h3 className="font-serif text-xl font-medium text-charcoal">{inq.name}</h3>
-                    <div className="flex flex-wrap items-center gap-4 text-charcoal/70 mt-1">
-                      <a href={`mailto:${inq.email}`} className="hover:underline flex items-center space-x-1">
-                        <Mail className="w-3.5 h-3.5 text-terracotta" />
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-charcoal/70 mt-1">
+                      <a href={`mailto:${inq.email}`} className="hover:underline flex items-center space-x-1 break-all">
+                        <Mail className="w-3.5 h-3.5 text-terracotta flex-shrink-0" />
                         <span>{inq.email}</span>
                       </a>
                       {inq.phone && (
                         <a href={`tel:${inq.phone}`} className="hover:underline flex items-center space-x-1">
-                          <Phone className="w-3.5 h-3.5 text-terracotta" />
+                          <Phone className="w-3.5 h-3.5 text-terracotta flex-shrink-0" />
                           <span>{inq.phone}</span>
                         </a>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center space-x-2 flex-shrink-0">
                     <select
                       value={inq.status}
                       onChange={(e) => {
@@ -153,7 +153,7 @@ export default function AdminWholesalePage() {
                         );
                         refresh();
                       }}
-                      className={`px-3 py-1.5 rounded-xl border font-semibold ${
+                      className={`min-h-[40px] px-3 py-1.5 rounded-xl border font-semibold ${
                         inq.status === 'new'
                           ? 'bg-terracotta text-white border-terracotta'
                           : inq.status === 'replied'
@@ -172,7 +172,7 @@ export default function AdminWholesalePage() {
                           refresh();
                         }
                       }}
-                      className="p-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 bg-white"
+                      className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl border border-red-200 text-red-600 hover:bg-red-50 bg-white"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -183,7 +183,7 @@ export default function AdminWholesalePage() {
                   &ldquo;{inq.message}&rdquo;
                 </p>
 
-                <div className="flex space-x-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <input
                     type="text"
                     value={inquiryNotes[inq.id] || ''}
@@ -191,14 +191,14 @@ export default function AdminWholesalePage() {
                       setInquiryNotes({ ...inquiryNotes, [inq.id]: e.target.value })
                     }
                     placeholder="Add internal curator follow-up notes..."
-                    className="flex-1 px-3 py-2 rounded-xl bg-white border border-parchment"
+                    className="flex-1 min-w-0 min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment"
                   />
                   <button
                     onClick={() => {
                       store.updateContactInquiryStatus(inq.id, inq.status, inquiryNotes[inq.id]);
                       refresh();
                     }}
-                    className="px-4 py-2 rounded-xl bg-brown text-ivory-50 font-semibold flex items-center space-x-1"
+                    className="min-h-[42px] px-4 py-2 rounded-xl bg-brown text-ivory-50 font-semibold flex items-center justify-center space-x-1 flex-shrink-0"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>Save Note</span>
@@ -212,11 +212,11 @@ export default function AdminWholesalePage() {
 
       {/* TAB 2: WHOLESALE & CUSTOM BULK REQUESTS */}
       {activeTab === 'wholesale' && (
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
           {enquiries.map((enq) => (
             <div
               key={enq.id}
-              className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-5 text-xs"
+              className="bg-ivory-50 rounded-2xl sm:rounded-3xl border border-parchment p-4 sm:p-8 shadow-craft space-y-4 sm:space-y-5 text-xs"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-parchment gap-3">
                 <div>
@@ -238,7 +238,7 @@ export default function AdminWholesalePage() {
                       );
                       refresh();
                     }}
-                    className="text-xs px-3 py-1.5 rounded-xl border border-parchment bg-white font-semibold"
+                    className="min-h-[40px] text-xs px-3 py-1.5 rounded-xl border border-parchment bg-white font-semibold"
                   >
                     <option value="new">new inquiry</option>
                     <option value="contacted">contacted</option>
@@ -253,7 +253,7 @@ export default function AdminWholesalePage() {
                         refresh();
                       }
                     }}
-                    className="p-2 rounded-xl border border-red-200 text-red-600 bg-white hover:bg-red-50"
+                    className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl border border-red-200 text-red-600 bg-white hover:bg-red-50"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -266,7 +266,7 @@ export default function AdminWholesalePage() {
                     Contact
                   </span>
                   <p className="font-medium text-charcoal">{enq.contactPerson}</p>
-                  <p className="text-charcoal/70">{enq.email}</p>
+                  <p className="text-charcoal/70 break-all">{enq.email}</p>
                   <p className="text-charcoal/70">{enq.phone}</p>
                 </div>
                 <div>
@@ -296,20 +296,20 @@ export default function AdminWholesalePage() {
                 &ldquo;{enq.message}&rdquo;
               </p>
 
-              <div className="flex space-x-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
                   value={activeNotes[enq.id] || ''}
                   onChange={(e) => setActiveNotes({ ...activeNotes, [enq.id]: e.target.value })}
                   placeholder="Internal follow-up log..."
-                  className="flex-1 px-3 py-2 rounded-xl bg-white border border-parchment"
+                  className="flex-1 min-w-0 min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment"
                 />
                 <button
                   onClick={() => {
                     store.updateWholesaleStatus(enq.id, enq.status, activeNotes[enq.id]);
                     refresh();
                   }}
-                  className="px-4 py-2 bg-brown text-ivory-50 rounded-xl font-semibold flex items-center space-x-1"
+                  className="min-h-[42px] px-4 py-2 bg-brown text-ivory-50 rounded-xl font-semibold flex items-center justify-center space-x-1 flex-shrink-0"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>Save</span>
@@ -322,7 +322,7 @@ export default function AdminWholesalePage() {
 
       {/* TAB 3: NEWSLETTER SUBSCRIBERS */}
       {activeTab === 'subscribers' && (
-        <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-6 text-xs">
+        <div className="bg-ivory-50 rounded-2xl sm:rounded-3xl border border-parchment p-4 sm:p-8 shadow-craft space-y-5 sm:space-y-6 text-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-parchment pb-4">
             <div>
               <h2 className="font-serif text-xl font-medium text-charcoal">
@@ -334,7 +334,7 @@ export default function AdminWholesalePage() {
             </div>
             <button
               onClick={handleCopySubscribers}
-              className="px-4 py-2 rounded-xl bg-brown text-ivory-50 font-semibold flex items-center space-x-1.5"
+              className="w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-xl bg-brown text-ivory-50 font-semibold flex items-center justify-center space-x-1.5 flex-shrink-0"
             >
               {copiedNotice ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copiedNotice ? 'Copied All Emails!' : 'Copy All Emails'}</span>
@@ -349,7 +349,7 @@ export default function AdminWholesalePage() {
               setNewSubscriberEmail('');
               refresh();
             }}
-            className="flex space-x-2 max-w-md"
+            className="flex flex-col sm:flex-row gap-2 max-w-md"
           >
             <input
               type="email"
@@ -357,11 +357,11 @@ export default function AdminWholesalePage() {
               value={newSubscriberEmail}
               onChange={(e) => setNewSubscriberEmail(e.target.value)}
               placeholder="Add subscriber email manually..."
-              className="flex-1 px-3.5 py-2 rounded-xl bg-white border border-parchment"
+              className="flex-1 min-w-0 min-h-[42px] px-3.5 py-2 rounded-xl bg-white border border-parchment"
             />
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl bg-terracotta text-white font-semibold flex items-center space-x-1"
+              className="min-h-[42px] px-4 py-2 rounded-xl bg-terracotta text-white font-semibold flex items-center justify-center space-x-1 flex-shrink-0"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add</span>
@@ -372,15 +372,15 @@ export default function AdminWholesalePage() {
             {subscribers.map((email) => (
               <div
                 key={email}
-                className="p-3 rounded-2xl bg-white border border-parchment flex items-center justify-between"
+                className="p-3 rounded-2xl bg-white border border-parchment flex items-center justify-between gap-2"
               >
-                <span className="font-medium text-charcoal truncate pr-2">{email}</span>
+                <span className="font-medium text-charcoal truncate">{email}</span>
                 <button
                   onClick={() => {
                     store.removeSubscriber(email);
                     refresh();
                   }}
-                  className="text-red-500 hover:text-red-700 p-1"
+                  className="min-w-[36px] min-h-[36px] flex items-center justify-center text-red-500 hover:text-red-700 rounded-lg flex-shrink-0"
                   title="Remove subscriber"
                 >
                   <Trash2 className="w-3.5 h-3.5" />

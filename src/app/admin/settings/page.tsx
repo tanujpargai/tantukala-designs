@@ -86,23 +86,23 @@ export default function AdminSettingsPage() {
 
       <form
         onSubmit={handleSave}
-        className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-10 shadow-craft space-y-8 text-xs"
+        className="bg-ivory-50 rounded-2xl sm:rounded-3xl border border-parchment p-4 sm:p-10 shadow-craft space-y-7 sm:space-y-8 text-xs"
       >
         {/* 1. Top Announcement Bar */}
         <div className="space-y-3 pb-6 border-b border-parchment">
           <h3 className="font-serif text-base font-semibold text-charcoal flex items-center space-x-2">
-            <Sparkles className="w-4 h-4 text-terracotta" />
+            <Sparkles className="w-4 h-4 text-terracotta flex-shrink-0" />
             <span>Top Storefront Announcement Bar</span>
           </h3>
 
-          <label className="flex items-center space-x-2 cursor-pointer font-medium text-charcoal">
+          <label className="flex items-start space-x-2.5 py-1 cursor-pointer font-medium text-charcoal">
             <input
               type="checkbox"
               checked={settings.announcementActive}
               onChange={(e) =>
                 setSettings({ ...settings, announcementActive: e.target.checked })
               }
-              className="rounded text-terracotta focus:ring-terracotta"
+              className="w-4 h-4 mt-0.5 rounded text-terracotta focus:ring-terracotta flex-shrink-0"
             />
             <span>Show Top Announcement Bar Across All Pages</span>
           </label>
@@ -118,7 +118,7 @@ export default function AdminSettingsPage() {
                 onChange={(e) =>
                   setSettings({ ...settings, announcementText: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
               />
             </div>
             <div>
@@ -131,7 +131,7 @@ export default function AdminSettingsPage() {
                 onChange={(e) =>
                   setSettings({ ...settings, announcementLink: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment font-mono"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-parchment font-mono"
               />
             </div>
           </div>
@@ -150,7 +150,7 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.brandName}
                 onChange={(e) => setSettings({ ...settings, brandName: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
               />
             </div>
             <div>
@@ -159,7 +159,7 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.tagline}
                 onChange={(e) => setSettings({ ...settings, tagline: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
               />
             </div>
           </div>
@@ -171,7 +171,7 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.supportPhone}
                 onChange={(e) => setSettings({ ...settings, supportPhone: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
               />
             </div>
             <div>
@@ -180,7 +180,7 @@ export default function AdminSettingsPage() {
                 type="email"
                 value={settings.supportEmail}
                 onChange={(e) => setSettings({ ...settings, supportEmail: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
               />
             </div>
             <div>
@@ -189,7 +189,7 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.workingHours || ''}
                 onChange={(e) => setSettings({ ...settings, workingHours: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
               />
             </div>
           </div>
@@ -208,7 +208,7 @@ export default function AdminSettingsPage() {
         {/* 3. Shipping Calculation Rules */}
         <div className="space-y-4">
           <h3 className="font-serif text-base font-semibold text-charcoal flex items-center space-x-2">
-            <Settings className="w-4 h-4 text-terracotta" />
+            <Settings className="w-4 h-4 text-terracotta flex-shrink-0" />
             <span>Shipping &amp; Commercial Calculation Rules</span>
           </h3>
 
@@ -223,7 +223,7 @@ export default function AdminSettingsPage() {
                 onChange={(e) =>
                   setSettings({ ...settings, freeShippingThreshold: Number(e.target.value) })
                 }
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
               />
             </div>
 
@@ -237,7 +237,7 @@ export default function AdminSettingsPage() {
                 onChange={(e) =>
                   setSettings({ ...settings, standardShippingRate: Number(e.target.value) })
                 }
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
               />
             </div>
 
@@ -251,16 +251,16 @@ export default function AdminSettingsPage() {
                 onChange={(e) =>
                   setSettings({ ...settings, expressShippingRate: Number(e.target.value) })
                 }
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-parchment"
               />
             </div>
           </div>
         </div>
 
-        <div className="pt-2 flex items-center space-x-3">
+        <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-3">
           <button
             type="submit"
-            className="px-6 py-3 rounded-xl bg-terracotta text-white font-semibold uppercase tracking-wider text-xs hover:bg-terracotta-dark transition-colors flex items-center space-x-2 shadow-sm"
+            className="w-full sm:w-auto min-h-[46px] px-6 py-3 rounded-xl bg-terracotta text-white font-semibold uppercase tracking-wider text-xs hover:bg-terracotta-dark transition-colors flex items-center justify-center space-x-2 shadow-sm"
           >
             <Save className="w-4 h-4" />
             <span>Save All Global Settings</span>
@@ -275,7 +275,7 @@ export default function AdminSettingsPage() {
       </form>
 
       {/* Full Site JSON Backup, Restore & Reset */}
-      <div className="bg-ivory-50 rounded-3xl border border-parchment p-6 sm:p-8 shadow-craft space-y-4 text-xs">
+      <div className="bg-ivory-50 rounded-2xl sm:rounded-3xl border border-parchment p-4 sm:p-8 shadow-craft space-y-4 text-xs">
         <div>
           <h3 className="font-serif text-lg font-medium text-charcoal">
             Full Site Data Snapshot &amp; Backup Manager
@@ -285,17 +285,17 @@ export default function AdminSettingsPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 pt-2">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
           <button
             type="button"
             onClick={handleExportBackup}
-            className="px-5 py-2.5 rounded-xl bg-brown text-ivory-50 font-semibold flex items-center space-x-2 hover:bg-terracotta transition-colors"
+            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-brown text-ivory-50 font-semibold flex items-center justify-center space-x-2 hover:bg-terracotta transition-colors"
           >
             <Download className="w-4 h-4" />
             <span>Export Full Site JSON Backup</span>
           </button>
 
-          <label className="px-5 py-2.5 rounded-xl border border-parchment bg-white text-charcoal font-semibold flex items-center space-x-2 cursor-pointer hover:bg-parchment/50 transition-colors">
+          <label className="min-h-[44px] px-5 py-2.5 rounded-xl border border-parchment bg-white text-charcoal font-semibold flex items-center justify-center space-x-2 cursor-pointer hover:bg-parchment/50 transition-colors">
             <Upload className="w-4 h-4 text-terracotta" />
             <span>Import JSON Snapshot</span>
             <input
@@ -309,7 +309,7 @@ export default function AdminSettingsPage() {
           <button
             type="button"
             onClick={handleFactoryReset}
-            className="px-5 py-2.5 rounded-xl border border-red-200 bg-white text-red-600 font-semibold flex items-center space-x-2 hover:bg-red-50 transition-colors ml-auto"
+            className="min-h-[44px] px-5 py-2.5 rounded-xl border border-red-200 bg-white text-red-600 font-semibold flex items-center justify-center space-x-2 hover:bg-red-50 transition-colors sm:ml-auto"
           >
             <RotateCcw className="w-4 h-4" />
             <span>Reset to Studio Defaults</span>
@@ -318,7 +318,7 @@ export default function AdminSettingsPage() {
 
         {backupMessage && (
           <div className="p-3 rounded-xl bg-forest/15 text-forest font-semibold flex items-center space-x-2">
-            <Check className="w-4 h-4" />
+            <Check className="w-4 h-4 flex-shrink-0" />
             <span>{backupMessage}</span>
           </div>
         )}

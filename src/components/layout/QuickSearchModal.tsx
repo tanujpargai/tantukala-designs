@@ -19,7 +19,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({ isOpen, onCl
 
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
+      setTimeout(() => inputRef.current?.focus(), 60);
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -47,7 +47,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({ isOpen, onCl
       return;
     }
     const q = query.toLowerCase();
-    const all = store.getProducts();
+    const all = store.getProducts().filter((p) => p.isPublished);
     const filtered = all.filter(
       (p) =>
         p.name.toLowerCase().includes(q) ||
@@ -61,31 +61,35 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({ isOpen, onCl
 
   if (!isOpen) return null;
 
-  const popularKeywords = ['Madhubani', 'Tussar Silk', 'Sujni', 'Rabari', 'Bela Block', 'Chanderi'];
+  const popularKeywords = ['Madhubani', 'Tussar Silk', 'Stole', 'Saree', 'Bamboo', 'Matsya'];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-charcoal/80 backdrop-blur-md transition-opacity">
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center pt-3 sm:pt-20 px-3 sm:px-4 bg-charcoal/80 backdrop-blur-md transition-opacity"
+      onClick={onClose}
+    >
       <div
-        className="w-full max-w-2xl bg-ivory-50 rounded-2xl shadow-2xl border border-parchment overflow-hidden flex flex-col max-h-[80vh] animate-in fade-in zoom-in-95 duration-200"
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-2xl bg-ivory-50 rounded-2xl shadow-2xl border border-parchment overflow-hidden flex flex-col max-h-[86dvh]"
         role="dialog"
         aria-modal="true"
         aria-label="Search Catalog"
       >
         {/* Header / Input */}
-        <div className="p-4 sm:p-6 border-b border-parchment flex items-center space-x-3 bg-white/70">
-          <Search className="w-5 h-5 text-indigo flex-shrink-0" />
+        <div className="px-4 py-3 sm:p-5 border-b border-parchment flex items-center space-x-2.5 bg-white/80">
+          <Search className="w-5 h-5 text-terracotta flex-shrink-0" />
           <input
             ref={inputRef}
-            type="text"
+            type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by craft, silk, artwork, or village provenance..."
-            className="w-full bg-transparent border-none text-charcoal placeholder-charcoal/40 text-base sm:text-lg focus:outline-none focus:ring-0"
+            placeholder="Search silk, craft, motif, or village..."
+            className="w-full min-w-0 bg-transparent border-none text-charcoal placeholder-charcoal/40 text-base sm:text-lg focus:outline-none focus:ring-0"
           />
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="p-1 text-charcoal/40 hover:text-charcoal transition-colors"
+              className="min-w-[36px] min-h-[36px] flex items-center justify-center text-charcoal/50 hover:text-charcoal transition-colors"
               aria-label="Clear search input"
             >
               <X className="w-4 h-4" />
@@ -93,27 +97,28 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({ isOpen, onCl
           )}
           <button
             onClick={onClose}
-            className="text-xs tracking-wider uppercase px-2.5 py-1 rounded bg-parchment/60 text-charcoal/70 hover:bg-parchment hover:text-charcoal transition-colors"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-parchment/60 text-charcoal/80 hover:bg-parchment transition-colors flex-shrink-0"
+            aria-label="Close search"
           >
-            Esc
+            <X className="w-4 h-4 sm:hidden" />
+            <span className="hidden sm:inline text-xs tracking-wider uppercase px-1.5">Esc</span>
           </button>
         </div>
 
         {/* Content Body */}
         <div className="p-4 sm:p-6 overflow-y-auto divide-y divide-parchment/40">
-          {/* Quick suggestions if no query */}
           {!query.trim() && (
-            <div className="py-2">
-              <div className="flex items-center space-x-1.5 text-xs uppercase tracking-widest text-charcoal/60 font-semibold mb-3">
+            <div className="py-1">
+              <div className="flex items-center space-x-1.5 text-[11px] uppercase tracking-widest text-charcoal/60 font-semibold mb-3">
                 <Sparkles className="w-3.5 h-3.5 text-terracotta" />
-                <span>Popular Handloom Inquiries</span>
+                <span>Popular Atelier Searches</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {popularKeywords.map((kw) => (
                   <button
                     key={kw}
                     onClick={() => setQuery(kw)}
-                    className="text-xs px-3 py-1.5 rounded-full bg-parchment/50 hover:bg-terracotta hover:text-white text-charcoal transition-all border border-parchment"
+                    className="min-h-[38px] text-xs px-3.5 py-1.5 rounded-full bg-parchment/50 hover:bg-terracotta hover:text-white text-charcoal transition-all border border-parchment"
                   >
                     {kw}
                   </button>
@@ -122,10 +127,9 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({ isOpen, onCl
             </div>
           )}
 
-          {/* Results list */}
           {query.trim() && results.length > 0 && (
-            <div className="space-y-3 pt-2">
-              <p className="text-xs uppercase tracking-wider text-charcoal/50 mb-2">
+            <div className="space-y-2.5 pt-1">
+              <p className="text-[11px] uppercase tracking-wider text-charcoal/50 mb-2">
                 Found {results.length} handcrafted {results.length === 1 ? 'creation' : 'creations'}
               </p>
               {results.map((product) => (
@@ -133,54 +137,54 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({ isOpen, onCl
                   key={product.id}
                   href={`/product/${product.slug}`}
                   onClick={onClose}
-                  className="flex items-center space-x-4 p-2.5 rounded-xl hover:bg-parchment/40 transition-colors group"
+                  className="flex items-center space-x-3.5 p-2 rounded-xl hover:bg-parchment/40 active:bg-parchment/60 transition-colors group"
                 >
-                  <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-parchment/60 flex-shrink-0 border border-parchment">
+                  <div className="relative w-14 h-16 rounded-lg overflow-hidden bg-parchment/60 flex-shrink-0 border border-parchment">
                     <Image
                       src={product.images[0] || '/media/p/bird-stole-1.jpg'}
                       alt={product.name}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      sizes="56px"
+                      className="object-cover"
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-[11px] uppercase tracking-wider text-terracotta font-medium">
-                      {product.craftType} • {product.regionProvenance}
+                    <span className="text-[10px] uppercase tracking-wider text-terracotta font-medium block truncate">
+                      {product.craftType} &middot; {product.regionProvenance}
                     </span>
-                    <h4 className="text-sm font-serif font-medium text-charcoal truncate group-hover:text-terracotta transition-colors">
+                    <h4 className="text-sm font-serif font-medium text-charcoal line-clamp-2 group-hover:text-terracotta transition-colors">
                       {product.name}
                     </h4>
-                    <p className="text-xs text-charcoal/60 mt-0.5">
+                    <p className="text-xs font-medium text-charcoal/70 mt-0.5">
                       ₹{(product.salePrice ?? product.price).toLocaleString('en-IN')}
                     </p>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-charcoal/30 group-hover:text-terracotta group-hover:translate-x-1 transition-all" />
+                  <ArrowRight className="w-4 h-4 text-charcoal/35 flex-shrink-0" />
                 </Link>
               ))}
             </div>
           )}
 
-          {/* No results */}
           {query.trim() && results.length === 0 && (
             <div className="py-8 text-center">
-              <p className="text-sm text-charcoal/70">
-                No artisanal creations found matching &ldquo;{query}&rdquo;
+              <p className="text-sm text-charcoal/75">
+                No creations found matching &ldquo;{query}&rdquo;
               </p>
-              <p className="text-xs text-charcoal/50 mt-1">
-                Try searching for &quot;Madhubani&quot;, &quot;Sujni&quot;, &quot;Silk&quot; or &quot;Kutch&quot;
+              <p className="text-xs text-charcoal/55 mt-1">
+                Try searching for &quot;Madhubani&quot;, &quot;Tussar&quot;, &quot;Saree&quot;, or &quot;Bamboo&quot;.
               </p>
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="p-3 bg-parchment/30 border-t border-parchment text-center">
+        <div className="p-3.5 bg-parchment/30 border-t border-parchment text-center">
           <Link
             href="/shop"
             onClick={onClose}
-            className="text-xs tracking-wider uppercase text-terracotta font-medium hover:underline inline-flex items-center space-x-1"
+            className="text-xs tracking-wider uppercase text-terracotta font-medium hover:underline inline-flex items-center space-x-1 py-1"
           >
-            <span>Browse Full Handcrafted Catalogue</span>
+            <span>Browse Full Collection</span>
             <ArrowRight className="w-3 h-3" />
           </Link>
         </div>

@@ -267,7 +267,7 @@ export default function AdminProductsPage() {
 
         <button
           onClick={handleOpenCreate}
-          className="px-5 py-2.5 rounded-xl bg-terracotta text-white font-semibold text-xs uppercase tracking-wider hover:bg-terracotta-dark transition-colors flex items-center space-x-1.5 shadow-sm"
+          className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-terracotta text-white font-semibold text-xs uppercase tracking-wider hover:bg-terracotta-dark transition-colors flex items-center justify-center space-x-1.5 shadow-sm"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Product</span>
@@ -275,7 +275,7 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-ivory-50 rounded-2xl border border-parchment p-4 shadow-sm flex flex-col sm:flex-row gap-4 items-center justify-between">
+      <div className="bg-ivory-50 rounded-2xl border border-parchment p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row gap-3 sm:gap-4 items-center justify-between">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 text-charcoal/40 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -283,7 +283,7 @@ export default function AdminProductsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by title, SKU, or craft..."
-            className="w-full text-xs pl-9 pr-4 py-2 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+            className="w-full min-h-[44px] text-xs pl-9 pr-4 py-2 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
           />
         </div>
 
@@ -291,7 +291,7 @@ export default function AdminProductsPage() {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="text-xs px-3 py-2 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta w-full sm:w-auto"
+            className="min-h-[44px] text-xs px-3 py-2 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta w-full sm:w-auto"
           >
             <option value="all">All Categories ({products.length})</option>
             {categories.map((cat) => (
@@ -304,9 +304,14 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Products Table */}
-      <div className="bg-ivory-50 rounded-3xl border border-parchment shadow-craft overflow-hidden p-6 sm:p-8">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-charcoal">
+      <div className="bg-ivory-50 rounded-2xl sm:rounded-3xl border border-parchment shadow-craft overflow-hidden p-4 sm:p-8">
+        <div
+          role="region"
+          tabIndex={0}
+          aria-label="Products inventory table"
+          className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0"
+        >
+          <table className="w-full min-w-[760px] text-left text-xs text-charcoal">
             <thead className="bg-parchment/40 text-charcoal/60 uppercase tracking-wider text-[10px]">
               <tr>
                 <th className="p-3">Piece &amp; Media</th>
@@ -350,7 +355,7 @@ export default function AdminProductsPage() {
                     <span className="font-mono text-[11px] font-bold text-charcoal block">{prod.sku}</span>
                     <span className="text-[10px] text-charcoal/55">{prod.categoryName}</span>
                   </td>
-                  <td className="p-3">
+                  <td className="p-3 whitespace-nowrap">
                     <span className="font-serif font-bold text-charcoal">
                       ₹{(prod.salePrice ?? prod.price).toLocaleString('en-IN')}
                     </span>
@@ -365,12 +370,12 @@ export default function AdminProductsPage() {
                       <button
                         type="button"
                         onClick={() => handleQuickStockChange(prod, -1)}
-                        className="w-6 h-6 rounded-lg border border-parchment bg-white hover:bg-parchment/50 flex items-center justify-center font-bold"
+                        className="w-8 h-8 rounded-lg border border-parchment bg-white hover:bg-parchment/50 flex items-center justify-center font-bold"
                       >
                         -
                       </button>
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
                           prod.stock <= 4 ? 'bg-red-100 text-red-700' : 'bg-forest/15 text-forest'
                         }`}
                       >
@@ -379,7 +384,7 @@ export default function AdminProductsPage() {
                       <button
                         type="button"
                         onClick={() => handleQuickStockChange(prod, 1)}
-                        className="w-6 h-6 rounded-lg border border-parchment bg-white hover:bg-parchment/50 flex items-center justify-center font-bold"
+                        className="w-8 h-8 rounded-lg border border-parchment bg-white hover:bg-parchment/50 flex items-center justify-center font-bold"
                       >
                         +
                       </button>
@@ -390,7 +395,7 @@ export default function AdminProductsPage() {
                       <button
                         type="button"
                         onClick={() => handleQuickToggle(prod, 'isPublished')}
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-semibold transition-colors ${
+                        className={`px-2.5 py-1 rounded-full text-[10px] font-semibold transition-colors ${
                           prod.isPublished
                             ? 'bg-forest/15 text-forest'
                             : 'bg-charcoal/10 text-charcoal/50'
@@ -401,7 +406,7 @@ export default function AdminProductsPage() {
                       <button
                         type="button"
                         onClick={() => handleQuickToggle(prod, 'isFeatured')}
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-semibold transition-colors ${
+                        className={`px-2.5 py-1 rounded-full text-[10px] font-semibold transition-colors ${
                           prod.isFeatured
                             ? 'bg-terracotta/15 text-terracotta'
                             : 'bg-charcoal/10 text-charcoal/50'
@@ -412,7 +417,7 @@ export default function AdminProductsPage() {
                       <button
                         type="button"
                         onClick={() => handleQuickToggle(prod, 'isBestseller')}
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-semibold transition-colors ${
+                        className={`px-2.5 py-1 rounded-full text-[10px] font-semibold transition-colors ${
                           prod.isBestseller
                             ? 'bg-turmeric/25 text-brown'
                             : 'bg-charcoal/10 text-charcoal/50'
@@ -423,25 +428,25 @@ export default function AdminProductsPage() {
                     </div>
                   </td>
                   <td className="p-3 text-right">
-                    <div className="flex items-center justify-end space-x-2">
+                    <div className="flex items-center justify-end space-x-1.5">
                       <Link
                         href={`/product/${prod.slug}`}
                         target="_blank"
-                        className="p-1.5 rounded-lg border border-parchment bg-white hover:bg-parchment/60 text-charcoal/70"
+                        className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg border border-parchment bg-white hover:bg-parchment/60 text-charcoal/70"
                         title="View Live Store Page"
                       >
                         <Eye className="w-3.5 h-3.5" />
                       </Link>
                       <button
                         onClick={() => handleOpenEdit(prod)}
-                        className="p-1.5 rounded-lg border border-parchment bg-white hover:bg-parchment/60 text-charcoal/70"
+                        className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg border border-parchment bg-white hover:bg-parchment/60 text-charcoal/70"
                         title="Edit Product"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={() => handleDelete(prod.id)}
-                        className="p-1.5 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600"
+                        className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600"
                         title="Delete Product"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -457,20 +462,25 @@ export default function AdminProductsPage() {
 
       {/* Modal Form for Add/Edit Product */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/70 backdrop-blur-sm overflow-y-auto">
-          <div className="bg-ivory-50 rounded-3xl border border-parchment shadow-2xl w-full max-w-4xl max-h-[92vh] overflow-y-auto p-6 sm:p-10 space-y-6">
-            <div className="flex items-center justify-between border-b border-parchment pb-4">
-              <div>
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsModalOpen(false);
+          }}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-charcoal/70 backdrop-blur-sm overflow-y-auto"
+        >
+          <div className="bg-ivory-50 rounded-t-3xl sm:rounded-3xl border border-parchment shadow-2xl w-full max-w-4xl max-h-[92dvh] overflow-y-auto p-4 sm:p-10 pb-safe space-y-5 sm:space-y-6">
+            <div className="flex items-center justify-between gap-3 border-b border-parchment pb-4">
+              <div className="min-w-0">
                 <span className="text-xs uppercase tracking-widest text-terracotta font-bold">
                   {editingProduct ? 'Update Product Dossier' : 'New Product Entry'}
                 </span>
-                <h3 className="font-serif text-2xl text-charcoal font-medium">
+                <h3 className="font-serif text-xl sm:text-2xl text-charcoal font-medium truncate">
                   {editingProduct ? editingProduct.name : 'Add Handcrafted Piece'}
                 </h3>
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-2 text-charcoal/60 hover:text-charcoal"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-charcoal/60 hover:text-charcoal hover:bg-parchment/50 flex-shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -577,8 +587,8 @@ export default function AdminProductsPage() {
               </div>
 
               {/* Multi-Photo Gallery & Hover Video Picker */}
-              <div className="p-5 rounded-2xl bg-white border border-parchment space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-parchment space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <div>
                     <h4 className="font-serif text-base font-medium text-charcoal">
                       Product Photo Gallery &amp; Hover Video Reel
@@ -594,10 +604,10 @@ export default function AdminProductsPage() {
                       setPickerTarget('add-image');
                       setPickerOpen(true);
                     }}
-                    className="px-3.5 py-2 rounded-xl bg-brown text-ivory-50 font-semibold flex items-center space-x-1.5 hover:bg-terracotta transition-colors"
+                    className="w-full sm:w-auto min-h-[42px] px-3.5 py-2 rounded-xl bg-brown text-ivory-50 font-semibold flex items-center justify-center space-x-1.5 hover:bg-terracotta transition-colors flex-shrink-0"
                   >
                     <ImageIcon className="w-3.5 h-3.5" />
-                    <span>+ Add Photo from Library / Upload</span>
+                    <span>+ Add Photo</span>
                   </button>
                 </div>
 
@@ -614,7 +624,7 @@ export default function AdminProductsPage() {
                           Cover
                         </span>
                       )}
-                      <div className="absolute inset-x-1.5 bottom-1.5 flex items-center justify-between gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="absolute inset-x-1.5 bottom-1.5 flex items-center justify-between gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                         <button
                           type="button"
                           onClick={() => {
@@ -622,7 +632,7 @@ export default function AdminProductsPage() {
                             setPickerTarget(idx);
                             setPickerOpen(true);
                           }}
-                          className="px-2 py-1 rounded bg-white/90 text-charcoal text-[10px] font-semibold shadow"
+                          className="min-h-[30px] px-2.5 py-1 rounded bg-white/95 text-charcoal text-[10px] font-semibold shadow"
                         >
                           Replace
                         </button>
@@ -635,7 +645,7 @@ export default function AdminProductsPage() {
                                 images: prev.images.filter((_, i) => i !== idx),
                               }))
                             }
-                            className="p-1 rounded bg-red-600 text-white shadow"
+                            className="min-w-[30px] min-h-[30px] flex items-center justify-center rounded bg-red-600 text-white shadow"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -646,19 +656,19 @@ export default function AdminProductsPage() {
                 </div>
 
                 {/* Hover Video Reel Row */}
-                <div className="pt-3 border-t border-parchment flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex-1">
-                    <label className="block font-semibold text-charcoal mb-1">
-                      Hover Video Reel (Plays on Mouse Hover)
-                    </label>
-                    <div className="flex space-x-2">
-                      <input
-                        type="text"
-                        value={formData.videoUrl}
-                        onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
-                        placeholder="/media/v/bird-stole.mp4 (or leave empty for photo-only)"
-                        className="flex-1 px-3 py-2 rounded-xl bg-ivory-50 border border-parchment font-mono text-[11px]"
-                      />
+                <div className="pt-3 border-t border-parchment">
+                  <label className="block font-semibold text-charcoal mb-1.5">
+                    Hover Video Reel (Plays on Mouse Hover)
+                  </label>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      type="text"
+                      value={formData.videoUrl}
+                      onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
+                      placeholder="/media/v/bird-stole.mp4 (or leave empty)"
+                      className="flex-1 min-w-0 min-h-[42px] px-3 py-2 rounded-xl bg-ivory-50 border border-parchment font-mono text-[11px]"
+                    />
+                    <div className="flex gap-2 flex-shrink-0">
                       <button
                         type="button"
                         onClick={() => {
@@ -666,16 +676,16 @@ export default function AdminProductsPage() {
                           setPickerTarget('video');
                           setPickerOpen(true);
                         }}
-                        className="px-3.5 py-2 rounded-xl bg-terracotta text-white font-semibold flex items-center space-x-1.5 hover:bg-terracotta-dark"
+                        className="flex-1 sm:flex-none min-h-[42px] px-3.5 py-2 rounded-xl bg-terracotta text-white font-semibold flex items-center justify-center space-x-1.5 hover:bg-terracotta-dark"
                       >
                         <Film className="w-3.5 h-3.5" />
-                        <span>Pick Studio Video</span>
+                        <span>Pick Video</span>
                       </button>
                       {formData.videoUrl && (
                         <button
                           type="button"
                           onClick={() => setFormData({ ...formData, videoUrl: '' })}
-                          className="px-3 py-2 rounded-xl border border-parchment text-charcoal/60 hover:text-red-600"
+                          className="min-h-[42px] px-3 py-2 rounded-xl border border-parchment text-charcoal/60 hover:text-red-600"
                         >
                           Clear
                         </button>
@@ -693,7 +703,7 @@ export default function AdminProductsPage() {
                     type="text"
                     value={formData.craftType}
                     onChange={(e) => setFormData({ ...formData, craftType: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                    className="w-full min-h-[42px] px-3 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                   />
                 </div>
                 <div>
@@ -702,7 +712,7 @@ export default function AdminProductsPage() {
                     type="text"
                     value={formData.regionProvenance}
                     onChange={(e) => setFormData({ ...formData, regionProvenance: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                    className="w-full min-h-[42px] px-3 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                   />
                 </div>
                 <div>
@@ -711,7 +721,7 @@ export default function AdminProductsPage() {
                     type="text"
                     value={formData.dimensions}
                     onChange={(e) => setFormData({ ...formData, dimensions: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                    className="w-full min-h-[42px] px-3 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                   />
                 </div>
               </div>
@@ -723,7 +733,7 @@ export default function AdminProductsPage() {
                     type="text"
                     value={formData.material}
                     onChange={(e) => setFormData({ ...formData, material: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                    className="w-full min-h-[42px] px-3 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                   />
                 </div>
                 <div>
@@ -732,7 +742,7 @@ export default function AdminProductsPage() {
                     type="text"
                     value={formData.careInstructions}
                     onChange={(e) => setFormData({ ...formData, careInstructions: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                    className="w-full min-h-[42px] px-3 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                   />
                 </div>
               </div>
@@ -743,7 +753,7 @@ export default function AdminProductsPage() {
                   type="text"
                   value={formData.shortDescription}
                   onChange={(e) => setFormData({ ...formData, shortDescription: e.target.value })}
-                  className="w-full px-3 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
+                  className="w-full min-h-[42px] px-3 py-2.5 rounded-xl bg-white border border-parchment focus:outline-none focus:border-terracotta"
                 />
               </div>
 
@@ -769,8 +779,8 @@ export default function AdminProductsPage() {
               </div>
 
               {/* Variants Manager */}
-              <div className="p-5 rounded-2xl bg-white border border-parchment space-y-3">
-                <div className="flex items-center justify-between">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-parchment space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center space-x-2">
                     <Layers className="w-4 h-4 text-terracotta" />
                     <h4 className="font-serif text-base font-medium text-charcoal">
@@ -780,7 +790,7 @@ export default function AdminProductsPage() {
                   <button
                     type="button"
                     onClick={handleAddVariant}
-                    className="px-3 py-1.5 rounded-xl border border-parchment bg-ivory-50 hover:bg-brown hover:text-ivory-50 font-semibold transition-colors"
+                    className="min-h-[38px] px-3.5 py-1.5 rounded-xl border border-parchment bg-ivory-50 hover:bg-brown hover:text-ivory-50 font-semibold transition-colors"
                   >
                     + Add Variant
                   </button>
@@ -791,7 +801,7 @@ export default function AdminProductsPage() {
                     {formData.variants.map((v, idx) => (
                       <div
                         key={v.id || idx}
-                        className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-ivory-50 border border-parchment"
+                        className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center p-3 rounded-xl bg-ivory-50 border border-parchment"
                       >
                         <div className="sm:col-span-4">
                           <label className="text-[10px] text-charcoal/55 block">Edition Name</label>
@@ -799,7 +809,7 @@ export default function AdminProductsPage() {
                             type="text"
                             value={v.name}
                             onChange={(e) => handleUpdateVariant(idx, { name: e.target.value })}
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-parchment"
+                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-white border border-parchment"
                           />
                         </div>
                         <div className="sm:col-span-2">
@@ -808,24 +818,24 @@ export default function AdminProductsPage() {
                             type="text"
                             value={v.sku}
                             onChange={(e) => handleUpdateVariant(idx, { sku: e.target.value })}
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-parchment font-mono text-[10px]"
+                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-white border border-parchment font-mono text-[10px]"
                           />
                         </div>
                         <div className="sm:col-span-2">
                           <label className="text-[10px] text-charcoal/55 block">Swatch Hex</label>
-                          <div className="flex items-center space-x-1">
+                          <div className="flex items-center space-x-1.5">
                             <input
                               type="color"
                               value={v.colorHex || '#B96548'}
                               onChange={(e) => handleUpdateVariant(idx, { colorHex: e.target.value })}
-                              className="w-7 h-7 rounded cursor-pointer border-0"
+                              className="w-8 h-8 rounded cursor-pointer border-0 flex-shrink-0"
                             />
                             <input
                               type="text"
                               value={v.colorName || ''}
                               onChange={(e) => handleUpdateVariant(idx, { colorName: e.target.value })}
                               placeholder="Color"
-                              className="w-full px-2 py-1.5 rounded-lg bg-white border border-parchment text-[10px]"
+                              className="w-full min-w-0 min-h-[38px] px-2 py-1.5 rounded-lg bg-white border border-parchment text-[10px]"
                             />
                           </div>
                         </div>
@@ -840,7 +850,7 @@ export default function AdminProductsPage() {
                               })
                             }
                             placeholder="Default"
-                            className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-parchment"
+                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-white border border-parchment"
                           />
                         </div>
                         <div className="sm:col-span-1">
@@ -849,14 +859,14 @@ export default function AdminProductsPage() {
                             type="number"
                             value={v.stock}
                             onChange={(e) => handleUpdateVariant(idx, { stock: Number(e.target.value) })}
-                            className="w-full px-2 py-1.5 rounded-lg bg-white border border-parchment"
+                            className="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-white border border-parchment"
                           />
                         </div>
-                        <div className="sm:col-span-1 text-right pt-3">
+                        <div className="sm:col-span-1 text-right sm:pt-3">
                           <button
                             type="button"
                             onClick={() => handleRemoveVariant(idx)}
-                            className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg"
+                            className="min-w-[38px] min-h-[38px] inline-flex items-center justify-center text-red-600 hover:bg-red-50 rounded-lg border border-red-200 sm:border-transparent"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -868,47 +878,47 @@ export default function AdminProductsPage() {
               </div>
 
               {/* Checkboxes */}
-              <div className="flex flex-wrap items-center gap-6 pt-2">
-                <label className="flex items-center space-x-2 cursor-pointer font-medium">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-2">
+                <label className="flex items-center space-x-2 py-1 cursor-pointer font-medium">
                   <input
                     type="checkbox"
                     checked={formData.isPublished}
                     onChange={(e) => setFormData({ ...formData, isPublished: e.target.checked })}
-                    className="rounded text-terracotta focus:ring-terracotta"
+                    className="w-4 h-4 rounded text-terracotta focus:ring-terracotta"
                   />
                   <span>Published on Storefront</span>
                 </label>
-                <label className="flex items-center space-x-2 cursor-pointer font-medium">
+                <label className="flex items-center space-x-2 py-1 cursor-pointer font-medium">
                   <input
                     type="checkbox"
                     checked={formData.isFeatured}
                     onChange={(e) => setFormData({ ...formData, isFeatured: e.target.checked })}
-                    className="rounded text-terracotta focus:ring-terracotta"
+                    className="w-4 h-4 rounded text-terracotta focus:ring-terracotta"
                   />
                   <span>Featured Piece</span>
                 </label>
-                <label className="flex items-center space-x-2 cursor-pointer font-medium">
+                <label className="flex items-center space-x-2 py-1 cursor-pointer font-medium">
                   <input
                     type="checkbox"
                     checked={formData.isBestseller}
                     onChange={(e) => setFormData({ ...formData, isBestseller: e.target.checked })}
-                    className="rounded text-terracotta focus:ring-terracotta"
+                    className="w-4 h-4 rounded text-terracotta focus:ring-terracotta"
                   />
                   <span>Homepage Bestseller</span>
                 </label>
               </div>
 
-              <div className="pt-4 border-t border-parchment flex justify-end space-x-3">
+              <div className="pt-4 border-t border-parchment flex flex-col-reverse sm:flex-row justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl border border-parchment bg-white hover:bg-parchment/60 font-semibold"
+                  className="min-h-[44px] px-5 py-2.5 rounded-xl border border-parchment bg-white hover:bg-parchment/60 font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-terracotta text-white font-semibold hover:bg-terracotta-dark shadow-sm"
+                  className="min-h-[44px] px-6 py-2.5 rounded-xl bg-terracotta text-white font-semibold hover:bg-terracotta-dark shadow-sm"
                 >
                   {editingProduct ? 'Save Product Changes' : 'Create Product'}
                 </button>

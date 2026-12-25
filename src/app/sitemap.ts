@@ -1,47 +1,50 @@
-import { MetadataRoute } from 'next';
-import { initialProducts, initialCollections, initialJournalPosts } from '@/lib/data/initialData';
+import type { MetadataRoute } from 'next';
+import {
+  initialProducts,
+  initialJournalPosts,
+} from '@/lib/data/initialData';
+import { SITE_URL } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://tantukaladesigns.com';
+  const now = new Date();
 
-  const staticPages = [
-    '',
-    '/shop',
-    '/collections',
-    '/patterns',
-    '/craft',
-    '/artisans',
-    '/story',
-    '/journal',
-    '/wholesale',
-    '/contact',
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: route === '' ? 1 : 0.8,
+  const staticRoutes: Array<{
+    path: string;
+    changeFrequency: 'daily' | 'weekly' | 'monthly';
+    priority: number;
+  }> = [
+    { path: '', changeFrequency: 'daily', priority: 1.0 },
+    { path: '/shop', changeFrequency: 'daily', priority: 0.95 },
+    { path: '/journal', changeFrequency: 'weekly', priority: 0.85 },
+    { path: '/story', changeFrequency: 'monthly', priority: 0.85 },
+    { path: '/bespoke', changeFrequency: 'weekly', priority: 0.85 },
+    { path: '/connect', changeFrequency: 'monthly', priority: 0.8 },
+  ];
+
+  const staticPages: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
+    url: `${SITE_URL}${route.path}`,
+    lastModified: now,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
 
-  const productPages = initialProducts.map((p) => ({
-    url: `${baseUrl}/product/${p.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'daily' as const,
-    priority: 0.9,
-  }));
+  const productPages: MetadataRoute.Sitemap = initialProducts
+    .filter((p) => p.isPublished)
+    .map((p) => ({
+      url: `${SITE_URL}/product/${p.slug}`,
+      lastModified: p.createdAt ? new Date(p.createdAt) : now,
+      changeFrequency: 'weekly',
+      priority: p.isFeatured ? 0.95 : 0.9,
+    }));
 
-  const collectionPages = initialCollections.map((c) => ({
-    url: `${baseUrl}/collections/${c.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.8,
-  }));
+  const journalPages: MetadataRoute.Sitemap = initialJournalPosts
+    .filter((j) => j.isPublished)
+    .map((j) => ({
+      url: `${SITE_URL}/journal/${j.slug}`,
+      lastModified: j.publishedAt ? new Date(j.publishedAt) : now,
+      changeFrequency: 'monthly',
+      priority: 0.75,
+    }));
 
-  const journalPages = initialJournalPosts.map((j) => ({
-    url: `${baseUrl}/journal/${j.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }));
-
-  return [...staticPages, ...productPages, ...collectionPages, ...journalPages];
+  return [...staticPages, ...productPages, ...journalPages];
 }

@@ -208,11 +208,11 @@ export default function AdminOrdersPage() {
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex bg-ivory-50 p-1 rounded-2xl border border-parchment text-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 w-full sm:w-auto">
+          <div className="flex overflow-x-auto scrollbar-none bg-ivory-50 p-1 rounded-2xl border border-parchment text-xs whitespace-nowrap w-full sm:w-auto">
             <button
               onClick={() => setActiveTab('orders')}
-              className={`px-4 py-2 rounded-xl font-semibold flex items-center space-x-1.5 transition-all ${
+              className={`flex-1 sm:flex-none min-h-[40px] px-4 py-2 rounded-xl font-semibold flex items-center justify-center space-x-1.5 transition-all ${
                 activeTab === 'orders'
                   ? 'bg-brown text-ivory-50 shadow-xs'
                   : 'text-charcoal/70 hover:text-charcoal'
@@ -223,7 +223,7 @@ export default function AdminOrdersPage() {
             </button>
             <button
               onClick={() => setActiveTab('coupons')}
-              className={`px-4 py-2 rounded-xl font-semibold flex items-center space-x-1.5 transition-all ${
+              className={`flex-1 sm:flex-none min-h-[40px] px-4 py-2 rounded-xl font-semibold flex items-center justify-center space-x-1.5 transition-all ${
                 activeTab === 'coupons'
                   ? 'bg-brown text-ivory-50 shadow-xs'
                   : 'text-charcoal/70 hover:text-charcoal'
@@ -237,7 +237,7 @@ export default function AdminOrdersPage() {
           {activeTab === 'orders' ? (
             <button
               onClick={() => setIsManualOrderOpen(true)}
-              className="px-4 py-2.5 rounded-xl bg-terracotta text-white font-semibold text-xs uppercase tracking-wider hover:bg-terracotta-dark flex items-center space-x-1.5 shadow-sm"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-terracotta text-white font-semibold text-xs uppercase tracking-wider hover:bg-terracotta-dark flex items-center justify-center space-x-1.5 shadow-sm flex-shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>Create Manual Order</span>
@@ -245,7 +245,7 @@ export default function AdminOrdersPage() {
           ) : (
             <button
               onClick={handleOpenCreateCoupon}
-              className="px-4 py-2.5 rounded-xl bg-terracotta text-white font-semibold text-xs uppercase tracking-wider hover:bg-terracotta-dark flex items-center space-x-1.5 shadow-sm"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-terracotta text-white font-semibold text-xs uppercase tracking-wider hover:bg-terracotta-dark flex items-center justify-center space-x-1.5 shadow-sm flex-shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>Add Coupon Code</span>
@@ -258,13 +258,13 @@ export default function AdminOrdersPage() {
       {activeTab === 'orders' && (
         <div className="space-y-5">
           {/* Status Filter Pills */}
-          <div className="flex items-center space-x-1 bg-ivory-50 p-1.5 rounded-2xl border border-parchment overflow-x-auto text-xs w-fit">
+          <div className="flex items-center space-x-1.5 bg-ivory-50 p-1.5 rounded-2xl border border-parchment overflow-x-auto scrollbar-none whitespace-nowrap text-xs max-w-full sm:w-fit">
             {['all', 'pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled'].map(
               (st) => (
                 <button
                   key={st}
                   onClick={() => setStatusFilter(st)}
-                  className={`px-3 py-1.5 rounded-xl capitalize font-medium transition-all ${
+                  className={`flex-shrink-0 min-h-[36px] px-3.5 py-1.5 rounded-xl capitalize font-medium transition-all ${
                     statusFilter === st
                       ? 'bg-charcoal text-white shadow-sm'
                       : 'text-charcoal/60 hover:text-charcoal'
@@ -277,9 +277,14 @@ export default function AdminOrdersPage() {
           </div>
 
           {/* Orders Table */}
-          <div className="bg-ivory-50 rounded-3xl border border-parchment shadow-craft overflow-hidden p-6 sm:p-8">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs text-charcoal">
+          <div className="bg-ivory-50 rounded-2xl sm:rounded-3xl border border-parchment shadow-craft overflow-hidden p-4 sm:p-8">
+            <div
+              role="region"
+              tabIndex={0}
+              aria-label="Customer orders table"
+              className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0"
+            >
+              <table className="w-full min-w-[780px] text-left text-xs text-charcoal">
                 <thead className="bg-parchment/40 text-charcoal/60 uppercase tracking-wider text-[10px]">
                   <tr>
                     <th className="p-3">Order Ref</th>
@@ -294,7 +299,7 @@ export default function AdminOrdersPage() {
                 <tbody className="divide-y divide-parchment/60">
                   {filteredOrders.map((ord) => (
                     <tr key={ord.id} className="hover:bg-white/60 transition-colors">
-                      <td className="p-3">
+                      <td className="p-3 whitespace-nowrap">
                         <span className="font-mono font-bold text-charcoal block">
                           {ord.orderNumber}
                         </span>
@@ -307,7 +312,7 @@ export default function AdminOrdersPage() {
                       </td>
                       <td className="p-3">
                         <span className="font-medium block">{ord.customerName}</span>
-                        <span className="text-[11px] text-charcoal/60">{ord.customerPhone}</span>
+                        <span className="text-[11px] text-charcoal/60 whitespace-nowrap">{ord.customerPhone}</span>
                       </td>
                       <td className="p-3 max-w-xs text-charcoal/70">
                         <p className="truncate">{ord.shippingAddress.streetAddress}</p>
@@ -316,7 +321,7 @@ export default function AdminOrdersPage() {
                           {ord.shippingAddress.pincode}
                         </p>
                       </td>
-                      <td className="p-3">
+                      <td className="p-3 whitespace-nowrap">
                         <span className="font-serif font-bold text-charcoal block">
                           ₹{ord.totalAmount.toLocaleString('en-IN')}
                         </span>
@@ -326,31 +331,31 @@ export default function AdminOrdersPage() {
                       </td>
                       <td className="p-3">
                         {editingOrderId === ord.id ? (
-                          <div className="space-y-1.5 p-2 bg-white rounded-xl border border-parchment">
+                          <div className="space-y-1.5 p-2 bg-white rounded-xl border border-parchment min-w-[170px]">
                             <input
                               type="text"
                               value={carrierInput}
                               onChange={(e) => setCarrierInput(e.target.value)}
                               placeholder="Carrier"
-                              className="w-full text-[10px] px-2 py-1 rounded border border-parchment"
+                              className="w-full text-[11px] px-2 py-1.5 rounded border border-parchment"
                             />
                             <input
                               type="text"
                               value={trackingInput}
                               onChange={(e) => setTrackingInput(e.target.value)}
                               placeholder="AWB Number"
-                              className="w-full text-[10px] px-2 py-1 rounded border border-parchment"
+                              className="w-full text-[11px] px-2 py-1.5 rounded border border-parchment"
                             />
                             <div className="flex space-x-1">
                               <button
                                 onClick={() => handleSaveTracking(ord.id)}
-                                className="px-2 py-0.5 rounded bg-forest text-white text-[10px] font-semibold"
+                                className="px-2.5 py-1 rounded bg-forest text-white text-[10px] font-semibold"
                               >
                                 Save
                               </button>
                               <button
                                 onClick={() => setEditingOrderId(null)}
-                                className="px-2 py-0.5 rounded border border-parchment text-[10px]"
+                                className="px-2.5 py-1 rounded border border-parchment text-[10px]"
                               >
                                 Cancel
                               </button>
@@ -358,7 +363,7 @@ export default function AdminOrdersPage() {
                           </div>
                         ) : ord.trackingNumber ? (
                           <div className="flex items-center space-x-1.5">
-                            <Truck className="w-3.5 h-3.5 text-terracotta" />
+                            <Truck className="w-3.5 h-3.5 text-terracotta flex-shrink-0" />
                             <div>
                               <span className="font-semibold text-charcoal block text-[11px]">
                                 {ord.carrier}
@@ -369,15 +374,15 @@ export default function AdminOrdersPage() {
                             </div>
                             <button
                               onClick={() => handleStartEditTracking(ord)}
-                              className="text-charcoal/40 hover:text-charcoal ml-1"
+                              className="p-1.5 text-charcoal/40 hover:text-charcoal ml-1"
                             >
-                              <Edit2 className="w-3 h-3" />
+                              <Edit2 className="w-3.5 h-3.5" />
                             </button>
                           </div>
                         ) : (
                           <button
                             onClick={() => handleStartEditTracking(ord)}
-                            className="text-[11px] text-terracotta hover:underline font-semibold flex items-center space-x-1"
+                            className="min-h-[34px] text-[11px] text-terracotta hover:underline font-semibold flex items-center space-x-1 whitespace-nowrap"
                           >
                             <Truck className="w-3.5 h-3.5" />
                             <span>Assign AWB</span>
@@ -388,7 +393,7 @@ export default function AdminOrdersPage() {
                         <select
                           value={ord.status}
                           onChange={(e) => handleStatusChange(ord.id, e.target.value as OrderStatus)}
-                          className={`text-xs px-2.5 py-1 rounded-lg border font-semibold focus:outline-none ${
+                          className={`text-xs px-2.5 py-1.5 rounded-lg border font-semibold focus:outline-none ${
                             ord.status === 'delivered'
                               ? 'bg-forest/15 border-forest text-forest'
                               : ord.status === 'processing'
@@ -408,13 +413,13 @@ export default function AdminOrdersPage() {
                         <div className="flex items-center justify-end space-x-1.5">
                           <button
                             onClick={() => setSelectedOrder(ord)}
-                            className="px-2.5 py-1 rounded-lg border border-parchment bg-white hover:bg-parchment/60 text-xs font-medium"
+                            className="min-h-[36px] px-3 py-1 rounded-lg border border-parchment bg-white hover:bg-parchment/60 text-xs font-medium"
                           >
                             View
                           </button>
                           <button
                             onClick={() => handleDeleteOrder(ord.id)}
-                            className="p-1.5 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600"
+                            className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600"
                             title="Delete Order"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -432,14 +437,14 @@ export default function AdminOrdersPage() {
 
       {/* TAB 2: PROMOTIONAL COUPONS & DISCOUNT CODES */}
       {activeTab === 'coupons' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
           {coupons.map((c) => (
             <div
               key={c.id}
-              className="bg-ivory-50 rounded-3xl border border-parchment p-6 shadow-craft flex flex-col justify-between space-y-4"
+              className="bg-ivory-50 rounded-2xl sm:rounded-3xl border border-parchment p-5 sm:p-6 shadow-craft flex flex-col justify-between space-y-4"
             >
               <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-base font-bold text-brown bg-turmeric/20 px-3 py-1 rounded-xl border border-turmeric/40">
                     {c.code}
                   </span>
@@ -448,7 +453,7 @@ export default function AdminOrdersPage() {
                       store.updateCoupon(c.id, { isActive: !c.isActive });
                       refreshData();
                     }}
-                    className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                    className={`min-h-[32px] px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                       c.isActive
                         ? 'bg-forest/15 text-forest'
                         : 'bg-charcoal/10 text-charcoal/50'
@@ -475,9 +480,9 @@ export default function AdminOrdersPage() {
               <div className="pt-3 border-t border-parchment flex items-center justify-between text-xs">
                 <button
                   onClick={() => handleOpenEditCoupon(c)}
-                  className="px-3 py-1.5 rounded-xl bg-white border border-parchment font-semibold flex items-center space-x-1"
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-white border border-parchment font-semibold flex items-center space-x-1.5"
                 >
-                  <Edit2 className="w-3 h-3" />
+                  <Edit2 className="w-3.5 h-3.5" />
                   <span>Edit Code</span>
                 </button>
                 <button
@@ -487,7 +492,7 @@ export default function AdminOrdersPage() {
                       refreshData();
                     }
                   }}
-                  className="p-1.5 rounded-xl border border-red-200 text-red-600 hover:bg-red-50"
+                  className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl border border-red-200 text-red-600 hover:bg-red-50"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -499,30 +504,35 @@ export default function AdminOrdersPage() {
 
       {/* Order Details Modal */}
       {selectedOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/70 backdrop-blur-sm">
-          <div className="bg-ivory-50 rounded-3xl border border-parchment shadow-2xl w-full max-w-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-parchment pb-4">
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedOrder(null);
+          }}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-charcoal/70 backdrop-blur-sm"
+        >
+          <div className="bg-ivory-50 rounded-t-3xl sm:rounded-3xl border border-parchment shadow-2xl w-full max-w-2xl p-4 sm:p-8 pb-safe space-y-5 sm:space-y-6 max-h-[92dvh] overflow-y-auto">
+            <div className="flex items-center justify-between gap-2 border-b border-parchment pb-4">
               <div>
                 <span className="text-xs uppercase tracking-widest text-terracotta font-bold">
                   Order Dossier
                 </span>
-                <h3 className="font-serif text-2xl text-charcoal font-medium">
+                <h3 className="font-serif text-xl sm:text-2xl text-charcoal font-medium">
                   {selectedOrder.orderNumber}
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedOrder(null)}
-                className="p-1.5 text-charcoal/60 hover:text-charcoal"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-charcoal/60 hover:text-charcoal hover:bg-parchment/50"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 text-xs bg-parchment/40 p-4 rounded-2xl border border-parchment">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-parchment/40 p-4 rounded-2xl border border-parchment">
               <div>
                 <span className="font-semibold block text-charcoal">Customer:</span>
                 <p>{selectedOrder.customerName}</p>
-                <p>{selectedOrder.customerEmail}</p>
+                <p className="break-all">{selectedOrder.customerEmail}</p>
                 <p>{selectedOrder.customerPhone}</p>
               </div>
               <div>
@@ -540,9 +550,9 @@ export default function AdminOrdersPage() {
               <h4 className="font-serif text-sm font-semibold text-charcoal mb-3">Order Items</h4>
               <div className="divide-y divide-parchment text-xs">
                 {selectedOrder.items.map((it) => (
-                  <div key={it.id} className="py-2.5 flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <div className="relative w-10 h-12 rounded bg-parchment border border-parchment overflow-hidden">
+                  <div key={it.id} className="py-2.5 flex items-center justify-between gap-3">
+                    <div className="flex items-center space-x-3 min-w-0">
+                      <div className="relative w-10 h-12 rounded bg-parchment border border-parchment overflow-hidden flex-shrink-0">
                         <Image
                           src={it.productImage}
                           alt={it.productName}
@@ -551,15 +561,15 @@ export default function AdminOrdersPage() {
                           className="object-cover"
                         />
                       </div>
-                      <div>
-                        <span className="font-medium text-charcoal block">{it.productName}</span>
+                      <div className="min-w-0">
+                        <span className="font-medium text-charcoal block leading-snug">{it.productName}</span>
                         {it.variantName && (
                           <span className="text-[10px] text-terracotta block">{it.variantName}</span>
                         )}
                         <span className="text-charcoal/60 text-[11px]">Qty: {it.quantity}</span>
                       </div>
                     </div>
-                    <span className="font-serif font-bold text-charcoal">
+                    <span className="font-serif font-bold text-charcoal flex-shrink-0">
                       ₹{it.lineTotal.toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -577,13 +587,21 @@ export default function AdminOrdersPage() {
 
       {/* MANUAL ORDER CREATION MODAL */}
       {isManualOrderOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/70 backdrop-blur-sm">
-          <div className="bg-ivory-50 rounded-3xl border border-parchment shadow-2xl w-full max-w-lg p-6 sm:p-8 space-y-4 text-xs">
-            <div className="flex items-center justify-between border-b border-parchment pb-3">
-              <h3 className="font-serif text-2xl text-charcoal font-medium">
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsManualOrderOpen(false);
+          }}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-charcoal/70 backdrop-blur-sm"
+        >
+          <div className="bg-ivory-50 rounded-t-3xl sm:rounded-3xl border border-parchment shadow-2xl w-full max-w-lg max-h-[92dvh] overflow-y-auto p-4 sm:p-8 pb-safe space-y-4 text-xs">
+            <div className="flex items-center justify-between gap-2 border-b border-parchment pb-3">
+              <h3 className="font-serif text-xl sm:text-2xl text-charcoal font-medium">
                 Create Manual / Studio Order
               </h3>
-              <button onClick={() => setIsManualOrderOpen(false)} className="p-1.5 text-charcoal/60">
+              <button
+                onClick={() => setIsManualOrderOpen(false)}
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-charcoal/60 hover:bg-parchment/50"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -596,11 +614,11 @@ export default function AdminOrdersPage() {
                   required
                   value={manualForm.customerName}
                   onChange={(e) => setManualForm({ ...manualForm, customerName: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold mb-1">Email *</label>
                   <input
@@ -608,17 +626,17 @@ export default function AdminOrdersPage() {
                     required
                     value={manualForm.customerEmail}
                     onChange={(e) => setManualForm({ ...manualForm, customerEmail: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment"
                   />
                 </div>
                 <div>
                   <label className="block font-semibold mb-1">Phone *</label>
                   <input
-                    type="text"
+                    type="tel"
                     required
                     value={manualForm.customerPhone}
                     onChange={(e) => setManualForm({ ...manualForm, customerPhone: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment"
                   />
                 </div>
               </div>
@@ -630,18 +648,18 @@ export default function AdminOrdersPage() {
                   required
                   value={manualForm.streetAddress}
                   onChange={(e) => setManualForm({ ...manualForm, streetAddress: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment"
                 />
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="block font-semibold mb-1">City</label>
                   <input
                     type="text"
                     value={manualForm.city}
                     onChange={(e) => setManualForm({ ...manualForm, city: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment"
                   />
                 </div>
                 <div>
@@ -650,27 +668,28 @@ export default function AdminOrdersPage() {
                     type="text"
                     value={manualForm.state}
                     onChange={(e) => setManualForm({ ...manualForm, state: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment"
                   />
                 </div>
                 <div>
                   <label className="block font-semibold mb-1">Pincode</label>
                   <input
                     type="text"
+                    inputMode="numeric"
                     value={manualForm.pincode}
                     onChange={(e) => setManualForm({ ...manualForm, pincode: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
-                <div className="col-span-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="sm:col-span-2">
                   <label className="block font-semibold mb-1">Select Product</label>
                   <select
                     value={manualForm.productId}
                     onChange={(e) => setManualForm({ ...manualForm, productId: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment"
                   >
                     {products.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -686,22 +705,22 @@ export default function AdminOrdersPage() {
                     min={1}
                     value={manualForm.quantity}
                     onChange={(e) => setManualForm({ ...manualForm, quantity: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end space-x-3 pt-3 border-t border-parchment">
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-2.5 pt-3 border-t border-parchment">
                 <button
                   type="button"
                   onClick={() => setIsManualOrderOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-parchment bg-white font-semibold"
+                  className="min-h-[44px] px-4 py-2 rounded-xl border border-parchment bg-white font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-terracotta text-white font-semibold"
+                  className="min-h-[44px] px-5 py-2 rounded-xl bg-terracotta text-white font-semibold"
                 >
                   Record Order
                 </button>
@@ -713,13 +732,21 @@ export default function AdminOrdersPage() {
 
       {/* COUPON CREATE/EDIT MODAL */}
       {isCouponModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/70 backdrop-blur-sm">
-          <div className="bg-ivory-50 rounded-3xl border border-parchment shadow-2xl w-full max-w-md p-6 sm:p-8 space-y-4 text-xs">
-            <div className="flex items-center justify-between border-b border-parchment pb-3">
-              <h3 className="font-serif text-2xl text-charcoal font-medium">
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsCouponModalOpen(false);
+          }}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-charcoal/70 backdrop-blur-sm"
+        >
+          <div className="bg-ivory-50 rounded-t-3xl sm:rounded-3xl border border-parchment shadow-2xl w-full max-w-md max-h-[92dvh] overflow-y-auto p-4 sm:p-8 pb-safe space-y-4 text-xs">
+            <div className="flex items-center justify-between gap-2 border-b border-parchment pb-3">
+              <h3 className="font-serif text-xl sm:text-2xl text-charcoal font-medium">
                 {editingCoupon ? `Edit ${editingCoupon.code}` : 'Create Promotional Coupon'}
               </h3>
-              <button onClick={() => setIsCouponModalOpen(false)} className="p-1.5 text-charcoal/60">
+              <button
+                onClick={() => setIsCouponModalOpen(false)}
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-charcoal/60 hover:bg-parchment/50"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -734,11 +761,11 @@ export default function AdminOrdersPage() {
                   onChange={(e) =>
                     setCouponForm({ ...couponForm, code: e.target.value.toUpperCase() })
                   }
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-parchment font-mono uppercase"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment font-mono uppercase"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold mb-1">Discount Type</label>
                   <select
@@ -749,7 +776,7 @@ export default function AdminOrdersPage() {
                         type: e.target.value as 'percent' | 'fixed',
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment"
                   >
                     <option value="percent">Percentage (%)</option>
                     <option value="fixed">Flat Amount (₹)</option>
@@ -764,7 +791,7 @@ export default function AdminOrdersPage() {
                     required
                     value={couponForm.value}
                     onChange={(e) => setCouponForm({ ...couponForm, value: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                    className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment"
                   />
                 </div>
               </div>
@@ -777,7 +804,7 @@ export default function AdminOrdersPage() {
                   onChange={(e) =>
                     setCouponForm({ ...couponForm, minOrderAmount: Number(e.target.value) })
                   }
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment"
                 />
               </div>
 
@@ -787,31 +814,31 @@ export default function AdminOrdersPage() {
                   type="text"
                   value={couponForm.description}
                   onChange={(e) => setCouponForm({ ...couponForm, description: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-parchment"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white border border-parchment"
                 />
               </div>
 
-              <label className="flex items-center space-x-2 cursor-pointer font-semibold">
+              <label className="flex items-center space-x-2.5 py-1 cursor-pointer font-semibold">
                 <input
                   type="checkbox"
                   checked={couponForm.isActive}
                   onChange={(e) => setCouponForm({ ...couponForm, isActive: e.target.checked })}
-                  className="rounded text-terracotta"
+                  className="w-4 h-4 rounded text-terracotta"
                 />
                 <span>Coupon is Active in Checkout &amp; Cart</span>
               </label>
 
-              <div className="flex justify-end space-x-3 pt-3 border-t border-parchment">
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-2.5 pt-3 border-t border-parchment">
                 <button
                   type="button"
                   onClick={() => setIsCouponModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-parchment bg-white font-semibold"
+                  className="min-h-[44px] px-4 py-2 rounded-xl border border-parchment bg-white font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-terracotta text-white font-semibold"
+                  className="min-h-[44px] px-5 py-2 rounded-xl bg-terracotta text-white font-semibold"
                 >
                   Save Coupon
                 </button>
