@@ -1948,7 +1948,7 @@ export const initialHomepageContent: HomepageContent = {
   atelierTitle: 'Preserve. Reimagine. Celebrate.',
   atelierDescription:
     'Founded in 2024 in Darbhanga, Bihar by textile designers Vikash Kumar (NID, Ahmedabad) and Akshiti Sharma, Tantukala Designs LLP engages 150 women artisans across Madhubani and Darbhanga — providing regular work, fair pay on time, and a modern design language for living crafts.',
-  atelierImage: '/media/catalogue/saree-tant005-front.jpg',
+  atelierImage: '/media/catalogue/studio-mandala-hands.jpg',
   atelierVideo: '/media/v/lotus-workshop.mp4',
   atelierCtaText: 'About the Founders',
   atelierCtaHref: '/story',
@@ -2144,7 +2144,7 @@ export const initialStoryContent: StoryPageContent = {
     'Founded by Textile Designers Vikash Kumar (NID, Ahmedabad) and Akshiti Sharma, headquartered in Darbhanga, Bihar, with a singular vision: to Preserve, Reimagine, and Celebrate India’s rich textile heritage.',
   videoUrl: '/media/v/mural.mp4',
   videoPoster: '/media/p/mural-1.jpg',
-  secondaryImage: '/media/catalogue/saree-tant005-front.jpg',
+  secondaryImage: '/media/catalogue/studio-palette-work.jpg',
   ethosEyebrow: 'Founders’ Vision & Company Story',
   ethosTitle: 'Preserve. Reimagine. Celebrate.',
   paragraphs: [

@@ -25,13 +25,14 @@ export const HeritageSpotlight: React.FC = () => {
       <section className="py-16 sm:py-24 lg:py-32 bg-ivory-100">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
-            {/* Left: Large Artisan Hands & Process Imagery (7 Cols) — Hover on desktop, Tap on mobile */}
-            <div
-              onMouseEnter={() => setIsPlaying(true)}
-              onMouseLeave={() => setIsPlaying(false)}
-              onClick={() => content.atelierVideo && setIsPlaying((prev) => !prev)}
-              className="lg:col-span-7 relative aspect-[4/3] overflow-hidden bg-parchment/30 cursor-pointer"
-            >
+            {/* Left: Crisp Artisan Hands & Process Visual (6 Cols) — Hover on desktop, Tap on mobile */}
+            <div className="lg:col-span-6 flex justify-center lg:justify-start">
+              <div
+                onMouseEnter={() => setIsPlaying(true)}
+                onMouseLeave={() => setIsPlaying(false)}
+                onClick={() => content.atelierVideo && setIsPlaying((prev) => !prev)}
+                className="relative w-full max-w-[520px] aspect-[4/3] overflow-hidden bg-parchment/30 cursor-pointer border border-parchment/70"
+              >
               {isPlaying && content.atelierVideo ? (
                 <video
                   key={content.atelierVideo}
@@ -67,10 +68,11 @@ export const HeritageSpotlight: React.FC = () => {
                   {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5 fill-current" />}
                 </button>
               )}
+              </div>
             </div>
 
-            {/* Right: Quiet Editorial Statement (5 Cols) */}
-            <div className="lg:col-span-5 space-y-5 sm:space-y-6 lg:pl-4">
+            {/* Right: Quiet Editorial Statement (6 Cols) */}
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6 lg:pl-4">
               <span className="text-[10px] uppercase tracking-[0.26em] text-terracotta font-medium block">
                 {content.atelierEyebrow}
               </span>
