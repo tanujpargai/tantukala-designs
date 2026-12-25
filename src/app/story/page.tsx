@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Phone, MapPin, Instagram } from 'lucide-react';
 import { BrandCampaign } from '@/components/home/BrandCampaign';
 import { store } from '@/lib/store';
 import { initialStoryContent } from '@/lib/data/initialData';
@@ -27,15 +27,15 @@ export default function StoryPage() {
           <span className="text-xs uppercase tracking-[0.25em] text-terracotta font-semibold block mb-2">
             {story.eyebrow}
           </span>
-          <h1 className="font-serif text-3xl sm:text-5xl font-medium text-charcoal">
+          <h1 className="font-serif text-3xl sm:text-5xl font-medium text-charcoal leading-tight">
             {story.title}
           </h1>
-          <p className="text-sm text-charcoal/70 mt-3 font-light leading-relaxed">
+          <p className="text-sm sm:text-base text-charcoal/75 mt-4 font-light leading-relaxed">
             {story.subtitle}
           </p>
         </div>
 
-        {/* Narrative Section 1 */}
+        {/* Narrative Section 1: Studio Visuals & Company Story */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center mb-14 sm:mb-24">
           <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
             <div className="relative aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden bg-brown shadow-craft border border-parchment-dark">
@@ -68,13 +68,121 @@ export default function StoryPage() {
             <h2 className="font-serif text-2xl sm:text-4xl text-charcoal font-medium">
               {story.ethosTitle}
             </h2>
-            <div className="space-y-4 text-sm text-charcoal/80 leading-relaxed font-light">
+            <div className="space-y-4 text-sm sm:text-base text-charcoal/80 leading-relaxed font-light">
               {story.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
             </div>
+
+            {/* Verified Studio Facts Strip */}
+            <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-3 border-t border-parchment">
+              <div>
+                <span className="font-serif text-xl sm:text-2xl text-terracotta block">2024</span>
+                <span className="text-[10px] sm:text-xs uppercase tracking-[0.16em] text-charcoal/65">
+                  Founded
+                </span>
+              </div>
+              <div>
+                <span className="font-serif text-xl sm:text-2xl text-terracotta block">150</span>
+                <span className="text-[10px] sm:text-xs uppercase tracking-[0.16em] text-charcoal/65">
+                  Women Artisans
+                </span>
+              </div>
+              <div>
+                <span className="font-serif text-xl sm:text-2xl text-terracotta block">Bihar</span>
+                <span className="text-[10px] sm:text-xs uppercase tracking-[0.16em] text-charcoal/65">
+                  Darbhanga &amp; Madhubani
+                </span>
+              </div>
+            </div>
           </div>
         </div>
+
+        {/* The Founders & Studio Leadership */}
+        <section className="mb-14 sm:mb-24 bg-ivory-50 border border-parchment rounded-2xl sm:rounded-3xl p-6 sm:p-12">
+          <div className="max-w-2xl mb-8 sm:mb-10">
+            <span className="text-[10px] uppercase tracking-[0.26em] text-terracotta font-semibold block mb-2">
+              Studio Leadership
+            </span>
+            <h2 className="font-serif text-2xl sm:text-4xl text-charcoal font-normal">
+              Meet the Founders of Tantukala Designs LLP
+            </h2>
+            <p className="text-xs sm:text-sm text-charcoal/70 mt-2 font-light leading-relaxed">
+              Headquartered in Darbhanga, Bihar, our founders work directly on the ground with women craft collectives across Madhubani and Darbhanga — from concept to creation.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            <div className="p-6 sm:p-8 bg-ivory-100 border border-parchment rounded-2xl space-y-3">
+              <span className="text-[10px] uppercase tracking-[0.22em] text-terracotta font-semibold block">
+                Co-Founder &amp; Textile Designer
+              </span>
+              <h3 className="font-serif text-2xl text-charcoal font-medium">Vikash Kumar</h3>
+              <p className="text-xs uppercase tracking-[0.16em] text-charcoal/60">
+                National Institute of Design (NID), Ahmedabad
+              </p>
+              <p className="text-xs sm:text-sm text-charcoal/75 font-light leading-relaxed">
+                Leads textile design direction, handwoven base development across Silk Cotton, Chanderi, Tussar Silk, and 100% Linen, and collaborative design innovation with Mithila craft clusters.
+              </p>
+              <a
+                href="tel:+919805580333"
+                className="inline-flex items-center space-x-2 text-xs font-medium text-charcoal hover:text-terracotta pt-1 transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 text-terracotta" />
+                <span>+91 98055 80333</span>
+              </a>
+            </div>
+
+            <div className="p-6 sm:p-8 bg-ivory-100 border border-parchment rounded-2xl space-y-3">
+              <span className="text-[10px] uppercase tracking-[0.22em] text-terracotta font-semibold block">
+                Co-Founder &amp; Textile Designer
+              </span>
+              <h3 className="font-serif text-2xl text-charcoal font-medium">Akshiti Sharma</h3>
+              <p className="text-xs uppercase tracking-[0.16em] text-charcoal/60">
+                Tantukala Design Studio · Darbhanga, Bihar
+              </p>
+              <p className="text-xs sm:text-sm text-charcoal/75 font-light leading-relaxed">
+                Oversees surface narrative curation, artisan upskilling and community empowerment for 150 women artists across Madhubani and Darbhanga, and bespoke client patronage.
+              </p>
+              <a
+                href="tel:+918285631919"
+                className="inline-flex items-center space-x-2 text-xs font-medium text-charcoal hover:text-terracotta pt-1 transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 text-terracotta" />
+                <span>+91 82856 31919</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-6 pt-6 border-t border-parchment flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-charcoal/70">
+            <div className="flex items-center space-x-2">
+              <MapPin className="w-4 h-4 text-terracotta flex-shrink-0" />
+              <span>Headquartered in Darbhanga, Bihar · Working across Madhubani &amp; Darbhanga</span>
+            </div>
+            <a
+              href="https://www.instagram.com/tantukala_/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center space-x-2 text-terracotta hover:text-brown font-medium"
+            >
+              <Instagram className="w-4 h-4" />
+              <span>@tantukala_</span>
+            </a>
+          </div>
+        </section>
+
+        {/* Official Artisan Voice Quote */}
+        <section className="mb-14 sm:mb-24 max-w-4xl mx-auto text-center px-2 space-y-4">
+          <span className="text-[10px] uppercase tracking-[0.26em] text-terracotta font-semibold block">
+            Voice of the Studio
+          </span>
+          <blockquote className="font-serif text-xl sm:text-3xl text-charcoal font-normal italic leading-relaxed">
+            &ldquo;Our paintings serve as a canvas for our culture, traditions, and deep connection to nature. Through these visual stories, we share our way of life with the world — giving voice to the quiet narratives, heritage, and lived experiences that words alone cannot express.&rdquo;
+          </blockquote>
+          <p className="text-xs uppercase tracking-[0.24em] text-terracotta font-semibold pt-1">
+            Our Painting Travels Places, Where We Cannot.
+          </p>
+        </section>
 
         {/* The 3 Core Commitments */}
         <div className="bg-charcoal text-ivory-100 rounded-2xl sm:rounded-3xl p-6 sm:p-14 mb-14 sm:mb-24">
@@ -117,7 +225,7 @@ export default function StoryPage() {
             Carry the Story Forward
           </h3>
           <p className="text-xs sm:text-sm text-charcoal/70 font-light">
-            Every piece you select sustains living Indian weaving and hand-painting lineages crafted slowly by hand.
+            Every freehand creation directly supports our 150 women artisans across Madhubani and Darbhanga.
           </p>
           <div className="pt-2 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
             <Link

@@ -56,6 +56,15 @@ export const Footer: React.FC = () => {
               >
                 {settings.supportPhone}
               </a>
+              <span aria-hidden="true">&bull;</span>
+              <a
+                href="https://www.instagram.com/tantukala_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-turmeric-light hover:text-ivory-50 transition-colors"
+              >
+                @tantukala_
+              </a>
             </div>
           </div>
 

@@ -76,30 +76,44 @@ export default function ConnectPage() {
               <div className="space-y-4 text-xs sm:text-sm text-charcoal/80 font-light">
                 <div className="flex items-start space-x-3.5">
                   <Phone className="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" />
-                  <div>
+                  <div className="space-y-1">
                     <strong className="block text-charcoal font-medium text-xs">
-                      Concierge Telephone
+                      Direct Studio Contacts
                     </strong>
                     <a
                       href={`tel:${settings.supportPhone.replace(/\s+/g, '')}`}
-                      className="hover:text-terracotta transition-colors inline-block py-0.5"
+                      className="hover:text-terracotta transition-colors block py-0.5"
                     >
-                      {settings.supportPhone}
+                      Vikash Kumar: {settings.supportPhone}
+                    </a>
+                    <a
+                      href="tel:+918285631919"
+                      className="hover:text-terracotta transition-colors block py-0.5"
+                    >
+                      Akshiti Sharma: +91 82856 31919
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-3.5">
                   <Mail className="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" />
-                  <div className="min-w-0">
+                  <div className="min-w-0 space-y-1">
                     <strong className="block text-charcoal font-medium text-xs">
-                      Electronic Mail
+                      Electronic Mail &amp; Instagram
                     </strong>
                     <a
                       href={`mailto:${settings.supportEmail}`}
-                      className="hover:text-terracotta transition-colors break-all inline-block py-0.5"
+                      className="hover:text-terracotta transition-colors break-all block py-0.5"
                     >
                       {settings.supportEmail}
+                    </a>
+                    <a
+                      href="https://www.instagram.com/tantukala_/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-terracotta hover:text-brown transition-colors block py-0.5 font-medium"
+                    >
+                      Instagram: @tantukala_
                     </a>
                   </div>
                 </div>
@@ -120,15 +134,14 @@ export default function ConnectPage() {
                   <MapPin className="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-charcoal font-medium text-xs">
-                      Artisan Centers
+                      Studio &amp; Artisan Centers
                     </strong>
                     <div className="text-charcoal/70 mt-1 space-y-1 text-xs">
                       {(settings.studioLocations && settings.studioLocations.length > 0
                         ? settings.studioLocations
                         : [
-                            'Mithila Painting Atelier: Jitwarpur, Madhubani, Bihar',
-                            'Weaving & Silk Center: Bhagalpur & Darbhanga, Bihar',
-                            'Design Studio: Gandhinagar, Gujarat 392007',
+                            'Headquarters & Design Studio: Darbhanga, Bihar',
+                            'Artisan Clusters: Madhubani & Darbhanga, Bihar (150 Women Artisans)',
                           ]
                       ).map((loc, idx) => (
                         <p key={idx}>&bull; {loc}</p>

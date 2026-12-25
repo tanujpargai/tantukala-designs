@@ -34,5 +34,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Raw unoptimized source videos (optimized web clips & stills live in /public/media)
+# Raw unoptimized source videos & 400MB+ source PDFs (web-optimized photos & videos live in /public/media)
 /images/*.mp4
+/catalogue and photos/
+

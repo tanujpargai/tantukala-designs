@@ -61,7 +61,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({ isOpen, onCl
 
   if (!isOpen) return null;
 
-  const popularKeywords = ['Madhubani', 'Tussar Silk', 'Stole', 'Saree', 'Bamboo', 'Matsya'];
+  const popularKeywords = ['Saree', 'Chanderi', 'Tussar Silk', 'Linen', 'Godna', 'T-Shirt', 'Geeta Mandal'];
 
   return (
     <div

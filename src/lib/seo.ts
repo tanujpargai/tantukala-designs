@@ -15,9 +15,9 @@ export const SITE_URL = (
 ).replace(/\/$/, '');
 
 export const SITE_NAME = 'Tantukala Designs';
-export const SITE_TAGLINE = 'Where Heritage Becomes Art';
+export const SITE_TAGLINE = 'From Concept to Creation';
 export const DEFAULT_DESCRIPTION =
-  'Tantukala Designs is a contemporary Indian craft house preserving freehand Mithila silk painting, handloom Tussar silk sarees, Kachni stoles, and heirloom Madhubani art.';
+  'Tantukala Designs LLP — Founded in 2024 in Darbhanga, Bihar by textile designers Vikash Kumar (NID, Ahmedabad) and Akshiti Sharma. Contemporary hand-painted Silk Cotton, Chanderi, Linen & Tussar textiles and original Godna, Kachni & Bharni Madhubani paintings crafted with 150 women artisans.';
 
 export function absoluteUrl(path = '/'): string {
   if (!path) return SITE_URL;
@@ -110,7 +110,13 @@ export function getOrganizationSchema() {
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
     name: SITE_NAME,
-    alternateName: 'Tantukala',
+    legalName: 'Tantukala Designs LLP',
+    alternateName: 'Tantukala Design Studio',
+    foundingDate: '2024',
+    founders: [
+      { '@type': 'Person', name: 'Vikash Kumar', alumniOf: 'National Institute of Design (NID), Ahmedabad' },
+      { '@type': 'Person', name: 'Akshiti Sharma' },
+    ],
     url: SITE_URL,
     logo: absoluteUrl('/icon'),
     image: absoluteUrl('/opengraph-image'),
@@ -118,18 +124,27 @@ export function getOrganizationSchema() {
     slogan: SITE_TAGLINE,
     email: initialSiteSettings.supportEmail,
     telephone: initialSiteSettings.supportPhone,
+    sameAs: ['https://www.instagram.com/tantukala_/'],
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Gandhinagar',
-      addressRegion: 'Gujarat',
-      postalCode: '392007',
+      addressLocality: 'Darbhanga',
+      addressRegion: 'Bihar',
       addressCountry: 'IN',
     },
     areaServed: ['IN', 'US', 'GB', 'AE', 'SG', 'EU'],
     contactPoint: [
       {
         '@type': 'ContactPoint',
-        telephone: initialSiteSettings.supportPhone,
+        name: 'Vikash Kumar',
+        telephone: '+91-9805580333',
+        email: initialSiteSettings.supportEmail,
+        contactType: 'customer service',
+        availableLanguage: ['English', 'Hindi'],
+      },
+      {
+        '@type': 'ContactPoint',
+        name: 'Akshiti Sharma',
+        telephone: '+91-8285631919',
         email: initialSiteSettings.supportEmail,
         contactType: 'customer service',
         availableLanguage: ['English', 'Hindi'],
