@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { User, Lock, ArrowRight, ShieldCheck, Sparkles, Check } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
@@ -37,6 +38,15 @@ export default function LoginPage() {
       <div className="w-full max-w-md mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-6 sm:mb-8">
+          <div className="flex justify-center mb-3">
+            <Image
+              src="/media/brand/logo-mark.png"
+              alt="Tantukala Designs Logo"
+              width={56}
+              height={53}
+              className="h-11 w-auto object-contain opacity-90"
+            />
+          </div>
           <span className="text-xs uppercase tracking-[0.25em] text-terracotta font-semibold block mb-1">
             The Patron Circle
           </span>

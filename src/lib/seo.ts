@@ -118,7 +118,7 @@ export function getOrganizationSchema() {
       { '@type': 'Person', name: 'Akshiti Sharma' },
     ],
     url: SITE_URL,
-    logo: absoluteUrl('/icon'),
+    logo: absoluteUrl('/media/brand/logo-mark.png'),
     image: absoluteUrl('/opengraph-image'),
     description: DEFAULT_DESCRIPTION,
     slogan: SITE_TAGLINE,

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { store } from '@/lib/store';
 import { initialSiteSettings, initialCategories } from '@/lib/data/initialData';
@@ -36,10 +37,14 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 sm:gap-12 pb-12 sm:pb-14 border-b border-ivory-100/15">
           {/* Col 1: Brand Identity (5 Cols) */}
           <div className="md:col-span-5 space-y-3.5">
-            <Link href="/" className="inline-block">
-              <span className="font-serif text-xl tracking-[0.18em] text-ivory-50 uppercase">
-                {settings.brandName.split(' ')[0] || 'TANTUKALA'}
-              </span>
+            <Link href="/" className="inline-block" aria-label={settings.brandName}>
+              <Image
+                src="/media/brand/logo-wordmark-light.png"
+                alt={settings.brandName}
+                width={185}
+                height={40}
+                className="h-9 sm:h-10 w-auto object-contain opacity-95 hover:opacity-100 transition-opacity"
+              />
             </Link>
             <p className="text-xs text-ivory-100/75 max-w-xs leading-relaxed font-light">
               {settings.footerBio ||

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
@@ -52,8 +53,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     return (
       <div className="min-h-[100dvh] bg-charcoal text-ivory-100 flex items-center justify-center p-4">
         <div className="w-full max-w-md bg-charcoal-dark border border-charcoal-muted p-6 sm:p-8 rounded-3xl text-center space-y-6 shadow-2xl">
-          <div className="w-16 h-16 rounded-full bg-brown/30 text-turmeric flex items-center justify-center mx-auto">
-            <ShieldCheck className="w-8 h-8" />
+          <div className="w-20 h-20 rounded-2xl bg-brown/40 border border-ivory-100/15 flex items-center justify-center mx-auto p-3">
+            <Image
+              src="/media/brand/logo-mark-light.png"
+              alt="Tantukala Designs Logo"
+              width={64}
+              height={60}
+              className="w-full h-full object-contain"
+            />
           </div>
           <div>
             <h1 className="font-serif text-2xl font-medium text-ivory-50">
@@ -98,11 +105,22 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             >
               {isSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
-            <Link href="/admin" className="flex items-center space-x-2 min-w-0">
-              <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-ivory-50 truncate">
-                TANTUKALA
-              </span>
-              <span className="hidden sm:inline-block text-[10px] uppercase tracking-widest bg-terracotta px-2.5 py-0.5 rounded-full text-white font-semibold flex-shrink-0">
+            <Link href="/admin" className="flex items-center space-x-2.5 min-w-0" aria-label="Tantukala Admin">
+              <Image
+                src="/media/brand/logo-mark-light.png"
+                alt="Tantukala"
+                width={30}
+                height={28}
+                className="sm:hidden h-7 w-auto object-contain"
+              />
+              <Image
+                src="/media/brand/logo-wordmark-light.png"
+                alt="Tantukala Designs"
+                width={140}
+                height={30}
+                className="hidden sm:block h-7 w-auto object-contain"
+              />
+              <span className="hidden md:inline-block text-[10px] uppercase tracking-widest bg-terracotta px-2.5 py-0.5 rounded-full text-white font-semibold flex-shrink-0">
                 Master Admin CMS
               </span>
             </Link>

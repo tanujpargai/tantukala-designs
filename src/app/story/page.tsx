@@ -24,6 +24,15 @@ export default function StoryPage() {
       <div className="max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+          <div className="flex justify-center mb-4">
+            <Image
+              src="/media/brand/logo-mark.png"
+              alt="Tantukala Designs Monogram"
+              width={64}
+              height={60}
+              className="h-12 sm:h-14 w-auto object-contain opacity-90"
+            />
+          </div>
           <span className="text-xs uppercase tracking-[0.25em] text-terracotta font-semibold block mb-2">
             {story.eyebrow}
           </span>

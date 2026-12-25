@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import {
   Search,
@@ -72,8 +73,6 @@ export const Navbar: React.FC = () => {
     { label: 'Connect to Us', href: '/connect' },
   ];
 
-  const brandWordmark = settings.brandName.split(' ')[0] || 'TANTUKALA';
-
   return (
     <>
       <header
@@ -95,10 +94,19 @@ export const Navbar: React.FC = () => {
                 <Menu className="w-5 h-5" />
               </button>
 
-              <Link href="/" className="inline-block truncate">
-                <span className="font-serif text-lg sm:text-2xl font-normal tracking-[0.16em] sm:tracking-[0.18em] text-charcoal hover:text-terracotta transition-colors uppercase">
-                  {brandWordmark}
-                </span>
+              <Link
+                href="/"
+                className="inline-flex items-center flex-shrink-0"
+                aria-label={settings.brandName}
+              >
+                <Image
+                  src="/media/brand/logo-wordmark.png"
+                  alt={settings.brandName}
+                  width={185}
+                  height={40}
+                  priority
+                  className="h-7 sm:h-8 lg:h-9 w-auto object-contain hover:opacity-85 transition-opacity"
+                />
               </Link>
             </div>
 
@@ -186,9 +194,15 @@ export const Navbar: React.FC = () => {
           <div className="fixed inset-y-0 left-0 w-[86vw] max-w-xs h-[100dvh] bg-ivory-100 border-r border-parchment flex flex-col justify-between px-6 pt-5 pb-safe overflow-y-auto shadow-2xl">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-parchment">
-                <span className="font-serif text-lg tracking-[0.18em] text-charcoal uppercase">
-                  {brandWordmark}
-                </span>
+                <Link href="/" onClick={() => setIsMobileOpen(false)} aria-label={settings.brandName}>
+                  <Image
+                    src="/media/brand/logo-wordmark.png"
+                    alt={settings.brandName}
+                    width={150}
+                    height={33}
+                    className="h-7 w-auto object-contain"
+                  />
+                </Link>
                 <button
                   onClick={() => setIsMobileOpen(false)}
                   className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-charcoal/70 hover:text-charcoal"
