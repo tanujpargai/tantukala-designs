@@ -21,15 +21,15 @@ export const Bestsellers: React.FC = () => {
     return () => window.removeEventListener('tantukala-store-updated', sync);
   }, []);
 
-  // Select 3 signature works across categories: Saree, Stole, Original Painting
-  const saree = products.find((p) => p.categoryId === 'cat-sarees') || products[0];
-  const stole = products.find((p) => p.categoryId === 'cat-dupattas') || products[1];
+  // Select 3 signature works across categories: Original Painting (Kashyap Avatar), Stole, Saree (Tortoise in Pond)
   const panel =
     products.find((p) => p.categoryId === 'cat-madhubani') ||
     products.find((p) => p.categoryId === 'cat-living') ||
     products[2];
+  const stole = products.find((p) => p.categoryId === 'cat-dupattas') || products[1];
+  const saree = products.find((p) => p.categoryId === 'cat-sarees') || products[0];
 
-  const featuredWorks = [saree, stole, panel].filter(Boolean).slice(0, 3) as Product[];
+  const featuredWorks = [panel, stole, saree].filter(Boolean).slice(0, 3) as Product[];
 
   // Asymmetric column spans & vertical offsets matching Atelier Gallery wireframe on desktop
   const layoutClasses = [
@@ -39,7 +39,7 @@ export const Bestsellers: React.FC = () => {
   ];
 
   const aspectClasses = [
-    'aspect-[4/5]',
+    'aspect-square',
     'aspect-[4/5]',
     'aspect-[4/5] lg:aspect-[3/4]',
   ];
